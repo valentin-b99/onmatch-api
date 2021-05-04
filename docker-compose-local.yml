@@ -1,0 +1,31 @@
+version: "3"
+
+services:
+  strapi:
+    image: strapi/strapi
+    container_name: strapi
+    env_file: .env
+    networks:
+      - strapi-app-network
+    volumes:
+      - ./:/srv/app
+    ports:
+      - 1337:1337
+
+  mysql-strapi:
+    image: mysql:5.7
+    container_name: mysql-strapi
+    env_file: .env
+    networks:
+      - strapi-app-network
+    volumes:
+      - strapi-data:/var/lib/mysql
+    ports:
+      - 3306:3306
+
+networks:
+  strapi-app-network:
+    driver: bridge
+
+volumes:
+  strapi-data:

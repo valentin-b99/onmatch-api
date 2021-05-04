@@ -1,0 +1,39 @@
+version: "3"
+
+services:
+  strapi:
+    image: strapi/strapi
+    container_name: strapi
+    env_file: .env
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik"
+      - "traefik.http.routers.manager.rule=Host(`manager.onmatch.fr`)"
+      - "traefik.http.routers.manager.entrypoints=websecure"
+      - "traefik.http.routers.manager.tls=true"
+    volumes:
+      - ./:/srv/app
+
+    mysql-strapi:
+      image: mysql:5.7
+      container_name: mysql-strapi
+      env_file: .env
+      networks:
+        - traefik
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=traefik"
+        - "traefik.http.routers.manager.rule=Host(`sql.manager.onmatch.fr`)"
+        - "traefik.http.routers.manager.entrypoints=websecure"
+        - "traefik.http.routers.manager.tls=true"
+      volumes:
+        - strapi-data:/var/lib/mysql
+
+networks:
+  traefik:
+    external: true
+
+volumes:
+  strapi-data:
