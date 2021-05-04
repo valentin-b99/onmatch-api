@@ -1,0 +1,31 @@
+version: "3"
+
+services:
+  strapi:
+    image: strapi/strapi
+    container_name: strapi
+    env_file: .env
+    networks:
+      - strapi-app-network
+    volumes:
+      - ./:/srv/app
+    ports:
+      - 1337:1337
+
+  mongo-strapi:
+    image: mongo
+    container_name: mongo-strapi
+    env_file: .env
+    networks:
+      - strapi-app-network
+    volumes:
+      - strapi-data:/data/db
+    ports:
+      - 27017:27017
+
+networks:
+  strapi-app-network:
+    driver: bridge
+
+volumes:
+  strapi-data:
