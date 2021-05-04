@@ -12,16 +12,16 @@ services:
     ports:
       - 1337:1337
 
-  mongo-strapi:
-    image: mongo
-    container_name: mongo-strapi
+  mysql-strapi:
+    image: mysql:5.7
+    container_name: mysql-strapi
     env_file: .env
     networks:
       - strapi-app-network
     volumes:
-      - strapi-data:/data/db
+      - strapi-data:/var/lib/mysql
     ports:
-      - 27017:27017
+      - 3306:3306
 
 networks:
   strapi-app-network:
