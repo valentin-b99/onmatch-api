@@ -1,11 +1,15 @@
+# Api
+
+## Create environment
 Create a file ".env" and copy ".env.example" to ".env"
 
-Build & Exec our Project : 
+## Build  
 docker-compose -f docker-compose-local.yml build
 
-Exec our Project : 
+## Execute 
 docker-compose -f docker-compose-local.yml up
 
-Port Localhost 1337
+### Used soft. 
+  MySQL Database (https://www.mysql.com/fr/)
 
-MYSql for our Database
+*Port Localhost 1337*
