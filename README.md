@@ -27,11 +27,6 @@ Interface of OnMatch, allowing the service.
 ### Edit .env file 
 Copy `.env.example` file to `.env` and replace variables.
 
-### Edit config file
-If needed, edit variables of the `config` folder.
-
-**Mind to not push theses changes!**
-
 ### Build : 
 `docker-compose -f docker-compose-local.yml build`
 
@@ -43,9 +38,6 @@ If needed, edit variables of the `config` folder.
 ## Start the project in local without docker
 ### Edit .env file 
 Copy `.env.example` file to `.env` and replace variables.
-
-### Edit config file
-If needed, edit variables of the `config` folder.
 
 ### Install : 
 `npm install`
