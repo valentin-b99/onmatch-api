@@ -2,7 +2,7 @@
 
 Interface of OnMatch, allowing the service.
 
-> Ce projet est basé sur un framework [Next.js](https://nextjs.org/)
+> Ce projet est basé sur le SGC [Strapi](https://strapi.io/)
 
 <br/>
 
@@ -12,12 +12,12 @@ Interface of OnMatch, allowing the service.
 
 ## Soft required : 
 - npm `^6.0.0`
+- Node `^>=10.16.0 <=14.x.x`
 
 <br/>
 
 ## Dependencies :
 - Strapi `^3.6.1`
-- Node `^>=10.16.0 <=14.x.x`
 
 ## Scripts usefull :
 - `npm run build`: Build api in production environment
@@ -56,7 +56,8 @@ If needed, edit variables of the `config` folder.
 `npm install`
 
 ### Execute : 
-`npm run start`
+`npm run develop`
+`npm run test`
 
 <br/>
 
