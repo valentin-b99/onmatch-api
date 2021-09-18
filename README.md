@@ -6,13 +6,10 @@ Interface of OnMatch, allowing the service.
 
 <br/>
 
-### Used soft. 
-- MySQL Database (https://www.mysql.com/fr/)
-
-
 ## Soft required : 
 - npm `^6.0.0`
 - Node `^>=10.16.0 <=14.x.x`
+- MySQL `^5.7`
 
 <br/>
 
@@ -49,8 +46,6 @@ Copy `.env.example` file to `.env` and replace variables.
 
 ### Edit config file
 If needed, edit variables of the `config` folder.
-
-**Mind to not push theses changes!**
 
 ### Install : 
 `npm install`
