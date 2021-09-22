@@ -52,6 +52,7 @@ http://localhost:1337/
 
 ## CI/CD
 - `npm install`
+- `npm test`
 
 <br/>
 
