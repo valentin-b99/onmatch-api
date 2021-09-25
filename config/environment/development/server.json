@@ -1,0 +1,20 @@
+{
+  "host": "api.dev.onmatch.fr",
+  "port": 80,
+  "autoReload": {
+    "enabled": false
+  },
+  "cron": {
+    "enabled": false
+  },
+  "admin": {
+    "build": {
+      "host": "https://bo.dev.onmatch.fr/dashboard",
+      "backend": "https://bo.dev.onmatch.fr/",
+      "plugins": {
+        "source":  "host",
+        "folder": "/plugins"
+      }
+    }
+  }
+}

@@ -1,39 +1,24 @@
-version: "3"
+version: '3.3'
 
 services:
-  strapi:
+  api.onmatch.fr:
     image: strapi/strapi
-    container_name: strapi
+    container_name: api.onmatch.fr
     env_file: .env
     networks:
       - traefik
+      - mariadb
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=traefik"
-      - "traefik.http.routers.manager.rule=Host(`manager.onmatch.fr`)"
-      - "traefik.http.routers.manager.entrypoints=websecure"
-      - "traefik.http.routers.manager.tls=true"
+      - "traefik.http.routers.api-prod.rule=Host(`api.onmatch.fr`) || Host(`bo.admin.onmatch.fr`)"
+      - "traefik.http.routers.api-prod.entrypoints=websecure"
+      - "traefik.http.routers.api-prod.tls=true"
     volumes:
       - ./:/srv/app
-
-    mysql-strapi:
-      image: mysql:5.7
-      container_name: mysql-strapi
-      env_file: .env
-      networks:
-        - traefik
-      labels:
-        - "traefik.enable=true"
-        - "traefik.docker.network=traefik"
-        - "traefik.http.routers.manager.rule=Host(`sql.manager.onmatch.fr`)"
-        - "traefik.http.routers.manager.entrypoints=websecure"
-        - "traefik.http.routers.manager.tls=true"
-      volumes:
-        - strapi-data:/var/lib/mysql
 
 networks:
   traefik:
     external: true
-
-volumes:
-  strapi-data:
+  mariadb:
+    external: true
