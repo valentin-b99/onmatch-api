@@ -1,11 +1,58 @@
-Create a file ".env" and copy ".env.example" to ".env"
+# Api
 
-Build & Exec our Project : 
-docker-compose -f docker-compose-local.yml build
+Interface of OnMatch, allowing the service.
 
-Exec our Project : 
-docker-compose -f docker-compose-local.yml up
+> Ce projet est basé sur le SGC [Strapi](https://strapi.io/)
 
-Port Localhost 1337
+<br/>
 
-MYSql for our Database
+## Soft required : 
+- npm `^6.0.0`
+- Node `^>=10.16.0 <=14.x.x`
+- MySQL `^5.7`
+
+<br/>
+
+## Dependencies :
+- Strapi `^3.6.1`
+
+## Scripts usefull :
+- `npm run build`: Build api in production environment
+- `npm run develop`: Build admin UI with development config
+- `npm run start`: Launch the api
+
+<br/>
+
+## Start the project in local with docker
+### Build : 
+`docker-compose -f docker-compose-local.yml build`
+
+### Execute : 
+`docker-compose -f docker-compose-local.yml up`
+
+<br/>
+
+## Start the project in local without docker
+### Install : 
+`npm install`
+
+### Execute : 
+`npm run develop`
+`npm run test`
+
+<br/>
+
+
+## Access to the api :
+http://localhost:1337/
+
+
+<br/>
+
+
+## CI/CD
+- `npm install`
+- `npm test`
+
+<br/>
+
