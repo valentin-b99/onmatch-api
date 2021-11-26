@@ -1,31 +1,31 @@
-version: "3"
+version: '3.3'
 
 services:
-  strapi:
+  onmatch-api:
     image: strapi/strapi
-    container_name: strapi
+    container_name: onmatch-api
     env_file: .env
     networks:
-      - strapi-app-network
+      - onmatch-api-network
     volumes:
       - ./:/srv/app
     ports:
       - 1337:1337
 
-  mysql-strapi:
+  onmatch-mysql-api:
     image: mysql:5.7
-    container_name: mysql-strapi
+    container_name: onmatch-mysql-api
     env_file: .env
     networks:
-      - strapi-app-network
+      - onmatch-api-network
     volumes:
-      - strapi-data:/var/lib/mysql
+      - onmatch-strapi-data:/var/lib/mysql
     ports:
       - 3306:3306
 
 networks:
-  strapi-app-network:
+  onmatch-api-network:
     driver: bridge
 
 volumes:
-  strapi-data:
+  onmatch-strapi-data:
