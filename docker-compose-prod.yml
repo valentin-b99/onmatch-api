@@ -1,0 +1,24 @@
+version: '3.3'
+
+services:
+  api.onmatch.fr:
+    image: strapi/strapi
+    container_name: api.onmatch.fr
+    env_file: .env
+    networks:
+      - traefik
+      - mariadb
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik"
+      - "traefik.http.routers.api-prod.rule=Host(`api.onmatch.fr`) || Host(`bo.admin.onmatch.fr`)"
+      - "traefik.http.routers.api-prod.entrypoints=websecure"
+      - "traefik.http.routers.api-prod.tls=true"
+    volumes:
+      - ./:/srv/app
+
+networks:
+  traefik:
+    external: true
+  mariadb:
+    external: true
