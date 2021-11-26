@@ -4,17 +4,36 @@ services:
   api.dev.onmatch.fr:
     image: strapi/strapi
     container_name: api.dev.onmatch.fr
-    env_file: .env
+    env_file: .env.api
     networks:
       - traefik
       - mariadb
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=traefik"
-      - "traefik.http.routers.api-dev.rule=Host(`api.dev.onmatch.fr`) || Host(`bo.dev.onmatch.fr`)"
+      - "traefik.http.routers.api-dev.rule=Host(`api.dev.onmatch.fr`)"
       - "traefik.http.routers.api-dev.entrypoints=websecure"
       - "traefik.http.routers.api-dev.tls=true"
       - "traefik.http.routers.api-dev.middlewares=dev-auth"
+      - "traefik.http.services.api-dev.loadbalancer.server.port=80"
+    volumes:
+      - ./:/srv/app
+
+  bo.dev.onmatch.fr:
+    image: strapi/strapi
+    container_name: bo.dev.onmatch.fr
+    env_file: .env.bo
+    networks:
+      - traefik
+      - mariadb
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik"
+      - "traefik.http.routers.api-bo-dev.rule=Host(`bo.dev.onmatch.fr`)"
+      - "traefik.http.routers.api-bo-dev.entrypoints=websecure"
+      - "traefik.http.routers.api-bo-dev.tls=true"
+      - "traefik.http.routers.api-bo-dev.middlewares=dev-auth"
+      - "traefik.http.services.api-bo-dev.loadbalancer.server.port=80"
     volumes:
       - ./:/srv/app
 
