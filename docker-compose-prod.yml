@@ -11,7 +11,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=traefik"
-      - "traefik.http.routers.api-prod.rule=Host(`api.onmatch.fr`) || Host(`bo.admin.onmatch.fr`)"
+      - "traefik.http.routers.api-prod.rule=Host(`api.onmatch.fr`)"
       - "traefik.http.routers.api-prod.entrypoints=websecure"
       - "traefik.http.routers.api-prod.tls=true"
       - "traefik.http.services.api-prod.loadbalancer.server.port=80"
