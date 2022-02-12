@@ -21,6 +21,7 @@
     "supertest": "^6.2.2"
   },
   "dependencies": {
+    "strapi-provider-email-mocknodemailer": "file:providers/strapi-provider-email-mocknodemailer",
     "knex": "^0.95.11",
     "mysql": "^2.18.1",
     "strapi": "3.6.1",
@@ -46,5 +47,19 @@
     "node": ">=10.16.0 <=14.x.x",
     "npm": "^6.0.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "jest": {
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      ".tmp",
+      ".cache"
+    ],
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/__tests__/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "api/**/*.js"
+    ]
+  }
 }
