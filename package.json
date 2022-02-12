@@ -2,15 +2,26 @@
   "name": "app",
   "private": true,
   "version": "0.1.0",
-  "description": "A Strapi application",
+  "description": "OnMatch API",
   "scripts": {
     "develop": "strapi develop",
     "start": "strapi start",
     "build": "strapi build",
-    "strapi": "strapi"
+    "strapi": "strapi",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "jest --runInBand --coverage=true"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "eslint": "^8.8.0",
+    "eslint-plugin-jest": "^26.1.0",
+    "jest": "^27.5.1",
+    "nodemailer-mock": "^1.5.11",
+    "sqlite3": "^5.0.2",
+    "supertest": "^6.2.2"
+  },
   "dependencies": {
+    "strapi-provider-email-mocknodemailer": "file:providers/strapi-provider-email-mocknodemailer",
     "knex": "^0.95.11",
     "mysql": "^2.18.1",
     "strapi": "3.6.1",
@@ -27,7 +38,7 @@
     "strapi-utils": "3.6.1"
   },
   "author": {
-    "name": "A Strapi developer"
+    "name": "OnMatch Team"
   },
   "strapi": {
     "uuid": "fd7a2edf-071c-460c-b49c-afe7a6b06b7a"
@@ -36,5 +47,19 @@
     "node": ">=10.16.0 <=14.x.x",
     "npm": "^6.0.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "jest": {
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      ".tmp",
+      ".cache"
+    ],
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/__tests__/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "api/**/*.js"
+    ]
+  }
 }

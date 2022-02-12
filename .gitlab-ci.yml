@@ -1,10 +1,46 @@
 stages:
-  - test
+  - install
+  - build
+  - lints
+  - tests
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+    - .npm/
+
+install:
+  image: node:14.16.1-alpine
+  stage: install
+  script:
+    - npm install
+
+build:
+  image: node:14.16.1-alpine
+  stage: build
+  script:
+    - npm run build
+  dependencies:
+    - install
+
+lint:code:
+  image: node:14.16.1-alpine
+  stage: lints
+  script:
+    - npm install
+    - npm run lint
+  dependencies:
+    - install
 
 test:
   image: node:14.16.1-alpine
-  stage: test
-  before_script:
-    - npm install
+  stage: tests
   script:
     - npm test
+  dependencies:
+    - install
+    - build
