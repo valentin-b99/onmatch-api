@@ -1,3 +1,5 @@
+image: node:14.16.1-alpine
+
 stages:
   - install
   - build
@@ -7,29 +9,37 @@ stages:
 variables:
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
 
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - node_modules/
-    - .npm/
-
 install:
-  image: node:14.16.1-alpine
   stage: install
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
   script:
     - npm install
 
 build:
-  image: node:14.16.1-alpine
   stage: build
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+    policy: pull
   script:
     - npm run build
   dependencies:
     - install
 
 lint:code:
-  image: node:14.16.1-alpine
   stage: lints
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+    policy: pull
   script:
     - npm install
     - npm run lint
@@ -37,8 +47,13 @@ lint:code:
     - install
 
 test:
-  image: node:14.16.1-alpine
   stage: tests
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+    policy: pull
   script:
     - npm test
   dependencies:
