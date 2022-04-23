@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/recruiter-informations",
+      "handler": "recruiter-informations.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/recruiter-informations/count",
+      "handler": "recruiter-informations.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/recruiter-informations/:id",
+      "handler": "recruiter-informations.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/recruiter-informations",
+      "handler": "recruiter-informations.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/recruiter-informations/:id",
+      "handler": "recruiter-informations.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/recruiter-informations/:id",
+      "handler": "recruiter-informations.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

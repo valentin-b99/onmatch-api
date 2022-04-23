@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_offer_has_job_salary",
+  "info": {
+    "name": "Job Offer Has Job Salaries"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "job_offer_id": {
+      "model": "job-offers"
+    },
+    "job_salary_id": {
+      "model": "job-salaries"
+    }
+  }
+}

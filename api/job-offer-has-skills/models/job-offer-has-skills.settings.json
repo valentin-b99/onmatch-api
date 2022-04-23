@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_offer_has_skill",
+  "info": {
+    "name": "Job Offer Has Skills"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "job_offer_id": {
+      "model": "job-offers"
+    },
+    "skill_id": {
+      "model": "skills"
+    }
+  }
+}

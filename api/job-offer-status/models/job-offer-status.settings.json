@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_offer_status",
+  "info": {
+    "name": "Job Offer Status"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "job_offer_id": {
+      "model": "job-offers"
+    },
+    "user_id": {
+      "plugin": "users-permissions",
+      "model": "user"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "like",
+        "unlike",
+        "super_like"
+      ]
+    }
+  }
+}

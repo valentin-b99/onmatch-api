@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/job-offer-answers",
+      "handler": "job-offer-answers.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-offer-answers/count",
+      "handler": "job-offer-answers.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-offer-answers/:id",
+      "handler": "job-offer-answers.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/job-offer-answers",
+      "handler": "job-offer-answers.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/job-offer-answers/:id",
+      "handler": "job-offer-answers.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-offer-answers/:id",
+      "handler": "job-offer-answers.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

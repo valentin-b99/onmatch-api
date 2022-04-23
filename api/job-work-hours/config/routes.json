@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/job-work-hours",
+      "handler": "job-work-hours.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-work-hours/count",
+      "handler": "job-work-hours.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-work-hours/:id",
+      "handler": "job-work-hours.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/job-work-hours",
+      "handler": "job-work-hours.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/job-work-hours/:id",
+      "handler": "job-work-hours.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-work-hours/:id",
+      "handler": "job-work-hours.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

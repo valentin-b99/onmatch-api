@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_offer_has_job_contract",
+  "info": {
+    "name": "Job Offer Has Job Contracts"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "job_offer_id": {
+      "model": "job-offers"
+    },
+    "job_contract_id": {
+      "model": "job-contracts"
+    }
+  }
+}

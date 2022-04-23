@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "recruiter_information",
+  "info": {
+    "name": "Recruiter Informations"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user_id": {
+      "plugin": "users-permissions",
+      "model": "user"
+    },
+    "company_id": {
+      "model": "companies"
+    }
+  }
+}

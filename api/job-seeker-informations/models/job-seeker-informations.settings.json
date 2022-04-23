@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_seeker_information",
+  "info": {
+    "name": "Job Seeker Informations"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user_id": {
+      "plugin": "users-permissions",
+      "model": "user"
+    },
+    "job_salary_id": {
+      "model": "job-salaries"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/job-offer-has-job-contracts",
+      "handler": "job-offer-has-job-contracts.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-offer-has-job-contracts/count",
+      "handler": "job-offer-has-job-contracts.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-offer-has-job-contracts/:id",
+      "handler": "job-offer-has-job-contracts.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/job-offer-has-job-contracts",
+      "handler": "job-offer-has-job-contracts.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/job-offer-has-job-contracts/:id",
+      "handler": "job-offer-has-job-contracts.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-offer-has-job-contracts/:id",
+      "handler": "job-offer-has-job-contracts.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

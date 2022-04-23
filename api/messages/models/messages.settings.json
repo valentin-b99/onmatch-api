@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "message",
+  "info": {
+    "name": "Messages"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "content": {
+      "type": "text",
+      "required": true,
+      "minLength": 1
+    },
+    "author_id": {
+      "plugin": "users-permissions",
+      "model": "user"
+    },
+    "recipient_id": {
+      "plugin": "users-permissions",
+      "model": "user"
+    },
+    "readed_at": {
+      "type": "datetime"
+    }
+  }
+}

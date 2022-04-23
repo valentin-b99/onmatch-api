@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_has_skill",
+  "info": {
+    "name": "User Has Skills"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user_id": {
+      "plugin": "users-permissions",
+      "model": "user"
+    },
+    "skill_id": {
+      "model": "skills"
+    },
+    "common": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

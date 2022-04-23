@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/job-seeker-informations",
+      "handler": "job-seeker-informations.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-seeker-informations/count",
+      "handler": "job-seeker-informations.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-seeker-informations/:id",
+      "handler": "job-seeker-informations.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/job-seeker-informations",
+      "handler": "job-seeker-informations.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/job-seeker-informations/:id",
+      "handler": "job-seeker-informations.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-seeker-informations/:id",
+      "handler": "job-seeker-informations.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

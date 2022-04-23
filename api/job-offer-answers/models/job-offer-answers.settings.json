@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_offer_answer",
+  "info": {
+    "name": "Job Offer Answers",
+    "description": ""
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "job_offer_question_id": {
+      "model": "job-offer-questions"
+    },
+    "video": {
+      "model": "file",
+      "via": "related",
+      "allowedTypes": [
+        "videos"
+      ],
+      "plugin": "upload",
+      "required": true,
+      "pluginOptions": {}
+    },
+    "job_seeker_application_id": {
+      "model": "job-seeker-applications"
+    }
+  }
+}

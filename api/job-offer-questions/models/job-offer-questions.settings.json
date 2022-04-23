@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_offer_question",
+  "info": {
+    "name": "Job Offer Questions"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "job_offer_id": {
+      "model": "job-offers"
+    },
+    "text": {
+      "type": "string",
+      "required": true,
+      "minLength": 10,
+      "maxLength": 255
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_has_job_contract",
+  "info": {
+    "name": "User Has Job Contracts"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user_id": {
+      "plugin": "users-permissions",
+      "model": "user"
+    },
+    "job_contract_id": {
+      "model": "job-contracts"
+    }
+  }
+}
