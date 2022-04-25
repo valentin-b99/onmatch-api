@@ -5,4 +5,11 @@
  * to customize this controller
  */
 
-module.exports = {};
+module.exports = {
+  findMe: async ctx => {
+    ctx.send(await strapi.query('job-seeker-informations').findOne({ user_id: ctx.state.user.id }));
+  },
+  getSkills: async ctx => {
+    ctx.send(await strapi.query('user-has-skills').find({ user_id: ctx.state.user.id }, ['skill_id', 'id']));
+  },
+};

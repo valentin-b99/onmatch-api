@@ -2,8 +2,16 @@
   "routes": [
     {
       "method": "GET",
-      "path": "/job-seeker-informations",
-      "handler": "job-seeker-informations.find",
+      "path": "/job-seekers/me",
+      "handler": "job-seeker-informations.findMe",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-seekers/skills",
+      "handler": "job-seeker-informations.getSkills",
       "config": {
         "policies": []
       }
