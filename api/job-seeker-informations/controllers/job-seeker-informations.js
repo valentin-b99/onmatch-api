@@ -7,9 +7,9 @@
 
 module.exports = {
   findMe: async ctx => {
-    ctx.send(await strapi.query('job-seeker-informations').findOne({ user_id: ctx.state.user.id }));
+    ctx.send(await strapi.query('job-seeker-informations').findOne({ user: ctx.state.user.id }));
   },
   getSkills: async ctx => {
-    ctx.send(await strapi.query('user-has-skills').find({ user_id: ctx.state.user.id }, ['skill_id', 'id']));
+    ctx.send(await strapi.query('user-has-skills').find({ user: ctx.state.user.id }, ['skill', 'id']));
   },
 };
