@@ -11,10 +11,10 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "job_offer_id": {
+    "job_offer": {
       "model": "job-offers"
     },
-    "job_position_taking_id": {
+    "job_position_taking": {
       "model": "job-position-takings"
     }
   }

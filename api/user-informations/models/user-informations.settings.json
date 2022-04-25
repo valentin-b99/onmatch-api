@@ -12,7 +12,7 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "user_id": {
+    "user": {
       "unique": true,
       "plugin": "users-permissions",
       "model": "user"

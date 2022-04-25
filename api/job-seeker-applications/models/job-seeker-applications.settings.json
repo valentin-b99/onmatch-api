@@ -11,10 +11,10 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "job_offer_id": {
+    "job_offer": {
       "model": "job-offers"
     },
-    "user_id": {
+    "user": {
       "plugin": "users-permissions",
       "model": "user"
     },

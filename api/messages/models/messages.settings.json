@@ -16,11 +16,11 @@
       "required": true,
       "minLength": 1
     },
-    "author_id": {
+    "author": {
       "plugin": "users-permissions",
       "model": "user"
     },
-    "recipient_id": {
+    "recipient": {
       "plugin": "users-permissions",
       "model": "user"
     },

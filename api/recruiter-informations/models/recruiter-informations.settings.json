@@ -11,11 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "user_id": {
+    "user": {
       "plugin": "users-permissions",
       "model": "user"
     },
-    "company_id": {
+    "company": {
       "model": "companies"
     }
   }

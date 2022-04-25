@@ -11,11 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "user_id": {
+    "user": {
       "plugin": "users-permissions",
       "model": "user"
     },
-    "job_contract_id": {
+    "job_contract": {
       "model": "job-contracts"
     }
   }

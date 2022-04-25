@@ -12,7 +12,7 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "job_offer_question_id": {
+    "job_offer_question": {
       "model": "job-offer-questions"
     },
     "video": {
@@ -25,7 +25,7 @@
       "required": true,
       "pluginOptions": {}
     },
-    "job_seeker_application_id": {
+    "job_seeker_application": {
       "model": "job-seeker-applications"
     }
   }

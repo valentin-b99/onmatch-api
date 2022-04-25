@@ -11,11 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "user_id": {
+    "user": {
       "plugin": "users-permissions",
       "model": "user"
     },
-    "skill_id": {
+    "skill": {
       "model": "skills"
     },
     "common": {

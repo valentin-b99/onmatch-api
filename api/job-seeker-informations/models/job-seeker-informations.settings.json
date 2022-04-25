@@ -11,11 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "user_id": {
+    "user": {
       "plugin": "users-permissions",
       "model": "user"
     },
-    "job_salary_id": {
+    "job_salary": {
       "model": "job-salaries"
     }
   }

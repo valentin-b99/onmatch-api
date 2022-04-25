@@ -11,7 +11,7 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "job_offer_id": {
+    "job_offer": {
       "model": "job-offers"
     },
     "text": {

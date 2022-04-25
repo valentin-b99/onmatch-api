@@ -11,11 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "user_id": {
+    "user": {
       "plugin": "users-permissions",
       "model": "user"
     },
-    "job_work_hour_id": {
+    "job_work_hour": {
       "model": "job-work-hours"
     }
   }

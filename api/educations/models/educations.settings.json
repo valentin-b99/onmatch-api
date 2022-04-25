@@ -11,7 +11,7 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "user_id": {
+    "user": {
       "plugin": "users-permissions",
       "model": "user"
     },
@@ -35,16 +35,16 @@
       "required": true,
       "minLength": 2
     },
-    "current_school": {
+    "currentSchool": {
       "type": "boolean",
       "default": false,
       "required": false
     },
-    "from_date": {
+    "fromDate": {
       "type": "date",
       "required": true
     },
-    "to_date": {
+    "toDate": {
       "type": "date",
       "required": true
     }

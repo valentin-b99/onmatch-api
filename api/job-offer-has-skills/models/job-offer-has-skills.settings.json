@@ -11,10 +11,10 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "job_offer_id": {
+    "job_offer": {
       "model": "job-offers"
     },
-    "skill_id": {
+    "skill": {
       "model": "skills"
     }
   }
