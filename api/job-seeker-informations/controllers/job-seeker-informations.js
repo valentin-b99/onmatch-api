@@ -12,4 +12,11 @@ module.exports = {
   getSkills: async ctx => {
     ctx.send(await strapi.query('user-has-skills').find({ user: ctx.state.user.id }, ['skill', 'id']));
   },
+  recruiterFindJobSeeker: async ctx => {
+    ctx.send(await strapi.query('job-seeker-informations').find({ _limit: -1 }));
+  },
+  recruiterFindOneJobSeeker: async ctx => {
+    const { id } = ctx.params;
+    ctx.send(await strapi.query('job-seeker-informations').findOne({ user: id }));
+  },
 };
