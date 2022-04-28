@@ -17,14 +17,6 @@
       "plugin": "users-permissions",
       "model": "user"
     },
-    "type": {
-      "type": "enumeration",
-      "enum": [
-        "recruiter",
-        "job_seeker"
-      ],
-      "required": true
-    },
     "first_name": {
       "type": "string",
       "required": true
