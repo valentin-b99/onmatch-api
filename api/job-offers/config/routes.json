@@ -2,7 +2,7 @@
   "routes": [
     {
       "method": "GET",
-      "path": "/job-offers",
+      "path": "/recruiter/job-offers",
       "handler": "job-offers.find",
       "config": {
         "policies": []
@@ -18,7 +18,7 @@
     },
     {
       "method": "GET",
-      "path": "/job-offers/:id",
+      "path": "/recruiter/job-offers/:id",
       "handler": "job-offers.findOne",
       "config": {
         "policies": []
@@ -44,6 +44,22 @@
       "method": "DELETE",
       "path": "/job-offers/:id",
       "handler": "job-offers.delete",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-seeker/job-offers",
+      "handler": "job-offers.jobSeekerFind",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-seeker/job-offers/:id",
+      "handler": "job-offers.jobSeekerFindOne",
       "config": {
         "policies": []
       }

@@ -1,8 +1,9 @@
 {
   "kind": "collectionType",
-  "collectionName": "job_offer_status",
+  "collectionName": "job_seeker_job_offer_status",
   "info": {
-    "name": "Job Offer Status"
+    "name": "Job Seeker Job Offer Status",
+    "description": ""
   },
   "options": {
     "increments": true,
