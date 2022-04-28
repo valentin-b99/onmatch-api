@@ -17,11 +17,7 @@
     "eslint-plugin-jest": "^26.1.0",
     "jest": "^27.5.1",
     "nodemailer-mock": "^1.5.11",
-<<<<<<< HEAD
     "sqlite3": "^5.0.5",
-=======
-    "sqlite3": "^5.0.2",
->>>>>>> 78a9c673992e01365ff376029286a60e371bfbfd
     "supertest": "^6.2.2"
   },
   "dependencies": {
