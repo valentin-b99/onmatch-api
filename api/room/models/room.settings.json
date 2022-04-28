@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "rooms",
+  "info": {
+    "name": "Room",
+    "description": ""
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "room_id": {
+      "type": "uid"
+    },
+    "users": {
+      "plugin": "users-permissions",
+      "collection": "user",
+      "via": "rooms",
+      "dominant": true
+    },
+    "messages": {
+      "via": "room",
+      "collection": "messages"
+    }
+  }
+}
