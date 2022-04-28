@@ -16,9 +16,9 @@ async function userExist(id) {
   const user = await strapi.query('user').findOne({ id });
   return user;
 }
-  
+
 async function getRoom(id) {
-  const room = await strapi.query('room').findOne({ id });
+  const room = await strapi.query('message-rooms').findOne({ id });
   return room;
 }
 
@@ -75,9 +75,9 @@ module.exports = () => {
         if (room) {
           if (userIsInRoom(data.userId, room)) {
             const test = await strapi.query('messages').create({
-              msg: data.message,
+              content: data.message,
               user: data.userId,
-              room: data.roomId,
+              'message-room': data.roomId,
             });
 
             io.to(data.roomId).emit('newMessage', {

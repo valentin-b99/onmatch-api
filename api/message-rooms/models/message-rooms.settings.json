@@ -1,28 +1,28 @@
 {
   "kind": "collectionType",
-  "collectionName": "rooms",
+  "collectionName": "message-rooms",
   "info": {
-    "name": "Room",
+    "name": "Message Rooms",
     "description": ""
   },
   "options": {
     "increments": true,
     "timestamps": true,
-    "draftAndPublish": true
+    "draftAndPublish": false
   },
   "pluginOptions": {},
   "attributes": {
-    "room_id": {
+    "uuid": {
       "type": "uid"
     },
     "users": {
       "plugin": "users-permissions",
       "collection": "user",
-      "via": "rooms",
+      "via": "message-rooms",
       "dominant": true
     },
     "messages": {
-      "via": "room",
+      "via": "message-rooms",
       "collection": "messages"
     }
   }

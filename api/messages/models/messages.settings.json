@@ -2,21 +2,21 @@
   "kind": "collectionType",
   "collectionName": "messages",
   "info": {
-    "name": "messages",
+    "name": "Messages",
     "description": ""
   },
   "options": {
     "increments": true,
     "timestamps": true,
-    "draftAndPublish": true
+    "draftAndPublish": false
   },
   "pluginOptions": {},
   "attributes": {
-    "msg": {
+    "content": {
       "type": "richtext"
     },
     "room": {
-      "model": "room",
+      "model": "message-rooms",
       "via": "messages"
     },
     "user": {

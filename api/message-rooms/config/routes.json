@@ -2,48 +2,48 @@
   "routes": [
     {
       "method": "GET",
-      "path": "/rooms",
-      "handler": "room.find",
+      "path": "/message-rooms",
+      "handler": "message-rooms.find",
       "config": {
         "policies": []
       }
     },
     {
       "method": "GET",
-      "path": "/rooms/count",
-      "handler": "room.count",
+      "path": "/message-rooms/count",
+      "handler": "message-rooms.count",
       "config": {
         "policies": []
       }
     },
     {
       "method": "GET",
-      "path": "/rooms/:id",
-      "handler": "room.findOne",
+      "path": "/message-rooms/:id",
+      "handler": "message-rooms.findOne",
       "config": {
         "policies": []
       }
     },
     {
       "method": "POST",
-      "path": "/rooms",
-      "handler": "room.create",
+      "path": "/message-rooms",
+      "handler": "message-rooms.create",
       "config": {
         "policies": []
       }
     },
     {
       "method": "PUT",
-      "path": "/rooms/:id",
-      "handler": "room.update",
+      "path": "/message-rooms/:id",
+      "handler": "message-rooms.update",
       "config": {
         "policies": []
       }
     },
     {
       "method": "DELETE",
-      "path": "/rooms/:id",
-      "handler": "room.delete",
+      "path": "/message-rooms/:id",
+      "handler": "message-rooms.delete",
       "config": {
         "policies": []
       }
