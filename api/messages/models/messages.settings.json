@@ -15,7 +15,7 @@
     "content": {
       "type": "richtext"
     },
-    "room": {
+    "message-rooms": {
       "model": "message-rooms",
       "via": "messages"
     },
