@@ -120,6 +120,8 @@ module.exports = {
       return ctx.badRequest(null, [{ messages: [{ id: 'No authorization header was found' }] }]);
     }
 
-    ctx.body = sanitizeUser(user);
+    const userInfo = await strapi.query('user-informations').findOne({ user: user.id });
+
+    ctx.body = sanitizeUser({ ...user, ...userInfo });
   },
 };

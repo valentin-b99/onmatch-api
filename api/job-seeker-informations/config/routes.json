@@ -18,6 +18,22 @@
     },
     {
       "method": "GET",
+      "path": "/recruiter/job-seekers",
+      "handler": "job-seeker-informations.recruiterFindJobSeeker",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/recruiter/job-seekers/:id",
+      "handler": "job-seeker-informations.recruiterFindOneJobSeeker",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
       "path": "/job-seeker-informations/count",
       "handler": "job-seeker-informations.count",
       "config": {

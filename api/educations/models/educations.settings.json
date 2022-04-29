@@ -35,16 +35,16 @@
       "required": true,
       "minLength": 2
     },
-    "currentSchool": {
+    "current_school": {
       "type": "boolean",
       "default": false,
       "required": false
     },
-    "fromDate": {
+    "from_date": {
       "type": "date",
       "required": true
     },
-    "toDate": {
+    "to_date": {
       "type": "date",
       "required": true
     }

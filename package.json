@@ -23,6 +23,7 @@
   "dependencies": {
     "knex": "^0.95.11",
     "mysql": "^2.18.1",
+    "socket.io": "^4.4.1",
     "strapi": "3.6.1",
     "strapi-admin": "^3.6.8",
     "strapi-connector-bookshelf": "^3.6.8",

@@ -10,10 +10,16 @@
     "timestamps": true
   },
   "attributes": {
+    "username": {
+      "type": "string",
+      "minLength": 3,
+      "unique": true,
+      "configurable": false,
+      "required": true
+    },
     "email": {
       "type": "email",
       "minLength": 6,
-      "unique": true,
       "configurable": false,
       "required": true
     },
@@ -52,6 +58,22 @@
       "via": "users",
       "plugin": "users-permissions",
       "configurable": false
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "recruiter",
+        "job_seeker"
+      ],
+      "required": true
+    },
+    "rooms": {
+      "via": "users",
+      "collection": "room"
+    },
+    "messages": {
+      "via": "user",
+      "collection": "messages"
     }
   }
 }

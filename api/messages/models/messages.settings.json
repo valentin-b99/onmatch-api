@@ -1,8 +1,9 @@
 {
   "kind": "collectionType",
-  "collectionName": "message",
+  "collectionName": "messages",
   "info": {
-    "name": "Messages"
+    "name": "Messages",
+    "description": ""
   },
   "options": {
     "increments": true,
@@ -12,20 +13,16 @@
   "pluginOptions": {},
   "attributes": {
     "content": {
-      "type": "text",
-      "required": true,
-      "minLength": 1
+      "type": "richtext"
     },
-    "author": {
+    "room": {
+      "model": "message-rooms",
+      "via": "messages"
+    },
+    "user": {
       "plugin": "users-permissions",
-      "model": "user"
-    },
-    "recipient": {
-      "plugin": "users-permissions",
-      "model": "user"
-    },
-    "readed_at": {
-      "type": "datetime"
+      "model": "user",
+      "via": "messages"
     }
   }
 }
