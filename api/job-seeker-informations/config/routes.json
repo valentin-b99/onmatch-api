@@ -2,7 +2,7 @@
   "routes": [
     {
       "method": "GET",
-      "path": "/job-seekers/me",
+      "path": "/job-seeker/me",
       "handler": "job-seeker-informations.findMe",
       "config": {
         "policies": []
@@ -10,8 +10,80 @@
     },
     {
       "method": "GET",
-      "path": "/job-seekers/skills",
+      "path": "/job-seeker/skills",
       "handler": "job-seeker-informations.getSkills",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/job-seeker/skills",
+      "handler": "job-seeker-informations.putSkills",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-seeker/skills/:id",
+      "handler": "job-seeker-informations.deleteSkills",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-seeker/applications",
+      "handler": "job-seeker-informations.getApplication",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-seeker/applications/:id",
+      "handler": "job-seeker-informations.getOneApplication",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/job-seeker/applications/:id",
+      "handler": "job-seeker-informations.postApplication",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-seeker/applications/:id",
+      "handler": "job-seeker-informations.deleteApplication",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/job-seeker/experiences",
+      "handler": "job-seeker-informations.postExperiences",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/job-seeker/experiences/:id",
+      "handler": "job-seeker-informations.patchExperiences",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-seeker/experiences/:id",
+      "handler": "job-seeker-informations.deleteExperiences",
       "config": {
         "policies": []
       }
