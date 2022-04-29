@@ -125,7 +125,7 @@ module.exports = {
     const user_id = ctx.state.user.id;
     const { title, domain, city, school, from_date, to_date, currentSchool } = ctx.request.body;
 
-    const default_date = new Date('01-01-2000').toISOString();
+    const default_date = new Date('2000-01-01').toISOString();
 
     const res = await strapi.query('educations').create({
       user: user_id,
@@ -133,7 +133,7 @@ module.exports = {
       domain: domain,
       school: school,
       city: city,
-      form_date: from_date === '' ? default_date : from_date,
+      from_date: from_date === '' ? default_date : from_date,
       to_date: to_date === '' ? default_date : to_date,
       currentSchool: currentSchool,
     });
