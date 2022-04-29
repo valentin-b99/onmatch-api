@@ -123,19 +123,19 @@ module.exports = {
   },
   postEducations: async ctx => {
     const user_id = ctx.state.user.id;
-    const { title, company, city, description, from_date, to_date, current } = ctx.request.body;
+    const { title, domain, city, school, from_date, to_date, currentSchool } = ctx.request.body;
 
     const default_date = new Date('01-01-2000').toISOString();
 
-    const res = await strapi.query('experiences').create({
+    const res = await strapi.query('educations').create({
       user: user_id,
       title: title,
-      company: company,
-      description: description,
+      domain: domain,
+      school: school,
       city: city,
       form_date: from_date === '' ? default_date : from_date,
       to_date: to_date === '' ? default_date : to_date,
-      current: current,
+      currentSchool: currentSchool,
     });
     res['user'] = user_id;
 
@@ -146,7 +146,7 @@ module.exports = {
     const { id } = ctx.params;
     const body = ctx.request.body;
 
-    const res = await strapi.query('experiences').update(
+    const res = await strapi.query('educations').update(
       { id: id, user: user_id },
       {
         ...body,

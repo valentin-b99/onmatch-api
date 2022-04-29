@@ -89,6 +89,30 @@
       }
     },
     {
+      "method": "POST",
+      "path": "/job-seeker/educations",
+      "handler": "job-seeker-informations.postEducations",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/job-seeker/educations/:id",
+      "handler": "job-seeker-informations.patchEducations",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-seeker/educations/:id",
+      "handler": "job-seeker-informations.deleteEducations",
+      "config": {
+        "policies": []
+      }
+    },
+    {
       "method": "GET",
       "path": "/recruiter/job-seekers",
       "handler": "job-seeker-informations.recruiterFindJobSeeker",
