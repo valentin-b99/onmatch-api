@@ -7,7 +7,63 @@
 
 module.exports = {
   findMe: async ctx => {
-    ctx.send(await strapi.query('job-seeker-informations').findOne({ user: ctx.state.user.id }));
+    const user_id = ctx.state.user.id;
+    const userInfo = await strapi.query('user-informations').findOne({ user: user_id });
+    const skills = await strapi.query('user-has-skills').find({ user: user_id });
+    const educations = await  strapi.query('educations').find({ user: user_id });
+    const experiences = await  strapi.query('experiences').find({ user: user_id });
+
+    const result = {
+      id: userInfo.id,
+      avatar: userInfo.avatar[0].url,
+      firstName: userInfo.first_name,
+      lastName: userInfo.last_name,
+      age: userInfo.birth_date,
+      city: userInfo.city,
+      title: userInfo.title,
+      description: userInfo.description,
+      cv: {
+        firstName: userInfo.first_name,
+        lastName: userInfo.last_name,
+        country: userInfo.country,
+        city: userInfo.city,
+        phone: userInfo.phone,
+        educations: educations.map(education => {
+          return {
+            id: education.id,
+            diploma: education.title,
+            domain: education.domain,
+            school: education.school,
+            city: education.city,
+            currentSchool: education.current_school,
+            from: education.from_date,
+            to: education.to_date,
+          };
+        }),
+        skills: skills.map(skill => {
+          return {
+            id: skill.id,
+            logo: skill.skill.icon.url,
+            name: skill.skill.name,
+            common: skill.common,
+          };
+        }),
+        experiences: experiences.map(experience => {
+          return {
+            id: experience.id,
+            title: experience.title,
+            company: experience.company,
+            city: experience.city,
+            currentSociety: experience.current_company,
+            from: experience.from_date,
+            to: experience.to_date,
+            description: experience.description,
+          };
+        }),
+      },
+    };
+
+    ctx.send(result);
   },
   getSkills: async ctx => {
     ctx.send(await strapi.query('user-has-skills').find({ user: ctx.state.user.id }, ['skill', 'id']));
