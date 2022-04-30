@@ -5,4 +5,17 @@
  * to customize this controller
  */
 
-module.exports = {};
+module.exports = {
+  create: async ctx => {
+    const { job_offer, status } = ctx.request.body;
+    const user = ctx.state.user.id;
+
+    await strapi.query('job-offer-status').create({
+      user: user,
+      job_offer: job_offer,
+      status: status,
+    });
+
+    ctx.send('Success');
+  },
+};
