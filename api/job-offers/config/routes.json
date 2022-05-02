@@ -26,24 +26,24 @@
     },
     {
       "method": "POST",
-      "path": "/job-offers",
-      "handler": "job-offers.create",
+      "path": "/recruiter/job-offers",
+      "handler": "job-offers.createJobOffer",
       "config": {
         "policies": []
       }
     },
     {
-      "method": "PUT",
-      "path": "/job-offers/:id",
-      "handler": "job-offers.update",
+      "method": "PATCH",
+      "path": "/recruiter/job-offers/:id",
+      "handler": "job-offers.patchJobOffer",
       "config": {
         "policies": []
       }
     },
     {
       "method": "DELETE",
-      "path": "/job-offers/:id",
-      "handler": "job-offers.delete",
+      "path": "/recruiter/job-offers/:id",
+      "handler": "job-offers.deleteJobOffer",
       "config": {
         "policies": []
       }
