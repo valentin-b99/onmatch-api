@@ -12,11 +12,6 @@
  */
 
 
-async function userExist(id) {
-  const user = await strapi.query('user').findOne({ id });
-  return user;
-}
-
 async function getRoom(id) {
   const room = await strapi.query('message-rooms').findOne({ id });
   return room;
@@ -53,37 +48,21 @@ module.exports = () => {
 
     socket.on('sendMessage', async function(data, callback) {
       try {
-        const user = await userExist(data.userId);
-        if (user) {
-          io.to(user.id).emit('newMessage', {
-            message: data.message,
-            user: user.username,
-          });
-        } else {
-          callback('User not found');
-        }
-        callback();
-      } catch (err) {
-        console.log(err);
-      }
-    });
-
-    socket.on('testRoom', async function(data, callback) {
-      try {
         const room = await getRoom(data.roomId);
 
         if (room) {
           if (userIsInRoom(data.userId, room)) {
-            const test = await strapi.query('messages').create({
+            const newMessage = await strapi.query('messages').create({
               content: data.message,
               user: data.userId,
-              'message-room': data.roomId,
+              'message-rooms': data.roomId,
             });
 
             io.to(data.roomId).emit('newMessage', {
               message: data.message,
               user: data.userId,
-              id: test.id,
+              id: newMessage.id,
+              updated_at: newMessage.updated_at,
             });
           } else {
             callback('User not in room');
