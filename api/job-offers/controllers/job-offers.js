@@ -10,31 +10,56 @@ async function createMultipleJobOffersResponse(init) {
 
   for (const elem of init) {
     const questionsQuery = await strapi.query('job-offer-questions').find({ job_offer: elem.id });
+    const jobContracts = await strapi.query('job-offer-has-job-contracts').find({ job_offer: elem.id });
+    const jobPositionTakings = await strapi.query('job-offer-has-job-position-takings').find({ job_offer: elem.id });
+    const jobSalaries = await strapi.query('job-offer-has-job-salaries').find({ job_offer: elem.id });
+    const jobSkills = await strapi.query('job-offer-has-skills').find({ job_offer: elem.id });
 
 
-    const questions = questionsQuery.map(question => {
-      return question.text;
-    });
+    const questions = questionsQuery.map(question => question.text);
 
-    result.push({ ...questionsQuery[0].job_offer, questions });
+    const job_contracts = jobContracts.map(jobContract => jobContract.job_contract);
+
+    const job_position_takings = jobPositionTakings.map(jobPositionTaking => jobPositionTaking.job_position_taking);
+
+    const job_salaries = jobSalaries.map(jobSalary => jobSalary.job_salary);
+
+    const job_skills = jobSkills.map(jobSkill => jobSkill.skill);
+
+    const details = { job_contracts, job_position_takings, job_salaries };
+
+    result.push({ ...elem, details, job_skills, questions });
   }
 
   return result;
 }
 
-async function createOneJobOfferResponse(job_offer_id) {
+async function createOneJobOfferResponse(job_offer_id, company) {
   const questionsQuery = await strapi.query('job-offer-questions').find({ job_offer: job_offer_id });
+  const jobContracts = await strapi.query('job-offer-has-job-contracts').find({ job_offer: job_offer_id });
+  const jobPositionTakings = await strapi.query('job-offer-has-job-position-takings').find({ job_offer: job_offer_id });
+  const jobSalaries = await strapi.query('job-offer-has-job-salaries').find({ job_offer: job_offer_id });
+  const jobSkills = await strapi.query('job-offer-has-skills').find({ job_offer: job_offer_id });
 
-  const questions = questionsQuery.map(question => {
-    return question.text;
-  });
+  const questions = questionsQuery.map(question => question.text);
 
-  return { ...questionsQuery[0].job_offer, questions };
+  const job_contracts = jobContracts.map(jobContract => jobContract.job_contract);
+
+  const job_position_takings = jobPositionTakings.map(jobPositionTaking => jobPositionTaking.job_position_taking);
+
+  const job_salaries = jobSalaries.map(jobSalary => jobSalary.job_salary);
+
+  const job_skills = jobSkills.map(jobSkill => jobSkill.skill);
+
+  const details = { job_contracts, job_position_takings, job_salaries };
+
+
+  return { ...questionsQuery[0].job_offer, company, details, job_skills, questions };
 }
 
 module.exports = {
   find: async ctx => {
-    let init = await strapi.query('job-offers').find({ company: ctx.state.user.id });
+    let init = await strapi.query('job-offers').find({ _limit: -1 });
 
     const result = await createMultipleJobOffersResponse(init);
 
@@ -43,12 +68,22 @@ module.exports = {
   findOne: async ctx => {
     const { id } = ctx.params;
 
-    const result = await createOneJobOfferResponse(id);
+    let init = await strapi.query('job-offers').find({ id: id });
+
+    const result = await createOneJobOfferResponse(id, init[0].company);
 
     ctx.send(result);
   },
   jobSeekerFind: async ctx => {
-    let init = await strapi.query('job-offers');
+    const { limit } = ctx.query;
+    const knex = strapi.connections.default;
+
+    let init = await knex('job_offer')
+      .whereNull('job_seeker_job_offer_status.id')
+      .leftJoin('job_seeker_job_offer_status', 'job_offer.id', 'job_seeker_job_offer_status.id')
+      .select('job_offer.*').limit(limit ?? 50);
+
+    init = Object.values(JSON.parse(JSON.stringify(init)));
 
     const result = await createMultipleJobOffersResponse(init);
 
@@ -57,7 +92,9 @@ module.exports = {
   jobSeekerFindOne: async ctx => {
     const { id } = ctx.params;
 
-    const result = await createOneJobOfferResponse(id);
+    let init = await strapi.query('job-offers').find({ id: id });
+
+    const result = await createOneJobOfferResponse(id, init[0].company);
 
     ctx.send(result);
   },
