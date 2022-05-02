@@ -2,6 +2,22 @@
   "routes": [
     {
       "method": "GET",
+      "path": "/recruiter/cvs",
+      "handler": "recruiter-informations.findCvs",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/recruiter/cvs/:id",
+      "handler": "recruiter-informations.findOneCvs",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
       "path": "/recruiter-informations",
       "handler": "recruiter-informations.find",
       "config": {
