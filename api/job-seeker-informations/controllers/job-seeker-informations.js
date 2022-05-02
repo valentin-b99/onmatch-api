@@ -8,18 +8,29 @@
 module.exports = {
   findMe: async ctx => {
     const user_id = ctx.state.user.id;
+    console.log(ctx.state.user)
     const userInfo = await strapi.query('user-informations').findOne({ user: user_id });
     const skills = await strapi.query('user-has-skills').find({ user: user_id });
-    const educations = await  strapi.query('educations').find({ user: user_id });
-    const experiences = await  strapi.query('experiences').find({ user: user_id });
+    const educations = await strapi.query('educations').find({ user: user_id });
+    const experiences = await strapi.query('experiences').find({ user: user_id });
     let js_applications = await strapi.query('job-seeker-applications').find({ user: user_id });
-    js_applications.reverse((a, b) => {
-      const up_a = new Date(a.updated_at);
-      const up_b = new Date(b.updated_at);
-      return up_a - up_b;
-    });
-    const company = await strapi.query('companies').findOne({ id: js_applications[0].job_offer.company }, ['logo']);
-    const lastOffer = { ...js_applications[0], company: company };
+    // console.log(js_applications)
+    let lastOffer = null;
+    if (js_applications.length > 0) {
+      js_applications.reverse((a, b) =>  new Date(a.updated_at) - new Date(b.updated_at));
+      const company = await strapi.query('companies').findOne({ id: js_applications[0].job_offer.company }, ['logo']);
+      // lastOffer = { ...js_applications[0], company: company };
+      lastOffer = {
+        id: js_applications[0].id,
+        title: js_applications[0].job_offer.title,
+        logo: company.logo.url,
+        status: js_applications[0].status,
+        created_at: js_applications[0].created_at,
+        updated_at: js_applications[0].updated_at,
+      };
+    } else {
+      lastOffer = {};
+    }
 
     const result = {
       id: userInfo.id,
@@ -69,17 +80,8 @@ module.exports = {
           };
         }),
       },
-      lastOffer: {
-        id: js_applications && lastOffer.id,
-        title: js_applications && lastOffer.job_offer.title,
-        logo: js_applications && lastOffer.company.logo.url,
-        status: js_applications && lastOffer.status,
-        created_at: js_applications && lastOffer.created_at,
-        updated_at: js_applications && lastOffer.updated_at,
-      },
-      lastMessage: {
-
-      }
+      lastOffer: lastOffer,
+      lastMessage: {},
     };
 
     ctx.send(result);
