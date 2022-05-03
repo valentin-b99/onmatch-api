@@ -34,12 +34,12 @@ async function createMultipleJobOffersResponse(init) {
   return result;
 }
 
-async function createOneJobOfferResponse(job_offer_id, company) {
-  const questionsQuery = await strapi.query('job-offer-questions').find({ job_offer: job_offer_id });
-  const jobContracts = await strapi.query('job-offer-has-job-contracts').find({ job_offer: job_offer_id });
-  const jobPositionTakings = await strapi.query('job-offer-has-job-position-takings').find({ job_offer: job_offer_id });
-  const jobSalaries = await strapi.query('job-offer-has-job-salaries').find({ job_offer: job_offer_id });
-  const jobSkills = await strapi.query('job-offer-has-skills').find({ job_offer: job_offer_id });
+async function createOneJobOfferResponse(job_offer, company) {
+  const questionsQuery = await strapi.query('job-offer-questions').find({ job_offer: job_offer.id });
+  const jobContracts = await strapi.query('job-offer-has-job-contracts').find({ job_offer: job_offer.id });
+  const jobPositionTakings = await strapi.query('job-offer-has-job-position-takings').find({ job_offer: job_offer.id });
+  const jobSalaries = await strapi.query('job-offer-has-job-salaries').find({ job_offer: job_offer.id });
+  const jobSkills = await strapi.query('job-offer-has-skills').find({ job_offer: job_offer.id });
 
   const questions = questionsQuery.map(question => question.text);
 
@@ -54,7 +54,7 @@ async function createOneJobOfferResponse(job_offer_id, company) {
   const details = { job_contracts, job_position_takings, job_salaries };
 
 
-  return { ...questionsQuery[0].job_offer, company, details, job_skills, questions };
+  return { ...job_offer, company, details, job_skills, questions };
 }
 
 module.exports = {
@@ -92,10 +92,13 @@ module.exports = {
   jobSeekerFindOne: async ctx => {
     const { id } = ctx.params;
 
-    let init = await strapi.query('job-offers').find({ id: id });
+    let init = await strapi.query('job-offers').findOne({ id: id });
 
-    const result = await createOneJobOfferResponse(id, init[0].company);
+    if (init === null) ctx.send({});
+    else {
+      const result = await createOneJobOfferResponse(init, init?.company);
 
-    ctx.send(result);
+      ctx.send(result);
+    }
   },
 };
