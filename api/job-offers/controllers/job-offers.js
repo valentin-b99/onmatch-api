@@ -59,20 +59,28 @@ async function createOneJobOfferResponse(job_offer, company) {
 
 module.exports = {
   find: async ctx => {
-    let init = await strapi.query('job-offers').find({ _limit: -1 });
+    const user_id = ctx.state.user.id;
+
+    const { id } = await strapi.query('companies').findOne({ user: user_id });
+
+    let init = await strapi.query('job-offers').find({ company: id });
 
     const result = await createMultipleJobOffersResponse(init);
 
     ctx.send(result);
+
   },
   findOne: async ctx => {
     const { id } = ctx.params;
 
-    let init = await strapi.query('job-offers').find({ id: id });
+    let init = await strapi.query('job-offers').findOne({ id: id });
 
-    const result = await createOneJobOfferResponse(id, init[0].company);
+    if (init === null) ctx.send({});
+    else {
+      const result = await createOneJobOfferResponse(init, init?.company);
 
-    ctx.send(result);
+      ctx.send(result);
+    }
   },
   jobSeekerFind: async ctx => {
     const { limit } = ctx.query;
