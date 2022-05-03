@@ -111,8 +111,12 @@ module.exports = {
   },
   createJobOffer: async ctx => {
     const body = ctx.request.body;
+    const user_id = ctx.state.user.id;
+    const { id } = await strapi.query('companies').findOne({ user: user_id });
 
-    strapi.query('job-offers').create(body.job_offer);
+    console.log(body.job_offer)
+
+    strapi.query('job-offers').create({ ...body.job_offer, company: id });
 
     for (const jobContract of body.job_contracts) {
       strapi.query('job-offer-has-job-contracts').create(jobContract);
@@ -128,54 +132,6 @@ module.exports = {
 
     for (const skill of body.skills) {
       strapi.query('job-offer-has-skills').create(skill);
-    }
-
-    ctx.send('Success');
-  },
-  patchJobOffer: async ctx => {
-    const { id } = ctx.params;
-    const body = ctx.request.body;
-
-    await strapi.query('job-offers').update({ id: id }, body);
-
-    ctx.send('Success');
-  },
-  deleteJobOffer: async ctx => {
-    const { id } = ctx.params;
-
-    await strapi.query('job-offers').delete({ id: id });
-    await strapi.query('job-offer-has-job-contracts').delete({ job_offer: id });
-    await strapi.query('job-offer-has-position-takings').delete({ job_offer: id });
-    await strapi.query('job-offer-has-job-salaries').delete({ job_offer: id });
-    await strapi.query('job-offer-has-skills').delete({ job_offer: id });
-
-    ctx.send('Success');
-  },
-  createJobOffer: async ctx => {
-    const body = ctx.request.body;
-
-    const result = await strapi.query('job-offers').create(body.job_offer);
-
-    const job_offer = result.id;
-
-    for (const jobContract of body.job_contracts) {
-      const job_contract = jobContract.job_contract;
-      strapi.query('job-offer-has-job-contracts').create({ job_offer, job_contract });
-    }
-
-    for (const positionTaking of body.position_takings) {
-      const job_position_taking = positionTaking.job_position_taking;
-      await strapi.query('job-offer-has-job-position-takings').create({ job_offer, job_position_taking });
-    }
-
-    for (const jobSalary of body.job_salaries) {
-      const job_salary = jobSalary.job_salary;
-      await strapi.query('job-offer-has-job-salaries').create({ job_offer, job_salary });
-    }
-
-    for (const skillBody of body.skills) {
-      const skill = skillBody.skill;
-      await strapi.query('job-offer-has-skills').create({ job_offer, skill });
     }
 
     ctx.send('Success');
