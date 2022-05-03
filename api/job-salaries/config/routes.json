@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/job-salaries",
+      "handler": "job-salaries.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-salaries/count",
+      "handler": "job-salaries.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-salaries/:id",
+      "handler": "job-salaries.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/job-salaries",
+      "handler": "job-salaries.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/job-salaries/:id",
+      "handler": "job-salaries.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-salaries/:id",
+      "handler": "job-salaries.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

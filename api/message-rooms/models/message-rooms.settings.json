@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "message-rooms",
+  "info": {
+    "name": "Message Rooms",
+    "description": ""
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "uuid": {
+      "type": "uid"
+    },
+    "users": {
+      "plugin": "users-permissions",
+      "collection": "user",
+      "via": "message-rooms",
+      "dominant": true
+    },
+    "messages": {
+      "via": "message-rooms",
+      "collection": "messages"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/user-has-skills",
+      "handler": "user-has-skills.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/user-has-skills/count",
+      "handler": "user-has-skills.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/user-has-skills/:id",
+      "handler": "user-has-skills.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/user-has-skills",
+      "handler": "user-has-skills.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/user-has-skills/:id",
+      "handler": "user-has-skills.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/user-has-skills/:id",
+      "handler": "user-has-skills.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

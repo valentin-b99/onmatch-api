@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/job-contracts",
+      "handler": "job-contracts.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-contracts/count",
+      "handler": "job-contracts.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-contracts/:id",
+      "handler": "job-contracts.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/job-contracts",
+      "handler": "job-contracts.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/job-contracts/:id",
+      "handler": "job-contracts.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-contracts/:id",
+      "handler": "job-contracts.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

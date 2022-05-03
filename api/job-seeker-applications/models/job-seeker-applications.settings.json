@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_seeker_application",
+  "info": {
+    "name": "Job Seeker Applications"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "job_offer": {
+      "model": "job-offers"
+    },
+    "user": {
+      "plugin": "users-permissions",
+      "model": "user"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "accepted",
+        "refused",
+        "waiting",
+        "pre_interview_viewed"
+      ],
+      "required": true,
+      "default": "waiting"
+    }
+  }
+}

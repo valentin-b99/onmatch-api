@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/job-offer-statuses",
+      "handler": "job-offer-status.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-offer-statuses/count",
+      "handler": "job-offer-status.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-offer-statuses/:id",
+      "handler": "job-offer-status.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/job-offer-statuses",
+      "handler": "job-offer-status.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/job-offer-statuses/:id",
+      "handler": "job-offer-status.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-offer-statuses/:id",
+      "handler": "job-offer-status.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

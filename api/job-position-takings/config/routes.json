@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/job-position-takings",
+      "handler": "job-position-takings.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-position-takings/count",
+      "handler": "job-position-takings.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/job-position-takings/:id",
+      "handler": "job-position-takings.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/job-position-takings",
+      "handler": "job-position-takings.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/job-position-takings/:id",
+      "handler": "job-position-takings.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/job-position-takings/:id",
+      "handler": "job-position-takings.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

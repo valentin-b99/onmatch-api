@@ -17,13 +17,13 @@
     "eslint-plugin-jest": "^26.1.0",
     "jest": "^27.5.1",
     "nodemailer-mock": "^1.5.11",
-    "sqlite3": "^5.0.2",
+    "sqlite3": "^5.0.5",
     "supertest": "^6.2.2"
   },
   "dependencies": {
-    "strapi-provider-email-mocknodemailer": "file:providers/strapi-provider-email-mocknodemailer",
     "knex": "^0.95.11",
     "mysql": "^2.18.1",
+    "socket.io": "^4.4.1",
     "strapi": "3.6.1",
     "strapi-admin": "^3.6.8",
     "strapi-connector-bookshelf": "^3.6.8",
@@ -35,6 +35,7 @@
     "strapi-plugin-sentry": "^3.6.8",
     "strapi-plugin-upload": "^3.6.8",
     "strapi-plugin-users-permissions": "^3.6.8",
+    "strapi-provider-email-mocknodemailer": "file:providers/strapi-provider-email-mocknodemailer",
     "strapi-utils": "3.6.1"
   },
   "author": {
