@@ -34,7 +34,7 @@ module.exports = {
 
     const result = {
       id: userInfo.id,
-      avatar: userInfo.avatar[0].url,
+      avatar: userInfo.avatar?.[0]?.url,
       firstName: userInfo.first_name,
       lastName: userInfo.last_name,
       age: userInfo.birth_date,
@@ -243,10 +243,71 @@ module.exports = {
     ctx.send(res);
   },
   recruiterFindJobSeeker: async ctx => {
-    ctx.send(await strapi.query('job-seeker-informations').find({ _limit: -1 }));
+    const { limit } = ctx.query;
+
+    const jobSeekers = await strapi.query('job-seeker-informations').find({ _limit: limit ?? 50 });
+
+    const result = [];
+
+    for (const jobSeeker of jobSeekers) {
+      const userInfo = await strapi.query('user-informations').findOne({ user: jobSeeker.user.id });
+      const skills = await strapi.query('user-has-skills').find({ user: jobSeeker.user.id });
+      const education = await strapi.query('educations').findOne({ user: jobSeeker.user.id, current_school: 1 });
+      const experience = await strapi.query('experiences').findOne({ user: jobSeeker.user.id, current_company: 1 });
+
+      const job_seeker = {
+        id: userInfo.id,
+        avatar: userInfo.avatar?.[0]?.url,
+        firstName: userInfo.first_name,
+        lastName: userInfo.last_name,
+        city: userInfo.city,
+        title: userInfo.title,
+        description: userInfo.description,
+        education,
+        skills: skills.map(skill => {
+          return {
+            id: skill.id,
+            logo: skill.skill.icon.url,
+            name: skill.skill.name,
+            common: skill.common,
+          };
+        }),
+        experience,
+        job_offer: null,
+      };
+
+      result.push(job_seeker);
+    }
+
+    ctx.send(result);
   },
   recruiterFindOneJobSeeker: async ctx => {
     const { id } = ctx.params;
-    ctx.send(await strapi.query('job-seeker-informations').findOne({ user: id }));
+
+    const userInfo = await strapi.query('user-informations').findOne({ user: id });
+    const skills = await strapi.query('user-has-skills').find({ user: id });
+    const education = await strapi.query('educations').findOne({ user: id, current_school: 1 });
+    const experience = await strapi.query('experiences').findOne({ user: id, current_company: 1 });
+
+    return {
+      id: userInfo.id,
+      avatar: userInfo.avatar?.[0]?.url,
+      firstName: userInfo.first_name,
+      lastName: userInfo.last_name,
+      city: userInfo.city,
+      title: userInfo.title,
+      description: userInfo.description,
+      education,
+      skills: skills.map(skill => {
+        return {
+          id: skill.id,
+          logo: skill.skill.icon.url,
+          name: skill.skill.name,
+          common: skill.common,
+        };
+      }),
+      experience,
+      job_offer: null,
+    };
   },
 };
