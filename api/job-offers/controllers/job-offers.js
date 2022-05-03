@@ -101,4 +101,46 @@ module.exports = {
       ctx.send(result);
     }
   },
+  createJobOffer: async ctx => {
+    const body = ctx.request.body;
+
+    strapi.query('job-offers').create(body.job_offer);
+
+    for (const jobContract of body.job_contracts) {
+      strapi.query('job-offer-has-job-contracts').create(jobContract);
+    }
+
+    for (const positionTaking of body.position_takings) {
+      strapi.query('job-offer-has-position-takings').create(positionTaking);
+    }
+
+    for (const jobSalary of body.job_salaries) {
+      strapi.query('job-offer-has-job-salaries').create(jobSalary);
+    }
+
+    for (const skill of body.skills) {
+      strapi.query('job-offer-has-skills').create(skill);
+    }
+
+    ctx.send('Success');
+  },
+  patchJobOffer: async ctx => {
+    const { id } = ctx.params;
+    const body = ctx.request.body;
+
+    await strapi.query('job-offers').update({ id: id }, body);
+
+    ctx.send('Success');
+  },
+  deleteJobOffer: async ctx => {
+    const { id } = ctx.params;
+
+    await strapi.query('job-offers').delete({ id: id });
+    await strapi.query('job-offer-has-job-contracts').delete({ job_offer: id });
+    await strapi.query('job-offer-has-position-takings').delete({ job_offer: id });
+    await strapi.query('job-offer-has-job-salaries').delete({ job_offer: id });
+    await strapi.query('job-offer-has-skills').delete({ job_offer: id });
+
+    ctx.send('Success');
+  },
 };
