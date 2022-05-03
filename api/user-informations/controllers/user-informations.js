@@ -5,4 +5,11 @@
  * to customize this controller
  */
 
-module.exports = {};
+module.exports = {
+  findOne: async ctx => {
+    const { id } = ctx.params;
+
+    const res = await strapi.query('user-informations').findOne({ user: id });
+    ctx.send(res);
+  },
+};

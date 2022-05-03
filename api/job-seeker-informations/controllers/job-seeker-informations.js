@@ -8,7 +8,6 @@
 module.exports = {
   findMe: async ctx => {
     const user_id = ctx.state.user.id;
-    console.log(ctx.state.user)
     const userInfo = await strapi.query('user-informations').findOne({ user: user_id });
     const skills = await strapi.query('user-has-skills').find({ user: user_id });
     const educations = await strapi.query('educations').find({ user: user_id });
@@ -19,6 +18,7 @@ module.exports = {
     if (js_applications.length > 0) {
       js_applications.reverse((a, b) =>  new Date(a.updated_at) - new Date(b.updated_at));
       const company = await strapi.query('companies').findOne({ id: js_applications[0].job_offer.company }, ['logo']);
+      console.log(company)
       // lastOffer = { ...js_applications[0], company: company };
       lastOffer = {
         id: js_applications[0].id,
