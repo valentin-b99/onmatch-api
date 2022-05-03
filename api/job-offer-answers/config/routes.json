@@ -2,8 +2,16 @@
   "routes": [
     {
       "method": "GET",
-      "path": "/job-offer-answers",
-      "handler": "job-offer-answers.find",
+      "path": "/job-seeker/job-offer-answers/:id",
+      "handler": "job-offer-answers.jobSeekerFind",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/recruiter/job-offer-answers/:id",
+      "handler": "job-offer-answers.recruiterFind",
       "config": {
         "policies": []
       }
@@ -26,7 +34,7 @@
     },
     {
       "method": "POST",
-      "path": "/job-offer-answers",
+      "path": "/job-seeker/job-offer-answers",
       "handler": "job-offer-answers.create",
       "config": {
         "policies": []
