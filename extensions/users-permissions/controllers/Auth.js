@@ -528,7 +528,8 @@ module.exports = {
         user: sanitizedUser,
       });
     } catch (err) {
-      const adminError = { id: 'Auth.form.error.email.taken', message: 'Email already taken' };
+      const adminError = { id: 'Auth.form.error.unknown', message: 'An error occured... Check console' };
+      console.error(err);
 
       ctx.badRequest(null, formatError(adminError));
     }
