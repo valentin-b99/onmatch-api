@@ -1,4 +1,4 @@
-FROM strapi/strapi:3.6.8-node14-alpine
+FROM strapi/base:14-alpine
 
 ARG NODE_ENV=production
 ARG PORT=80
