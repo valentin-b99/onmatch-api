@@ -2,13 +2,22 @@ version: '3.3'
 
 services:
   onmatch-api:
-    image: strapi/strapi
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      args:
+        - NODE_ENV=${NODE_ENV}
+        - PORT=${PORT}
+    image: onmatch-api:local
     container_name: onmatch-api
     env_file: .env
     networks:
       - onmatch-api-network
     volumes:
       - ./:/srv/app
+      - /srv/app/node_modules
+      - /srv/app/.cache
+      - /srv/app/build
     ports:
       - 1337:1337
 
