@@ -18,6 +18,7 @@ services:
       - /srv/app/node_modules
       - /srv/app/.cache
       - /srv/app/build
+      - onmatch-strapi-uploads:/srv/app/public/uploads
     ports:
       - 1337:1337
 
@@ -38,3 +39,4 @@ networks:
 
 volumes:
   onmatch-strapi-data:
+  onmatch-strapi-uploads:

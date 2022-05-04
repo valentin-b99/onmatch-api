@@ -28,9 +28,13 @@ services:
       - /srv/app/node_modules
       - /srv/app/.cache
       - /srv/app/build
+      - onmatch-strapi-uploads:/srv/app/public/uploads
 
 networks:
   traefik:
     external: true
   mariadb:
     external: true
+
+volumes:
+  onmatch-strapi-uploads:
