@@ -14,7 +14,8 @@ async function createMultipleJobOffersResponse(init) {
     const jobPositionTakings = await strapi.query('job-offer-has-job-position-takings').find({ job_offer: elem.id });
     const jobSalaries = await strapi.query('job-offer-has-job-salaries').find({ job_offer: elem.id });
     const jobSkills = await strapi.query('job-offer-has-skills').find({ job_offer: elem.id });
-    const company = await strapi.query('companies').findOne({ id: elem.company });
+    const company = await strapi.query('companies').findOne({ id: elem.company.id });
+
 
 
     const questions = questionsQuery.map(question => question.text);
@@ -41,7 +42,6 @@ async function createOneJobOfferResponse(job_offer, company) {
   const jobPositionTakings = await strapi.query('job-offer-has-job-position-takings').find({ job_offer: job_offer.id });
   const jobSalaries = await strapi.query('job-offer-has-job-salaries').find({ job_offer: job_offer.id });
   const jobSkills = await strapi.query('job-offer-has-skills').find({ job_offer: job_offer.id });
-
   const questions = questionsQuery.map(question => question.text);
 
   const job_contracts = jobContracts.map(jobContract => jobContract.job_contract);
@@ -62,9 +62,9 @@ module.exports = {
   find: async ctx => {
     const user_id = ctx.state.user.id;
 
-    const { id } = await strapi.query('companies').findOne({ user: user_id });
+    const company = await strapi.query('companies').findOne({ user: user_id });
 
-    let init = await strapi.query('job-offers').find({ company: id });
+    let init = await strapi.query('job-offers').find({ company: company.id });
 
     const result = await createMultipleJobOffersResponse(init);
 
