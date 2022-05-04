@@ -34,7 +34,7 @@ module.exports = {
 
     const result = {
       id: userInfo.id,
-      avatar: userInfo.avatar?.[0]?.url,
+      avatar: userInfo?.avatar?.[0]?.url,
       firstName: userInfo.first_name,
       lastName: userInfo.last_name,
       age: userInfo.birth_date,
