@@ -42,6 +42,14 @@
     },
     {
       "method": "DELETE",
+      "path": "/user-has-skills",
+      "handler": "user-has-skills.deleteAll",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
       "path": "/user-has-skills/:id",
       "handler": "user-has-skills.delete",
       "config": {

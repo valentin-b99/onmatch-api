@@ -13,7 +13,7 @@ module.exports = {
       const userInfo = await strapi.query('user-informations').findOne({ user: cv.user_id });
       const userSkills = await strapi.query('user-has-skills').find({ user: cv.user_id });
       return {
-        id: userInfo.id,
+        id: userInfo.user.id,
         avatar: userInfo?.avatar[0].url,
         firstName: userInfo.first_name,
         lastName: userInfo.last_name,

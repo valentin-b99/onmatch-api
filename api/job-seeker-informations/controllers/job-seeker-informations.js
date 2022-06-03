@@ -15,10 +15,10 @@ module.exports = {
     let js_applications = await strapi.query('job-seeker-applications').find({ user: user_id });
     // console.log(js_applications)
     let lastOffer = null;
+    let lastMessages = null;
     if (js_applications.length > 0) {
       js_applications.reverse((a, b) =>  new Date(a.updated_at) - new Date(b.updated_at));
       const company = await strapi.query('companies').findOne({ id: js_applications[0].job_offer.company }, ['logo']);
-      console.log(company)
       // lastOffer = { ...js_applications[0], company: company };
       lastOffer = {
         id: js_applications[0].id,
@@ -28,12 +28,14 @@ module.exports = {
         created_at: js_applications[0].created_at,
         updated_at: js_applications[0].updated_at,
       };
+      lastMessages = {};
     } else {
       lastOffer = {};
+      lastMessages = {};
     }
 
     const result = {
-      id: userInfo.id,
+      id: userInfo.user.id,
       avatar: userInfo?.avatar?.[0]?.url,
       firstName: userInfo.first_name,
       lastName: userInfo.last_name,
@@ -81,7 +83,7 @@ module.exports = {
         }),
       },
       lastOffer: lastOffer,
-      lastMessage: {},
+      lastMessage: lastMessages,
     };
 
     ctx.send(result);

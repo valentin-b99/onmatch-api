@@ -10,6 +10,14 @@
     },
     {
       "method": "GET",
+      "path": "/user-has-job-contracts/me",
+      "handler": "user-has-job-work-hours.findMe",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
       "path": "/user-has-job-contracts/count",
       "handler": "user-has-job-contracts.count",
       "config": {
@@ -44,6 +52,14 @@
       "method": "DELETE",
       "path": "/user-has-job-contracts/:id",
       "handler": "user-has-job-contracts.delete",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/user-has-job-contracts",
+      "handler": "user-has-job-contracts.deleteAll",
       "config": {
         "policies": []
       }

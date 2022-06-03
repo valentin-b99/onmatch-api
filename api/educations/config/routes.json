@@ -10,6 +10,14 @@
     },
     {
       "method": "GET",
+      "path": "/educations/me",
+      "handler": "educations.findMe",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
       "path": "/educations/count",
       "handler": "educations.count",
       "config": {
@@ -20,6 +28,14 @@
       "method": "GET",
       "path": "/educations/:id",
       "handler": "educations.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/educations/addEducation",
+      "handler": "educations.addEducation",
       "config": {
         "policies": []
       }

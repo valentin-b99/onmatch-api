@@ -2,6 +2,14 @@
   "routes": [
     {
       "method": "GET",
+      "path": "/experiences/me",
+      "handler": "experiences.findMe",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
       "path": "/experiences",
       "handler": "experiences.find",
       "config": {
@@ -28,6 +36,14 @@
       "method": "POST",
       "path": "/experiences",
       "handler": "experiences.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/experiences/addExperience",
+      "handler": "experiences.addExperience",
       "config": {
         "policies": []
       }

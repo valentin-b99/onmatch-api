@@ -10,6 +10,14 @@
     },
     {
       "method": "GET",
+      "path": "/user-has-job-work-hours/me",
+      "handler": "user-has-job-work-hours.findMe",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
       "path": "/user-has-job-work-hours/count",
       "handler": "user-has-job-work-hours.count",
       "config": {
@@ -44,6 +52,14 @@
       "method": "DELETE",
       "path": "/user-has-job-work-hours/:id",
       "handler": "user-has-job-work-hours.delete",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/user-has-job-work-hours",
+      "handler": "user-has-job-work-hours.deleteAll",
       "config": {
         "policies": []
       }

@@ -5,4 +5,33 @@
  * to customize this controller
  */
 
-module.exports = {};
+module.exports = {
+  create: async ctx => {
+    const user_id = ctx.state.user.id;
+    const { data } = ctx.request.body;
+
+    const result = await strapi.query('user-has-job-work-hours').create({
+      user: user_id,
+      job_work_hour: data.jobWorkHoursId,
+    });
+    ctx.send(result);
+  },
+  deleteAll: async ctx => {
+    const user_id = ctx.state.user.id;
+
+    const result = await strapi.query('user-has-job-work-hours').delete({
+      user: user_id,
+    });
+
+    ctx.send(result);
+  },
+  findMe: async ctx => {
+    const user_id = ctx.state.user.id;
+
+    const result = await strapi.query('user-has-job-work-hours').find({
+      user: user_id,
+    });
+
+    ctx.send(result);
+  },
+};
