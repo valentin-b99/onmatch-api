@@ -6,6 +6,14 @@
  */
 
 module.exports = {
+  deleteAll: async ctx => {
+    const user_id = ctx.state.user.id;
+
+    const res = await strapi.query('job-seeker-informations').delete({
+      user: user_id,
+    });
+    ctx.send(res);
+  },
   findMe: async ctx => {
     const user_id = ctx.state.user.id;
     const userInfo = await strapi.query('user-informations').findOne({ user: user_id });
@@ -116,9 +124,17 @@ module.exports = {
   },
   getApplication: async ctx => {
     const user_id = ctx.state.user.id;
+    const { search } = ctx.request.query;
 
-    const js_applications = await strapi.query('job-seeker-applications').find({ user: user_id });
+    let js_applications = await strapi.query('job-seeker-applications').find({
+      _where: [{
+        user: user_id,
+      }],
+    });
 
+    if (search !== '')
+      js_applications
+        = js_applications.filter(x => x.job_offer.title.toLowerCase().includes(search?.toLowerCase() ?? ''));
 
     const result = await Promise.all(js_applications.map(async value => {
       const company = await strapi.query('companies').findOne({ id: value.job_offer.company }, ['logo']);

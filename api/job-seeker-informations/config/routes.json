@@ -162,6 +162,14 @@
     },
     {
       "method": "DELETE",
+      "path": "/job-seeker-informations",
+      "handler": "job-seeker-informations.deleteAll",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
       "path": "/job-seeker-informations/:id",
       "handler": "job-seeker-informations.delete",
       "config": {

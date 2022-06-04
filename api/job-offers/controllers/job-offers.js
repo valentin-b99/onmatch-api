@@ -17,7 +17,6 @@ async function createMultipleJobOffersResponse(init) {
     const company = await strapi.query('companies').findOne({ id: elem.company.id });
 
 
-
     const questions = questionsQuery.map(question => question.text);
 
     const job_contracts = jobContracts.map(jobContract => jobContract.job_contract);
@@ -61,15 +60,21 @@ async function createOneJobOfferResponse(job_offer, company) {
 module.exports = {
   find: async ctx => {
     const user_id = ctx.state.user.id;
+    const { search } = ctx.request.query;
 
     const company = await strapi.query('companies').findOne({ user: user_id });
 
-    let init = await strapi.query('job-offers').find({ company: company.id });
+    let init = await strapi.query('job-offers').find({
+      _where: [{
+        title_contains: search,
+      },{
+        company: company.id,
+      }],
+    });
 
     const result = await createMultipleJobOffersResponse(init);
 
     ctx.send(result);
-
   },
   findOne: async ctx => {
     const { id } = ctx.params;
