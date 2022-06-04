@@ -7,9 +7,11 @@
 
 module.exports = {
   findCvs: async ctx => {
+    const { search } = ctx.request.query;
+
     const jsa = await strapi.query('job-seeker-informations').find();
 
-    const result = await Promise.all(jsa?.map(async cv => {
+    let result = await Promise.all(jsa?.map(async cv => {
       const userInfo = await strapi.query('user-informations').findOne({ user: cv.user_id });
       const userSkills = await strapi.query('user-has-skills').find({ user: cv.user_id });
       return {
@@ -28,6 +30,12 @@ module.exports = {
         }),
       };
     }));
+    if (search !== '')
+      result = result.filter(x => {
+        return x?.firstName?.toLowerCase().includes(search?.toLowerCase() ?? '')
+          || x?.lastMessage?.toLowerCase().includes(search?.toLowerCase() ?? '')
+          || x?.title?.toLowerCase().includes(search?.toLowerCase() ?? '');
+      });
 
     ctx.send(result);
   },
@@ -41,7 +49,7 @@ module.exports = {
 
     let lastOffer = null;
     if (js_applications.length > 0) {
-      js_applications.reverse((a, b) =>  new Date(a.updated_at) - new Date(b.updated_at));
+      js_applications.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
       const company = await strapi.query('companies').findOne({ id: js_applications[0].job_offer.company }, ['logo']);
       lastOffer = {
         id: js_applications[0].id,
