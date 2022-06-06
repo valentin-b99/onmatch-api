@@ -36,8 +36,6 @@ module.exports = {
   create: async ctx => {
     const { job_offer_question, job_seeker_application, video } = ctx.request.body;
 
-
-
     await strapi.query('job-offer-answers').create({
       job_offer_question: job_offer_question,
       job_seeker_application: job_seeker_application,
