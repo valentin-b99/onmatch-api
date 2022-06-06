@@ -17,7 +17,13 @@ async function createMultipleJobOffersResponse(init) {
     const company = await strapi.query('companies').findOne({ id: elem.company.id });
 
 
-    const questions = questionsQuery.map(question => question.text);
+    const questions = [];
+
+    questionsQuery.map(question => {
+      questions.push(
+        { id: question.id, text: question.text }
+      );
+    });
 
     const job_contracts = jobContracts.map(jobContract => jobContract.job_contract);
 
@@ -41,7 +47,14 @@ async function createOneJobOfferResponse(job_offer, company) {
   const jobPositionTakings = await strapi.query('job-offer-has-job-position-takings').find({ job_offer: job_offer.id });
   const jobSalaries = await strapi.query('job-offer-has-job-salaries').find({ job_offer: job_offer.id });
   const jobSkills = await strapi.query('job-offer-has-skills').find({ job_offer: job_offer.id });
-  const questions = questionsQuery.map(question => question.text);
+
+  const questions = [];
+
+  questionsQuery.map(question => {
+    questions.push(
+      { id: question.id, text: question.text }
+    );
+  });
 
   const job_contracts = jobContracts.map(jobContract => jobContract.job_contract);
 
@@ -52,7 +65,6 @@ async function createOneJobOfferResponse(job_offer, company) {
   const job_skills = jobSkills.map(jobSkill => jobSkill.skill);
 
   const details = { job_contracts, job_position_takings, job_salaries };
-
 
   return { ...job_offer, company, details, job_skills, questions };
 }
@@ -94,7 +106,7 @@ module.exports = {
 
     let init = await knex('job_offer')
       .whereNull('job_seeker_job_offer_status.id')
-      .leftJoin('job_seeker_job_offer_status', 'job_offer.id', 'job_seeker_job_offer_status.id')
+      .leftJoin('job_seeker_job_offer_status', 'job_offer.id', 'job_seeker_job_offer_status.job_offer')
       .select('job_offer.*').limit(limit ?? 50);
 
     init = Object.values(JSON.parse(JSON.stringify(init)));
@@ -119,8 +131,6 @@ module.exports = {
     const body = ctx.request.body;
     const user_id = ctx.state.user.id;
     const { id } = await strapi.query('companies').findOne({ user: user_id });
-
-    console.log(body.job_offer)
 
     strapi.query('job-offers').create({ ...body.job_offer, company: id });
 

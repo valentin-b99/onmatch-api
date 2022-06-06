@@ -16,6 +16,8 @@ module.exports = {
       status: status,
     });
 
+    await strapi.query('job-seeker-applications').create({ user: user, job_offer: job_offer });
+
     ctx.send('Success');
   },
 };

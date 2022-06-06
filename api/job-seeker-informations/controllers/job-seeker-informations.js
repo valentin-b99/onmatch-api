@@ -136,10 +136,16 @@ module.exports = {
       js_applications
         = js_applications.filter(x => x.job_offer.title.toLowerCase().includes(search?.toLowerCase() ?? ''));
 
-    const result = await Promise.all(js_applications.map(async value => {
+    const result = [];
+
+    for (const value of js_applications) {
       const company = await strapi.query('companies').findOne({ id: value.job_offer.company }, ['logo']);
-      return { ...value, company: company };
-    }));
+      const js_applications = await strapi.query('job-offer-status').findOne({ job_offer: value.job_offer.id });
+      if (js_applications.status === 'unlike') {
+        continue;
+      }
+      result.push({ ...value, company: company });
+    }
 
     ctx.send(result);
   },
