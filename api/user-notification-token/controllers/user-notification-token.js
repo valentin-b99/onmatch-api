@@ -11,7 +11,6 @@ module.exports = {
     const { data } = ctx.request.body;
 
     const alreadyExist = await strapi.query('user-notification-token').findOne({
-      user: user_id,
       token: data.token,
     });
 
@@ -22,7 +21,14 @@ module.exports = {
       });
       ctx.send(result);
     } else {
-      ctx.send(alreadyExist);
+      await strapi.query('user-notification-token').delete({
+        token: data.token,
+      });
+      const result = await strapi.query('user-notification-token').create({
+        ...data,
+        user: user_id,
+      });
+      ctx.send(result);
     }
   },
   update: async ctx => {
