@@ -1,0 +1,52 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/user-notification-tokens",
+      "handler": "user-notification-token.find",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/user-notification-tokens/count",
+      "handler": "user-notification-token.count",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/user-notification-tokens/:id",
+      "handler": "user-notification-token.findOne",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/user-notification-tokens",
+      "handler": "user-notification-token.create",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/user-notification-tokens/:id",
+      "handler": "user-notification-token.update",
+      "config": {
+        "policies": []
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/user-notification-tokens/:id",
+      "handler": "user-notification-token.delete",
+      "config": {
+        "policies": []
+      }
+    }
+  ]
+}

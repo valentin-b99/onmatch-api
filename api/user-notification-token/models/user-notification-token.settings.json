@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_notification_tokens",
+  "info": {
+    "name": "User Notification Token",
+    "description": ""
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true,
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "token": {
+      "type": "uid"
+    },
+    "user": {
+      "plugin": "users-permissions",
+      "model": "user",
+      "via": "user_notification_token"
+    }
+  }
+}

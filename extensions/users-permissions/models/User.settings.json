@@ -67,6 +67,10 @@
     "messages": {
       "via": "user",
       "collection": "messages"
+    },
+    "user_notification_token": {
+      "via": "user",
+      "model": "user-notification-token"
     }
   }
 }
