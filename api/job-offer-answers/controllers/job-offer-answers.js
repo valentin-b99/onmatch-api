@@ -9,7 +9,7 @@ module.exports = {
   jobSeekerFind: async ctx => {
     const { id } = ctx.params;
 
-    const jobAnswers = await strapi.query('job-offer-answers').find({ job_seeker_application: id });
+    const jobAnswers = await strapi.query('job-offer-answers').find({ job_offer_question: id });
 
     const result = [];
     for (const jobAnswer of jobAnswers) {
@@ -22,7 +22,9 @@ module.exports = {
   },
   recruiterFind: async ctx => {
     const { id } = ctx.params;
-    const jobAnswers = await strapi.query('job-offer-answers').find({ job_seeker_application: id });
+    const jobAnswers = await strapi.query('job-offer-answers').find({ job_offer_question: id });
+
+    console.log(jobAnswers)
 
     const result = [];
     for (const jobAnswer of jobAnswers) {
