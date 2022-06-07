@@ -132,22 +132,37 @@ module.exports = {
     const user_id = ctx.state.user.id;
     const { id } = await strapi.query('companies').findOne({ user: user_id });
 
-    strapi.query('job-offers').create({ ...body.job_offer, company: id });
+    const res = await strapi.query('job-offers').create({ ...body.job_offer, company: id });
 
     for (const jobContract of body.job_contracts) {
-      strapi.query('job-offer-has-job-contracts').create(jobContract);
+      await strapi.query('job-offer-has-job-contracts').create(jobContract);
     }
 
     for (const positionTaking of body.position_takings) {
-      strapi.query('job-offer-has-position-takings').create(positionTaking);
+      await strapi.query('job-offer-has-position-takings').create(positionTaking);
     }
 
     for (const jobSalary of body.job_salaries) {
-      strapi.query('job-offer-has-job-salaries').create(jobSalary);
+      await strapi.query('job-offer-has-job-salaries').create(jobSalary);
     }
 
     for (const skill of body.skills) {
-      strapi.query('job-offer-has-skills').create(skill);
+      await strapi.query('job-offer-has-skills').create({
+        skill: skill.id,
+        job_offer: res?.id,
+      });
+    }
+
+
+    for (const question of body.questions) {
+      console.log({
+        ...question,
+        job_offer: res?.id,
+      })
+      await strapi.query('job-offer-questions').create({
+        ...question,
+        job_offer: res?.id,
+      });
     }
 
     ctx.send('Success');

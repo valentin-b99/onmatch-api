@@ -12,8 +12,8 @@ module.exports = {
     const jsa = await strapi.query('job-seeker-informations').find();
 
     let result = await Promise.all(jsa?.map(async cv => {
-      const userInfo = await strapi.query('user-informations').findOne({ user: cv.user_id });
-      const userSkills = await strapi.query('user-has-skills').find({ user: cv.user_id });
+      const userInfo = await strapi.query('user-informations').findOne({ user: cv.user.id });
+      const userSkills = await strapi.query('user-has-skills').find({ user: cv.user.id });
       return {
         id: userInfo.user.id,
         avatar: userInfo?.avatar[0].url,
