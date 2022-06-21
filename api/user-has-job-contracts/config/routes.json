@@ -11,7 +11,7 @@
     {
       "method": "GET",
       "path": "/user-has-job-contracts/me",
-      "handler": "user-has-job-work-hours.findMe",
+      "handler": "user-has-job-contracts.findMe",
       "config": {
         "policies": []
       }

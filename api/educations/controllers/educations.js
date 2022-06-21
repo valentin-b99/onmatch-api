@@ -14,20 +14,20 @@ module.exports = {
 
     const res = await strapi.query('educations').create({
       user: user_id,
-      title: info?.diploma?.[0]?.item ?? '',
+      title: info?.diploma ?? '',
       domain: info?.fieldOfStudy ?? '',
       school: info?.school ?? '',
       city: info?.city ?? '',
       current_school: info?.currentSchool ?? false,
-      from_date: '2000-10-31',
-      to_date: '2000-11-01',
+      from_date: info?.from_date ?? new Date(),
+      to_date: info?.to_date ?? new Date(),
     });
     ctx.send(res);
   },
   findMe: async ctx => {
     const user_id = ctx.state.user.id;
 
-    const res = await strapi.query('educations').findOne({ user: user_id });
+    const res = await strapi.query('educations').find({ user: user_id });
     ctx.send(res);
   },
 };

@@ -27,7 +27,7 @@ module.exports = {
   findMe: async ctx => {
     const user_id = ctx.state.user.id;
 
-    const res = await strapi.query('experiences').findOne({ user: user_id });
+    const res = await strapi.query('experiences').find({ user: user_id });
     ctx.send(res);
   },
 };

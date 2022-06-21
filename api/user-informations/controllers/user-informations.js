@@ -14,7 +14,8 @@ module.exports = {
   },
   addUserInfo: async ctx => {
     const user_id = ctx.state.user.id;
-    const { info } = ctx.request.body;
+    const data = ctx.request.body;
+    console.log(data)
 
     const userInfo = await strapi.query('user-informations').find({ user: user_id });
 
@@ -23,15 +24,15 @@ module.exports = {
 
     const res = await strapi.query('user-informations').create({
       user: user_id,
-      first_name: info?.firstName ?? '',
-      last_name: info?.lastName ?? '',
-      country: info?.country ?? '',
-      city: info?.city ?? '',
-      phone: info?.phoneNumber ?? '',
-      avatar: info?.avatar ?? 14,
-      birth_date: new Date(),
-      title: info?.title ?? '',
-      description: info?.description ?? '',
+      first_name: data?.firstName ?? '',
+      last_name: data?.lastName ?? '',
+      country: data?.country ?? '',
+      city: data?.city ?? '',
+      phone: data?.phoneNumber ?? '',
+      avatar: data?.avatar ?? 14,
+      birth_date: data?.birthDate ?? new Date(),
+      title: data?.title ?? '',
+      description: data?.description ?? '',
     });
 
     ctx.send(res);
