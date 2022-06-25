@@ -141,7 +141,7 @@ module.exports = {
     for (const value of js_applications) {
       const company = await strapi.query('companies').findOne({ id: value.job_offer.company }, ['logo']);
       const js_applications = await strapi.query('job-offer-status').findOne({ job_offer: value.job_offer.id });
-      if (js_applications.status === 'unlike') {
+      if (js_applications && js_applications.status === 'unlike') {
         continue;
       }
       result.push({ ...value, company: company });
