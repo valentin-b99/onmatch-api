@@ -107,5 +107,13 @@ module.exports = () => {
         console.log(err);
       }
     });
+
+    socket.on('sendEndCall', async function(data) {
+      try {
+        io.to(data.receiver).emit('endCall');
+      } catch (err) {
+        console.log(err);
+      }
+    });
   });
 };
