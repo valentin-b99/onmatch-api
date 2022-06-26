@@ -67,6 +67,10 @@
     "messages": {
       "via": "user",
       "collection": "messages"
+    },
+    "user_status": {
+      "via": "user",
+      "model": "user-status"
     }
   }
 }
