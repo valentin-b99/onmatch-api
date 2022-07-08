@@ -25,7 +25,7 @@ module.exports = {
     let lastOffer = null;
     let lastMessages = null;
     if (js_applications.length > 0) {
-      js_applications.reverse((a, b) =>  new Date(a.updated_at) - new Date(b.updated_at));
+      js_applications.reverse((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
       const company = await strapi.query('companies').findOne({ id: js_applications[0].job_offer.company }, ['logo']);
       // lastOffer = { ...js_applications[0], company: company };
       lastOffer = {
@@ -269,38 +269,49 @@ module.exports = {
   recruiterFindJobSeeker: async ctx => {
     const { limit } = ctx.query;
 
-    const jobSeekers = await strapi.query('job-seeker-informations').find({ _limit: limit ?? 50 });
+    const company = await strapi.query('recruiter-informations').findOne({ user: ctx.state.user.id });
+    const myJobOffers = await strapi.query('job-offers').find({ _limit: limit ?? 50, company: company.company.id });
+    const jobSeekers = [];
+    for (const joboffer of myJobOffers) {
+      const res = await strapi.query('job-offer-status').find({
+        _limit: limit ?? 50,
+        job_offer: joboffer.id,
+        status: 'like',
+      });
+      jobSeekers.push(res);
+    }
 
     const result = [];
 
     for (const jobSeeker of jobSeekers) {
-      const userInfo = await strapi.query('user-informations').findOne({ user: jobSeeker.user.id });
-      const skills = await strapi.query('user-has-skills').find({ user: jobSeeker.user.id });
-      const education = await strapi.query('educations').findOne({ user: jobSeeker.user.id, current_school: 1 });
-      const experience = await strapi.query('experiences').findOne({ user: jobSeeker.user.id, current_company: 1 });
+      await Promise.all(jobSeeker.map(async value => {
+        const userInfo = await strapi.query('user-informations').findOne({ user: value.user.id });
+        const skills = await strapi.query('user-has-skills').find({ user: value.user.id });
+        const education = await strapi.query('educations').findOne({ user: value.user.id, current_school: 1 });
+        const experience = await strapi.query('experiences').findOne({ user: value.user.id, current_company: 1 });
 
-      const job_seeker = {
-        id: userInfo.id,
-        avatar: userInfo.avatar?.[0]?.url,
-        firstName: userInfo.first_name,
-        lastName: userInfo.last_name,
-        city: userInfo.city,
-        title: userInfo.title,
-        description: userInfo.description,
-        education,
-        skills: skills.map(skill => {
-          return {
-            id: skill.id,
-            logo: skill.skill.icon.url,
-            name: skill.skill.name,
-            common: skill.common,
-          };
-        }),
-        experience,
-        job_offer: null,
-      };
-
-      result.push(job_seeker);
+        const user = {
+          id: userInfo.user.id,
+          avatar: userInfo.avatar?.[0]?.url,
+          firstName: userInfo.first_name,
+          lastName: userInfo.last_name,
+          city: userInfo.city,
+          title: userInfo.title,
+          description: userInfo.description,
+          education,
+          skills: skills.map(skill => {
+            return {
+              id: skill.id,
+              logo: skill.skill.icon.url,
+              name: skill.skill.name,
+              common: skill.common,
+            };
+          }),
+          experience,
+          job_offer: value.job_offer,
+        };
+        result.push(user);
+      }));
     }
 
     ctx.send(result);
@@ -314,7 +325,7 @@ module.exports = {
     const experience = await strapi.query('experiences').findOne({ user: id, current_company: 1 });
 
     return {
-      id: userInfo.id,
+      id: userInfo.user.id,
       avatar: userInfo.avatar?.[0]?.url,
       firstName: userInfo.first_name,
       lastName: userInfo.last_name,
