@@ -186,4 +186,50 @@ module.exports = {
 
     ctx.send('Success');
   },
+  getApplications: async ctx => {
+    const { id } = ctx.params;
+    const { search } = ctx.request.query;
+
+    let js_applications = await strapi.query('job-seeker-applications').find({
+      _where: [{
+        job_offer: id,
+      }],
+    });
+
+    if (search !== '')
+      js_applications
+        = js_applications.filter(x => x.job_offer.title.toLowerCase().includes(search?.toLowerCase() ?? ''));
+
+    const result = [];
+
+    for (const value of js_applications) {
+      const userInfo = await strapi.query('user-informations').findOne({ user: value.user.id });
+      const skills = await strapi.query('user-has-skills').find({ user: value.user.id });
+      const education = await strapi.query('educations').findOne({ user: value.user.id, current_school: 1 });
+      const experience = await strapi.query('experiences').findOne({ user: value.user.id, current_company: 1 });
+
+      const user = {
+        id: userInfo.user.id,
+        avatar: userInfo.avatar?.[0]?.url,
+        firstName: userInfo.first_name,
+        lastName: userInfo.last_name,
+        city: userInfo.city,
+        title: userInfo.title,
+        description: userInfo.description,
+        education,
+        skills: skills.map(skill => {
+          return {
+            id: skill.id,
+            logo: skill.skill.icon.url,
+            name: skill.skill.name,
+            common: skill.common,
+          };
+        }),
+        experience,
+      };
+      result.push({ status: value.status , user: user });
+    }
+
+    ctx.send(result);
+  },
 };

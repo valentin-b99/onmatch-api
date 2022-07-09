@@ -273,11 +273,7 @@ module.exports = {
     const myJobOffers = await strapi.query('job-offers').find({ _limit: limit ?? 50, company: company.company.id });
     const jobSeekers = [];
     for (const joboffer of myJobOffers) {
-      const res = await strapi.query('job-offer-status').find({
-        _limit: limit ?? 50,
-        job_offer: joboffer.id,
-        status: 'like',
-      });
+      const res = await strapi.query('job-seeker-applications').find({ job_offer: joboffer.id, status: 'waiting' });
       jobSeekers.push(res);
     }
 
@@ -309,6 +305,7 @@ module.exports = {
           }),
           experience,
           job_offer: value.job_offer,
+          job_seeker_application_id: value.id,
         };
         result.push(user);
       }));
