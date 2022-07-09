@@ -186,4 +186,30 @@ module.exports = {
 
     ctx.send('Success');
   },
+  getApplications: async ctx => {
+    const { id } = ctx.params;
+    const { search } = ctx.request.query;
+
+    let js_applications = await strapi.query('job-seeker-applications').find({
+      _where: [{
+        job_offer: id,
+      }],
+    });
+
+    if (search !== '')
+      js_applications
+        = js_applications.filter(x => x.job_offer.title.toLowerCase().includes(search?.toLowerCase() ?? ''));
+
+    const result = [];
+
+    for (const value of js_applications) {
+      const userInfo = await strapi.query('user-informations').findOne({ user: value.user.id });
+      if (js_applications.status === 'unlike') {
+        continue;
+      }
+      result.push({ ...value, user: userInfo });
+    }
+
+    ctx.send(result);
+  },
 };

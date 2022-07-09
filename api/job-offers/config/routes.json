@@ -63,6 +63,14 @@
       "config": {
         "policies": []
       }
+    },
+    {
+      "method": "GET",
+      "path": "/recruiter/job-offers/applications/:id",
+      "handler": "job-offers.getApplications",
+      "config": {
+        "policies": []
+      }
     }
   ]
 }

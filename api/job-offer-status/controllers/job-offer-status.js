@@ -20,4 +20,13 @@ module.exports = {
 
     ctx.send('Success');
   },
+
+  recruiterPatchStatus: async ctx => {
+    const { id } = ctx.params;
+    const { status } = ctx.request.body;
+
+    await strapi.query('job-seeker-applications').update({ id: id }, { status: status });
+
+    ctx.send('Success');
+  },
 };

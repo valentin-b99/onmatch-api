@@ -24,8 +24,6 @@ module.exports = {
     const { id } = ctx.params;
     const jobAnswers = await strapi.query('job-offer-answers').find({ job_offer_question: id });
 
-    console.log(jobAnswers)
-
     const result = [];
     for (const jobAnswer of jobAnswers) {
       const question = jobAnswer.job_offer_question;
