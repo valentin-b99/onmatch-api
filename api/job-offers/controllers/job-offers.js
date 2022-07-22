@@ -204,10 +204,30 @@ module.exports = {
 
     for (const value of js_applications) {
       const userInfo = await strapi.query('user-informations').findOne({ user: value.user.id });
-      if (js_applications.status === 'unlike') {
-        continue;
-      }
-      result.push({ ...value, user: userInfo });
+      const skills = await strapi.query('user-has-skills').find({ user: value.user.id });
+      const education = await strapi.query('educations').findOne({ user: value.user.id, current_school: 1 });
+      const experience = await strapi.query('experiences').findOne({ user: value.user.id, current_company: 1 });
+
+      const user = {
+        id: userInfo.user.id,
+        avatar: userInfo.avatar?.[0]?.url,
+        firstName: userInfo.first_name,
+        lastName: userInfo.last_name,
+        city: userInfo.city,
+        title: userInfo.title,
+        description: userInfo.description,
+        education,
+        skills: skills.map(skill => {
+          return {
+            id: skill.id,
+            logo: skill.skill.icon.url,
+            name: skill.skill.name,
+            common: skill.common,
+          };
+        }),
+        experience,
+      };
+      result.push({ status: value.status , user: user });
     }
 
     ctx.send(result);
