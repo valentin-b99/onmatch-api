@@ -196,9 +196,10 @@ module.exports = {
       }],
     });
 
-    if (search !== '')
-      js_applications
-        = js_applications.filter(x => x.job_offer.title.toLowerCase().includes(search?.toLowerCase() ?? ''));
+    if (search !== '') {
+      js_applications = js_applications
+        .filter(x => x.job_offer.title.toLowerCase().includes(search?.toLowerCase() ?? ''));
+    }
 
     const result = [];
 
