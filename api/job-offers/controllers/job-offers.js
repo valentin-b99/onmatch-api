@@ -158,7 +158,7 @@ module.exports = {
       console.log({
         ...question,
         job_offer: res?.id,
-      })
+      });
       await strapi.query('job-offer-questions').create({
         ...question,
         job_offer: res?.id,
@@ -190,19 +190,19 @@ module.exports = {
     const { id } = ctx.params;
     const { search } = ctx.request.query;
 
-    let js_applications = await strapi.query('job-seeker-applications').find({
+    let jsApplications = await strapi.query('job-seeker-applications').find({
       _where: [{
         job_offer: id,
       }],
     });
 
     if (search !== '')
-      js_applications
-        = js_applications.filter(x => x.job_offer.title.toLowerCase().includes(search?.toLowerCase() ?? ''));
+      jsApplications
+        = jsApplications.filter(x => x.job_offer.title.toLowerCase().includes(search?.toLowerCase() ?? ''));
 
     const result = [];
 
-    for (const value of js_applications) {
+    for (const value of jsApplications) {
       const userInfo = await strapi.query('user-informations').findOne({ user: value.user.id });
       const skills = await strapi.query('user-has-skills').find({ user: value.user.id });
       const education = await strapi.query('educations').findOne({ user: value.user.id, current_school: 1 });

@@ -295,14 +295,12 @@ module.exports = {
           title: userInfo.title,
           description: userInfo.description,
           education,
-          skills: skills.map(skill => {
-            return {
-              id: skill.id,
-              logo: skill.skill.icon.url,
-              name: skill.skill.name,
-              common: skill.common,
-            };
-          }),
+          skills: skills.map(skill => ({
+            id: skill.id,
+            logo: skill.skill.icon.url,
+            name: skill.skill.name,
+            common: skill.common,
+          })),
           experience,
           job_offer: value.job_offer,
           job_seeker_application_id: value.id,
