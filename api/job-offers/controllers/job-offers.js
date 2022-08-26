@@ -128,7 +128,7 @@ module.exports = {
     }
   },
   createJobOffer: async ctx => {
-    const body = ctx.request.body;
+    const body = ctx.request.body.data;
     const user_id = ctx.state.user.id;
     const { id } = await strapi.query('companies').findOne({ user: user_id });
 
@@ -155,10 +155,6 @@ module.exports = {
 
 
     for (const question of body.questions) {
-      console.log({
-        ...question,
-        job_offer: res?.id,
-      });
       await strapi.query('job-offer-questions').create({
         ...question,
         job_offer: res?.id,
