@@ -128,7 +128,7 @@ module.exports = {
     }
   },
   createJobOffer: async ctx => {
-    const body = ctx.request.body;
+    const body = ctx.request.body.data;
     const user_id = ctx.state.user.id;
     const { id } = await strapi.query('companies').findOne({ user: user_id });
 
@@ -155,10 +155,6 @@ module.exports = {
 
 
     for (const question of body.questions) {
-      console.log({
-        ...question,
-        job_offer: res?.id,
-      })
       await strapi.query('job-offer-questions').create({
         ...question,
         job_offer: res?.id,
@@ -185,5 +181,51 @@ module.exports = {
     await strapi.query('job-offer-has-skills').delete({ job_offer: id });
 
     ctx.send('Success');
+  },
+  getApplications: async ctx => {
+    const { id } = ctx.params;
+    const { search } = ctx.request.query;
+
+    let jsApplications = await strapi.query('job-seeker-applications').find({
+      _where: [{
+        job_offer: id,
+      }],
+    });
+
+    if (search !== '')
+      jsApplications
+        = jsApplications.filter(x => x.job_offer.title.toLowerCase().includes(search?.toLowerCase() ?? ''));
+
+    const result = [];
+
+    for (const value of jsApplications) {
+      const userInfo = await strapi.query('user-informations').findOne({ user: value.user.id });
+      const skills = await strapi.query('user-has-skills').find({ user: value.user.id });
+      const education = await strapi.query('educations').findOne({ user: value.user.id, current_school: 1 });
+      const experience = await strapi.query('experiences').findOne({ user: value.user.id, current_company: 1 });
+
+      const user = {
+        id: userInfo.user.id,
+        avatar: userInfo.avatar?.[0]?.url,
+        firstName: userInfo.first_name,
+        lastName: userInfo.last_name,
+        city: userInfo.city,
+        title: userInfo.title,
+        description: userInfo.description,
+        education,
+        skills: skills.map(skill => {
+          return {
+            id: skill.id,
+            logo: skill.skill.icon.url,
+            name: skill.skill.name,
+            common: skill.common,
+          };
+        }),
+        experience,
+      };
+      result.push({ status: value.status , user: user });
+    }
+
+    ctx.send(result);
   },
 };

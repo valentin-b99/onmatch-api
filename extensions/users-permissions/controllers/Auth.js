@@ -76,8 +76,8 @@ module.exports = {
       }
 
       if (
-        _.get(await store.get({ key: 'advanced' }), 'email_confirmation') &&
-        user.confirmed !== true
+        _.get(await store.get({ key: 'advanced' }), 'email_confirmation')
+        && user.confirmed !== true
       ) {
         return ctx.badRequest(
           null,
@@ -112,7 +112,7 @@ module.exports = {
 
       const validPassword = await strapi.plugins[
         'users-permissions'
-        ].services.user.validatePassword(params.password, user.password);
+      ].services.user.validatePassword(params.password, user.password);
 
       if (!validPassword) {
         return ctx.badRequest(
@@ -174,10 +174,10 @@ module.exports = {
     const params = _.assign({}, ctx.request.body, ctx.params);
 
     if (
-      params.password &&
-      params.passwordConfirmation &&
-      params.password === params.passwordConfirmation &&
-      params.code
+      params.password
+      && params.passwordConfirmation
+      && params.password === params.passwordConfirmation
+      && params.code
     ) {
       const user = await strapi
         .query('user', 'users-permissions')
@@ -211,9 +211,9 @@ module.exports = {
         }),
       });
     } else if (
-      params.password &&
-      params.passwordConfirmation &&
-      params.password !== params.passwordConfirmation
+      params.password
+      && params.passwordConfirmation
+      && params.password !== params.passwordConfirmation
     ) {
       return ctx.badRequest(
         null,
@@ -260,7 +260,7 @@ module.exports = {
     grantConfig[provider].callback = _.get(ctx, 'query.callback') || grantConfig[provider].callback;
     grantConfig[provider].redirect_uri = strapi.plugins[
       'users-permissions'
-      ].services.providers.buildRedirectUri(provider);
+    ].services.providers.buildRedirectUri(provider);
 
     return grant(grantConfig)(ctx, next);
   },
