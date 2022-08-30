@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_offer_answers",
+  "info": {
+    "singularName": "job-offer-answer",
+    "pluralName": "job-offer-answers",
+    "displayName": "Job Offer Answer"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "jobOfferQuestion": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::job-offer-question.job-offer-question",
+      "inversedBy": "jobOfferAnswers"
+    },
+    "video": {
+      "allowedTypes": [
+        "videos"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    },
+    "jobSeekerApplication": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::job-seeker-application.job-seeker-application",
+      "inversedBy": "jobOfferAnswers"
+    }
+  }
+}

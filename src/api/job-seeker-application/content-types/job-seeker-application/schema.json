@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_seeker_applications",
+  "info": {
+    "singularName": "job-seeker-application",
+    "pluralName": "job-seeker-applications",
+    "displayName": "Job Seeker Application"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "jobOffer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::job-offer.job-offer",
+      "inversedBy": "jobSeekerApplications"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "jobSeekerApplications"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "accepted",
+        "refused",
+        "waiting",
+        "pre_interview_viewed"
+      ],
+      "default": "waiting"
+    },
+    "jobOfferAnswers": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::job-offer-answer.job-offer-answer",
+      "mappedBy": "jobSeekerApplication"
+    }
+  }
+}
