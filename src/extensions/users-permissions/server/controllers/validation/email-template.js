@@ -27,7 +27,7 @@ const matchAll = (pattern, src) => {
   return matches;
 };
 
-const isValidEmailTemplate = (template) => {
+const isValidEmailTemplate = template => {
   for (const reg of invalidPatternsRegexes) {
     if (reg.test(template)) {
       return false;
