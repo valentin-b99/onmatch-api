@@ -43,7 +43,7 @@
     "jobOffers": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::job-offer.job-offer",
+      "target": "api::job-offers.offer",
       "mappedBy": "company"
     }
   }

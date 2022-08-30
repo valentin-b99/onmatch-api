@@ -68,7 +68,7 @@
     "userInformation": {
       "type": "relation",
       "relation": "oneToOne",
-      "target": "api::user-information.user-information",
+      "target": "api::users.user-information",
       "inversedBy": "user"
     },
     "educations": {
@@ -86,25 +86,25 @@
     "jobWorkHours": {
       "type": "relation",
       "relation": "manyToMany",
-      "target": "api::job-work-hour.job-work-hour",
+      "target": "api::jobs.work-hour",
       "inversedBy": "users"
     },
     "jobSeekerSalary": {
       "type": "relation",
       "relation": "oneToOne",
-      "target": "api::job-salary.job-salary",
+      "target": "api::jobs.salary",
       "inversedBy": "user"
     },
     "userSkills": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::user-skill.user-skill",
+      "target": "api::users.user-skill",
       "mappedBy": "user"
     },
     "jobContracts": {
       "type": "relation",
       "relation": "manyToMany",
-      "target": "api::job-contract.job-contract",
+      "target": "api::jobs.contract",
       "inversedBy": "users"
     },
     "recruiterCompany": {
@@ -122,19 +122,19 @@
     "jobSeekerOfferStatuses": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::job-seeker-offer-status.job-seeker-offer-status",
+      "target": "api::user-offer-status.user-offer-status",
       "mappedBy": "user"
     },
     "messageRooms": {
       "type": "relation",
       "relation": "manyToMany",
-      "target": "api::message-room.message-room",
+      "target": "api::messages.room",
       "inversedBy": "users"
     },
     "messages": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::message.message",
+      "target": "api::messages.message",
       "mappedBy": "user"
     }
   }

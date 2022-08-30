@@ -14,7 +14,7 @@
     "jobOffer": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::job-offer.job-offer",
+      "target": "api::job-offers.offer",
       "inversedBy": "jobSeekerApplications"
     },
     "user": {
@@ -36,7 +36,7 @@
     "jobOfferAnswers": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::job-offer-answer.job-offer-answer",
+      "target": "api::job-offers.answer",
       "mappedBy": "jobSeekerApplication"
     }
   }
