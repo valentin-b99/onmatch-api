@@ -42,6 +42,11 @@
       "required": true,
       "minLength": 2
     },
+    "country": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
     "fromDate": {
       "type": "date",
       "required": true
