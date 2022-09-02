@@ -161,14 +161,23 @@ module.exports = {
    */
   async me(ctx) {
     const authUser = ctx.state.user;
-    const { query } = ctx;
 
     if (!authUser) {
       return ctx.unauthorized();
     }
 
-    const user = await getService('user').fetch(authUser.id, query);
+    const user = await strapi.query('plugin::users-permissions.user').findOne({
+      where: {
+        id: authUser.id,
+      },
+      populate: {
+        userInformation: true,
+      },
+    });
 
-    ctx.body = await sanitizeOutput(user, ctx);
+    ctx.body = {
+      ...await sanitizeOutput(user, ctx),
+      userInformation: user.userInformation,
+    };
   },
 };

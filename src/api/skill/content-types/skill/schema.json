@@ -14,15 +14,16 @@
     "name": {
       "type": "string",
       "required": true,
-      "minLength": 2
+      "minLength": 2,
+      "unique": true
     },
     "icon": {
-      "allowedTypes": [
-        "images"
-      ],
       "type": "media",
       "multiple": false,
-      "required": true
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
     },
     "userSkills": {
       "type": "relation",

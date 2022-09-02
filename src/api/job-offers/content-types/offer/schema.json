@@ -70,7 +70,7 @@
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::skill.skill",
-      "inversedBy": "jobOffers"
+      "mappedBy": "jobOffers"
     },
     "jobContracts": {
       "type": "relation",

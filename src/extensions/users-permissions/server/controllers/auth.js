@@ -91,7 +91,10 @@ module.exports = {
 
       return ctx.send({
         jwt: getService('jwt').issue({ id: user.id }),
-        user: await sanitizeUser(user, ctx),
+        user: {
+          ...await sanitizeUser(user, ctx),
+          userInformation: user.userInformation,
+        },
       });
     }
 
