@@ -14,7 +14,7 @@ module.exports = {
     {
       method: 'POST',
       path: '/job-seekers/job-offers/questions/:id/answers',
-      handler: 'answer.recruiterCreate',
+      handler: 'answer.jobSeekerCreate',
     },
   ],
 };
