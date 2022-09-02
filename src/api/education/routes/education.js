@@ -4,6 +4,17 @@
  * education router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::education.education');
+module.exports = {
+  routes: [
+    {
+      method: 'GET',
+      path: '/job-seekers/educations',
+      handler: 'education.jobSeekerFind',
+    },
+    {
+      method: 'PATCH',
+      path: '/job-seekers/educations',
+      handler: 'education.jobSeekerUpdate',
+    },
+  ],
+};

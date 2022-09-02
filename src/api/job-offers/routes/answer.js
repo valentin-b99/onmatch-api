@@ -4,6 +4,17 @@
  * job-offers.answer router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::job-offers.answer');
+module.exports = {
+  routes: [
+    {
+      method: 'GET',
+      path: '/recruiter/job-offers/questions/:id/answers',
+      handler: 'answer.recruiterFind',
+    },
+    {
+      method: 'POST',
+      path: '/job-seekers/job-offers/questions/:id/answers',
+      handler: 'answer.recruiterCreate',
+    },
+  ],
+};

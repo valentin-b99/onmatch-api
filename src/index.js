@@ -60,11 +60,14 @@ module.exports = {
 
             if (room) {
               if (userIsInRoom(data.userId, room)) {
-                const newMessage = await strapi.query('messages').create({
-                  content: data.message,
-                  user: data.userId,
-                  'message-rooms': data.roomId,
-                });
+                const newMessage = await strapi.query('messages')
+                  .create({
+                    data: {
+                      content: data.message,
+                      user: data.userId,
+                      messageRoom: data.roomId,
+                    },
+                  });
 
                 io.to(data.roomId).emit('newMessage', {
                   message: data.message,

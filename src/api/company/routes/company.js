@@ -4,6 +4,15 @@
  * company router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::company.company');
+module.exports = {
+  routes: [
+    {
+      method: 'POST',
+      path: '/recruiter/companies',
+      handler: 'company.recruiterCreate',
+      config: {
+        policies: ['plugins::users-permissions.isAuthenticated'],
+      },
+    },
+  ],
+};

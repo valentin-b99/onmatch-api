@@ -4,6 +4,17 @@
  * experience router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::experience.experience');
+module.exports = {
+  routes: [
+    {
+      method: 'GET',
+      path: '/job-seekers/experiences',
+      handler: 'experience.jobSeekerFind',
+    },
+    {
+      method: 'PATCH',
+      path: '/job-seekers/experiences',
+      handler: 'experience.jobSeekerUpdate',
+    },
+  ],
+};

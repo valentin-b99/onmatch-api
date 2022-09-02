@@ -4,6 +4,13 @@
  * jobs.contract router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
+module.exports = {
+  routes: [
+    {
+      method: 'GET',
+      path: '/jobs/contracts',
+      handler: 'contract.find',
+    },
+  ],
+};
 
-module.exports = createCoreRouter('api::jobs.contract');

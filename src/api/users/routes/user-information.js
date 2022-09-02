@@ -4,6 +4,17 @@
  * users.user-information router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::users.user-information');
+module.exports = {
+  routes: [
+    {
+      method: 'GET',
+      path: '/job-seekers/me',
+      handler: 'user-information.jobSeekerFindOne',
+    },
+    {
+      method: 'GET',
+      path: '/recruiters/job-seekers',
+      handler: 'user-information.recruiterFind',
+    },
+  ],
+};

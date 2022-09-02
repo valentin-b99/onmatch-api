@@ -6,4 +6,32 @@
 
 const { createCoreController } = require('@strapi/strapi').factories;
 
-module.exports = createCoreController('api::job-offers.answer');
+module.exports = createCoreController('api::job-offers.answer', ({ strapi }) => ({
+  find: async ctx => {
+    const { id } = ctx.params;
+
+    ctx.body = await strapi.query('api::job-offers.answer')
+      .findMany({
+        where: {
+          jobOfferQuestion: id,
+        },
+        populate: {
+          jobOfferQuestion: true,
+        },
+      });
+  },
+
+  jobSeekerCreate: async ctx => {
+    const { id } = ctx.params;
+    const { jobSeekerApplication, video } = ctx.request.body;
+
+    ctx.created(await strapi.query('api::job-offers.answer')
+      .create({
+        data: {
+          jobOfferQuestion: id,
+          jobSeekerApplication,
+          video,
+        },
+      }));
+  },
+}));

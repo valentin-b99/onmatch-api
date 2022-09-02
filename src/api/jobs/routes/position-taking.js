@@ -4,6 +4,12 @@
  * jobs.position-taking router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::jobs.position-taking');
+module.exports = {
+  routes: [
+    {
+      method: 'GET',
+      path: '/jobs/position-takings',
+      handler: 'position-taking.find',
+    },
+  ],
+};

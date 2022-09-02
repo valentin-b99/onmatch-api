@@ -4,6 +4,12 @@
  * user-offer-status router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::user-offer-status.user-offer-status');
+module.exports = {
+  routes: [
+    {
+      method: 'POST',
+      path: '/job-seekers/job-offers/:id/status',
+      handler: 'user-offer-status.create',
+    },
+  ],
+};

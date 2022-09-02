@@ -4,6 +4,12 @@
  * jobs.work-hour router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::jobs.work-hour');
+module.exports = {
+  routes: [
+    {
+      method: 'GET',
+      path: '/jobs/work-hours',
+      handler: 'work-hour.find',
+    },
+  ],
+};

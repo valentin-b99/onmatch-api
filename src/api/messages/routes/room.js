@@ -4,6 +4,22 @@
  * messages.room router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::messages.room');
+module.exports = {
+  routes: [
+    {
+      method: 'GET',
+      path: '/messages/rooms',
+      handler: 'room.find',
+    },
+    {
+      method: 'GET',
+      path: '/messages/rooms/:id',
+      handler: 'room.findOne',
+    },
+    {
+      method: 'POST',
+      path: '/messages/rooms',
+      handler: 'room.create',
+    },
+  ],
+};

@@ -4,6 +4,12 @@
  * skill router
  */
 
-const { createCoreRouter } = require('@strapi/strapi').factories;
-
-module.exports = createCoreRouter('api::skill.skill');
+module.exports = {
+  routes: [
+    {
+      method: 'GET',
+      path: '/skills',
+      handler: 'skill.find',
+    },
+  ],
+};
