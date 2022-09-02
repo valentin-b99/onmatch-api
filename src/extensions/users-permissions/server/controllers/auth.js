@@ -56,6 +56,9 @@ module.exports = {
           provider,
           email: identifier.toLowerCase(),
         },
+        populate: {
+          userInformation: true,
+        },
       });
 
       if (!user) {
