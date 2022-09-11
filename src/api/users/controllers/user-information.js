@@ -1,5 +1,7 @@
 'use strict';
 
+const { getBodyParams } = require('../../../helper');
+
 /**
  * users.user-information controller
  */
@@ -7,16 +9,39 @@
 const { createCoreController } = require('@strapi/strapi').factories;
 
 module.exports = createCoreController('api::users.user-information', ({ strapi }) => ({
+  userInformationUpdate: async ctx => {
+    const { user } = ctx.state;
+
+    ctx.modified(await strapi.query('api::users.user-information')
+      .update({
+        where: {
+          user: user.id,
+        },
+        data: getBodyParams(ctx.request.body, [
+          'firstName',
+          'lastName',
+          'birthDate',
+          'city',
+          'country',
+          'phone',
+          'title',
+          'description',
+          'avatar',
+        ]),
+      }));
+  },
+
   jobSeekerFindOne: async ctx => {
-    const { user } = ctx.state.user;
+    const { user } = ctx.state;
 
     ctx.body = await strapi.query('plugin::users-permissions.user')
       .findOne({
+        select: ['id', 'email'],
         where: {
           id: user.id,
+          type: 'job_seeker',
         },
         populate: {
-          userInformation: true,
           userSkills: {
             populate: {
               skill: true,
@@ -30,6 +55,25 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
           jobSeekerSalary: true,
         },
       });
+  },
+  jobSeekerUpdate: async ctx => {
+    const { user } = ctx.state;
+
+    ctx.modified(await strapi.query('api::users.user-information')
+      .update({
+        where: {
+          user: user.id,
+        },
+        data: getBodyParams(ctx.request.body, [
+          'userSkills',
+          'educations',
+          'experiences',
+          'jobSeekerApplications',
+          'jobContracts',
+          'jobWorkHours',
+          'jobSeekerSalary',
+        ]),
+      }));
   },
 
   recruiterFind: async ctx => {
@@ -60,7 +104,13 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
         populate: {
           user: {
             populate: {
-              userInformation: true,
+              userInformation: {
+                populate: {
+                  avatar: {
+                    select: ['url'],
+                  },
+                },
+              },
               userSkills: true,
               educations: true,
               experiences: true,

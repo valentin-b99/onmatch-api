@@ -7,9 +7,19 @@
 module.exports = {
   routes: [
     {
+      method: 'PATCH',
+      path: '/users/informations/me',
+      handler: 'user-information.userInformationUpdate',
+    },
+    {
       method: 'GET',
       path: '/job-seekers/me',
       handler: 'user-information.jobSeekerFindOne',
+    },
+    {
+      method: 'PATCH',
+      path: '/job-seekers/me',
+      handler: 'user-information.jobSeekerUpdate',
     },
     {
       method: 'GET',

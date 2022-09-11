@@ -171,7 +171,13 @@ module.exports = {
         id: authUser.id,
       },
       populate: {
-        userInformation: true,
+        userInformation: {
+          populate: {
+            avatar: {
+              select: ['url'],
+            },
+          },
+        },
       },
     });
 

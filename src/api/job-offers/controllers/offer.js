@@ -131,12 +131,17 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
 
   jobSeekerFind: async ctx => {
     const { limit } = ctx.query;
-    const knex = strapi.connections.default;
+    const knex = strapi.db.connection;
 
-    const jobOfferIds = await knex('job_offer')
-      .whereNull('job_seeker_job_offer_status.id')
-      .leftJoin('job_seeker_job_offer_status', 'job_offer.id', 'job_seeker_job_offer_status.job_offer')
-      .select('job_offer.id')
+    const jobOfferIds = await knex('job_offers')
+      .whereNull('user_offer_statuses.id')
+      .leftJoin('user_offer_statuses_job_offer_links', 'job_offers.id', 'user_offer_statuses_job_offer_links.offer_id')
+      .leftJoin(
+        'user_offer_statuses',
+        'user_offer_statuses_job_offer_links.user_offer_status_id',
+        'user_offer_statuses.id'
+      )
+      .select('job_offers.id')
       .limit(limit ?? 50);
 
     ctx.body = await strapi.query('api::job-offers.offer')

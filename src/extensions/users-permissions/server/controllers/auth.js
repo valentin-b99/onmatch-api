@@ -57,7 +57,13 @@ module.exports = {
           email: identifier.toLowerCase(),
         },
         populate: {
-          userInformation: true,
+          userInformation: {
+            populate: {
+              avatar: {
+                select: ['url'],
+              },
+            },
+          },
         },
       });
 
