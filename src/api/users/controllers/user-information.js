@@ -126,7 +126,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
               userInformation: {
                 populate: {
                   avatar: {
-                    select: ['url'],
+                    select: ['id', 'url'],
                   },
                 },
               },

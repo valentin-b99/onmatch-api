@@ -60,7 +60,7 @@ module.exports = {
           userInformation: {
             populate: {
               avatar: {
-                select: ['url'],
+                select: ['id', 'url'],
               },
             },
           },
