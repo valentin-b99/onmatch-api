@@ -39,7 +39,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
     const { id } = ctx.params;
     const { status } = ctx.request.body;
 
-    ctx.modified(await strapi.query('api::job-seeker-application.job-seeker-application')
+    ctx.body = await strapi.query('api::job-seeker-application.job-seeker-application')
       .update({
         where: {
           id,
@@ -47,7 +47,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
         data: {
           status,
         },
-      }));
+      });
   },
 
   jobSeekerFind: async ctx => {

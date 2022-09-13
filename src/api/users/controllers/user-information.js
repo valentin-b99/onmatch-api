@@ -12,23 +12,42 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
   userInformationUpdate: async ctx => {
     const { user } = ctx.state;
 
-    ctx.modified(await strapi.query('api::users.user-information')
-      .update({
+    const userInformation = await strapi.query('api::users.user-information')
+      .findOne({
         where: {
           user: user.id,
         },
-        data: getBodyParams(ctx.request.body, [
-          'firstName',
-          'lastName',
-          'birthDate',
-          'city',
-          'country',
-          'phone',
-          'title',
-          'description',
-          'avatar',
-        ]),
-      }));
+      });
+
+    const bodyParams = getBodyParams(ctx.request.body, [
+      'firstName',
+      'lastName',
+      'birthDate',
+      'city',
+      'country',
+      'phone',
+      'title',
+      'description',
+      'avatar',
+    ]);
+
+    if (userInformation) {
+      ctx.body = await strapi.query('api::users.user-information')
+        .update({
+          where: {
+            user: user.id,
+          },
+          data: bodyParams,
+        });
+    } else {
+      ctx.created(await strapi.query('api::users.user-information')
+        .create({
+          data: {
+            user: user.id,
+            ...bodyParams,
+          },
+        }));
+    }
   },
 
   jobSeekerFindOne: async ctx => {
@@ -59,7 +78,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
   jobSeekerUpdate: async ctx => {
     const { user } = ctx.state;
 
-    ctx.modified(await strapi.query('api::users.user-information')
+    ctx.body  = await strapi.query('api::users.user-information')
       .update({
         where: {
           user: user.id,
@@ -73,7 +92,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
           'jobWorkHours',
           'jobSeekerSalary',
         ]),
-      }));
+      });
   },
 
   recruiterFind: async ctx => {

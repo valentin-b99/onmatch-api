@@ -94,13 +94,13 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
   recruiterUpdate: async ctx => {
     const { id } = ctx.params;
 
-    ctx.modified(await strapi.query('api::job-offers.offer')
+    ctx.body = await strapi.query('api::job-offers.offer')
       .update({
         where: {
           id,
         },
         data: ctx.request.body,
-      }));
+      });
   },
   recruiterDelete: async ctx => {
     const { id } = ctx.params

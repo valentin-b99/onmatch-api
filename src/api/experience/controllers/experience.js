@@ -23,7 +23,7 @@ module.exports = createCoreController('api::experience.experience', ({ strapi })
 
     await strapi.query('api::experience.experience').delete({ user: user.id });
 
-    ctx.modified(await strapi.query('api::experience.experience')
+    ctx.body = await strapi.query('api::experience.experience')
       .create({
         data: {
           user: user.id,
@@ -36,6 +36,6 @@ module.exports = createCoreController('api::experience.experience', ({ strapi })
           fromDate,
           toDate,
         },
-      }));
+      });
   },
 }));

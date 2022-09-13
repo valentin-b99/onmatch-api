@@ -11,6 +11,5 @@ module.exports = {
       path: '/skills',
       handler: 'skill.find',
     },
-    //@todo add POST user-has-skills
   ],
 };

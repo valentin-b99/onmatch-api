@@ -23,7 +23,7 @@ module.exports = createCoreController('api::education.education', ({ strapi }) =
 
     await strapi.query('api::education.education').delete({ user: user.id });
 
-    ctx.modified(await strapi.query('api::education.education')
+    ctx.body = await strapi.query('api::education.education')
       .create({
         data: {
           user: user.id,
@@ -36,6 +36,6 @@ module.exports = createCoreController('api::education.education', ({ strapi }) =
           fromDate,
           toDate,
         },
-      }));
+      });
   },
 }));
