@@ -78,10 +78,10 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
   jobSeekerUpdate: async ctx => {
     const { user } = ctx.state;
 
-    ctx.body  = await strapi.query('api::users.user-information')
+    ctx.body  = await strapi.query('plugin::users-permissions.user')
       .update({
         where: {
-          user: user.id,
+          id: user.id,
         },
         data: getBodyParams(ctx.request.body, [
           'userSkills',
