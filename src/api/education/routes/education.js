@@ -12,9 +12,14 @@ module.exports = {
       handler: 'education.jobSeekerFind',
     },
     {
-      method: 'PATCH',
+      method: 'POST',
       path: '/job-seekers/educations',
-      handler: 'education.jobSeekerUpdate',
+      handler: 'education.jobSeekerCreate',
+    },
+    {
+      method: 'DELETE',
+      path: '/job-seekers/educations/:id',
+      handler: 'education.jobSeekerDelete',
     },
   ],
 };

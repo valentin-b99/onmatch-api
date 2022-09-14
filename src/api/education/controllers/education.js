@@ -1,5 +1,6 @@
 'use strict';
 
+const {getBodyParams} = require("../../../helper");
 /**
  * education controller
  */
@@ -17,25 +18,30 @@ module.exports = createCoreController('api::education.education', ({ strapi }) =
         },
       });
   },
-  jobSeekerUpdate: async ctx => {
+  jobSeekerCreate: async ctx => {
     const { user } = ctx.state;
-    const { title, domain, school, city, country, isCurrent, fromDate, toDate } = ctx.request.body;
-
-    await strapi.query('api::education.education').delete({ user: user.id });
 
     ctx.body = await strapi.query('api::education.education')
       .create({
         data: {
+          ...getBodyParams(ctx.request.body, [
+            'title',
+            'domain',
+            'school',
+            'city',
+            'country',
+            'isCurrent',
+            'fromDate',
+            'toDate',
+          ]),
           user: user.id,
-          title,
-          domain,
-          school,
-          city,
-          country,
-          isCurrent,
-          fromDate,
-          toDate,
         },
       });
+  },
+  jobSeekerDelete: async ctx => {
+    const { user } = ctx.state;
+    const { id } = ctx.params;
+
+    ctx.body = await strapi.query('api::education.education').delete({ id, user: user.id });
   },
 }));
