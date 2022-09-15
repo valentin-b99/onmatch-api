@@ -36,9 +36,9 @@ module.exports = () => {
   });
 
   io.on('connection', function(socket) {
-    strapi.log.warn('[Socket] a user connected');
+    console.log('a user connected');
     socket.on('disconnect', function() {
-      strapi.log.warn('[Socket] user disconnected');
+      console.log('user disconnected');
     });
 
     socket.on('join', async function(data) {
@@ -72,47 +72,6 @@ module.exports = () => {
         callback();
       } catch (err) {
         strapi.log.error(err);
-      }
-    });
-
-    socket.on('offer', async function(data, callback) {
-      try {
-        console.log('data.receiverId', data.receiver);
-        io.to(data.receiver).emit('offerCall', {
-          data: data,
-        });
-      } catch (err) {
-        console.log(err);
-      }
-    });
-
-    socket.on('sendIceCandiate', async function(data) {
-      try {
-        console.log('data.receiverIdssss', data.receiver);
-        console.log('data', data);
-        io.to(data.receiver).emit('answerIceCandiate', {
-          data: data,
-        });
-      } catch (err) {
-        console.log(err);
-      }
-    });
-
-    socket.on('sendLocalDescription', async function(data) {
-      try {
-        io.to(data.receiver).emit('answerLocalDescription', {
-          data: data,
-        });
-      } catch (err) {
-        console.log(err);
-      }
-    });
-
-    socket.on('sendEndCall', async function(data) {
-      try {
-        io.to(data.receiver).emit('endCall');
-      } catch (err) {
-        console.log(err);
       }
     });
 
