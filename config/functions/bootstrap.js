@@ -35,13 +35,13 @@ module.exports = () => {
     },
   });
 
-  io.on('connection', function(socket) {
-    console.log('a user connected');
+  io.on('connection', socket => {
+    strapi.log.warn('a user connected');
     socket.on('disconnect', function() {
-      console.log('user disconnected');
+      strapi.log.warn('user disconnected');
     });
 
-    socket.on('join', async function(data) {
+    socket.on('join', async data => {
       socket.join(data.roomId);
     });
 
@@ -75,44 +75,44 @@ module.exports = () => {
       }
     });
 
-    socket.on('offer', async function(data, callback) {
+    socket.on('offer', async data =>  {
       try {
-        console.log('data.receiverId', data.receiver);
+        strapi.log.info('data.receiverId', data.receiver);
         io.to(data.receiver).emit('offerCall', {
           data: data,
         });
       } catch (err) {
-        console.log(err);
+        strapi.log.error(err);
       }
     });
 
-    socket.on('sendIceCandiate', async function(data) {
+    socket.on('sendIceCandiate', async data => {
       try {
-        console.log('data.receiverIdssss', data.receiver);
-        console.log('data', data);
+        strapi.log.info('data.receiverIdssss', data.receiver);
+        strapi.log.info('data', data);
         io.to(data.receiver).emit('answerIceCandiate', {
           data: data,
         });
       } catch (err) {
-        console.log(err);
+        strapi.log.error(err);
       }
     });
 
-    socket.on('sendLocalDescription', async function(data) {
+    socket.on('sendLocalDescription', async data => {
       try {
         io.to(data.receiver).emit('answerLocalDescription', {
           data: data,
         });
       } catch (err) {
-        console.log(err);
+        strapi.log.error(err);
       }
     });
 
-    socket.on('sendEndCall', async function(data) {
+    socket.on('sendEndCall', async data => {
       try {
         io.to(data.receiver).emit('endCall');
       } catch (err) {
-        console.log(err);
+        strapi.log.error(err);
       }
     });
   });
