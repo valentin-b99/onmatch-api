@@ -4,7 +4,8 @@
   "info": {
     "singularName": "work-hour",
     "pluralName": "work-hours",
-    "displayName": "Job Work Hour"
+    "displayName": "Job Work Hour",
+    "description": ""
   },
   "options": {
     "draftAndPublish": false
@@ -22,6 +23,15 @@
       "relation": "manyToMany",
       "target": "plugin::users-permissions.user",
       "mappedBy": "jobWorkHours"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "period",
+        "other",
+        "rolling"
+      ],
+      "required": true
     }
   }
 }

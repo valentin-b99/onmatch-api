@@ -79,18 +79,60 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
   },
   jobSeekerUpdate: async ctx => {
     const { user } = ctx.state;
+    const { jobContracts, jobWorkHours, jobSeekerSalary } = ctx.request.body;
 
-    ctx.body  = await strapi.query('plugin::users-permissions.user')
+    const currentJobSeekerSalary = await strapi.query('api::jobs.salary')
+      .findOne({
+        where: {
+          user: user.id,
+        },
+      });
+
+    if (!currentJobSeekerSalary) {
+      await strapi.query('api::jobs.salary')
+        .create({
+          data: {
+            min: jobSeekerSalary.min,
+            max: jobSeekerSalary.max,
+            user: user.id,
+          },
+        });
+    } else {
+      await strapi.query('api::jobs.salary')
+        .update({
+          where: {
+            user: user.id,
+          },
+          data: {
+            min: jobSeekerSalary.min,
+            max: jobSeekerSalary.max,
+          },
+        });
+    }
+
+    await strapi.query('plugin::users-permissions.user')
       .update({
         where: {
           id: user.id,
         },
-        data: getBodyParams(ctx.request.body, [
-          'jobSeekerApplications',
-          'jobContracts',
-          'jobWorkHours',
-          'jobSeekerSalary',
-        ]),
+        data: {
+          jobContracts,
+          jobWorkHours,
+        },
+      });
+
+    ctx.body = await strapi.query('plugin::users-permissions.user')
+      .findOne({
+        select: ['id', 'email'],
+        where: {
+          id: user.id,
+          type: 'job_seeker',
+        },
+        populate: {
+          jobContracts: true,
+          jobWorkHours: true,
+          jobSeekerSalary: true,
+        },
       });
   },
 
