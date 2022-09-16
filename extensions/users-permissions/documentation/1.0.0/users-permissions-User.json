@@ -1315,6 +1315,36 @@
                 }
               }
             }
+          },
+          "user_status": {
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "connected",
+                  "disconected",
+                  "idle"
+                ]
+              },
+              "user": {
+                "type": "string"
+              },
+              "published_at": {
+                "type": "string"
+              },
+              "created_by": {
+                "type": "string"
+              },
+              "updated_by": {
+                "type": "string"
+              }
+            }
           }
         }
       },
@@ -1371,6 +1401,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "user_status": {
+            "type": "string"
           },
           "created_by": {
             "type": "string"

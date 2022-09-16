@@ -1483,6 +1483,9 @@
                   "type": "string"
                 }
               },
+              "user_status": {
+                "type": "string"
+              },
               "created_by": {
                 "type": "string"
               },
