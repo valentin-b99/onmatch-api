@@ -7,9 +7,9 @@
 module.exports = {
   routes: [
     {
-      method: 'POST',
-      path: '/recruiter/companies',
-      handler: 'company.recruiterCreate',
+      method: 'PATCH',
+      path: '/recruiters/companies',
+      handler: 'company.recruiterUpdate',
     },
   ],
 };

@@ -23,6 +23,11 @@ module.exports = {
     },
     {
       method: 'GET',
+      path: '/recruiters/me',
+      handler: 'user-information.recruiterFindOne',
+    },
+    {
+      method: 'GET',
       path: '/recruiters/job-seekers',
       handler: 'user-information.recruiterFind',
     },

@@ -136,6 +136,27 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
       });
   },
 
+  recruiterFindOne: async ctx => {
+    const { user } = ctx.state;
+
+    ctx.body = await strapi.query('plugin::users-permissions.user')
+      .findOne({
+        select: ['id', 'email'],
+        where: {
+          id: user.id,
+          type: 'recruiter',
+        },
+        populate: {
+          recruiterCompany: {
+            populate: {
+              logo: {
+                select: ['id', 'url'],
+              },
+            },
+          },
+        },
+      });
+  },
   recruiterFind: async ctx => {
     const { user } = ctx.state;
     const { limit } = ctx.query;

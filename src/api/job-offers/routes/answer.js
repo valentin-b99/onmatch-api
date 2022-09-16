@@ -8,7 +8,7 @@ module.exports = {
   routes: [
     {
       method: 'GET',
-      path: '/recruiter/job-offers/questions/:id/answers',
+      path: '/recruiters/job-offers/questions/:id/answers',
       handler: 'answer.recruiterFind',
     },
     {
