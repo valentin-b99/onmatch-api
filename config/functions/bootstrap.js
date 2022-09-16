@@ -37,10 +37,22 @@ module.exports = () => {
 
   io.on('connection', function(socket) {
     strapi.log.warn('[Socket] a user connected');
+
+    // variable to set the user id
+    let userId = null;
+
     socket.on('disconnect', function() {
+      // change the user status to offline
+      if (userId) {
+        strapi.query('user-status').update({ user: userId }, { status: 'disconnected' });
+      }
       strapi.log.warn('[Socket] user disconnected');
     });
 
+    socket.on('setUserId', async function(id) {
+      userId = id;
+      strapi.log.warn('[Socket] user id set to ' + id + ' for socket ' + socket.id);
+    });
     socket.on('join', async function(data) {
       socket.join(data.roomId);
     });
