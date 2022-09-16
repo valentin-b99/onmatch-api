@@ -81,15 +81,6 @@ module.exports = {
    */
 
   async update(ctx) {
-    const advancedConfigs = await strapi
-      .store({
-        environment: '',
-        type: 'plugin',
-        name: 'users-permissions',
-        key: 'advanced',
-      })
-      .get();
-
     const { id } = ctx.params;
     const { email, password } = ctx.request.body;
 

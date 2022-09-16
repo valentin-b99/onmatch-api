@@ -4,7 +4,7 @@ stages:
   - install
   - build
   - lints
-  - tests
+#  - tests
 
 variables:
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
@@ -49,16 +49,16 @@ lint:code:
   dependencies:
     - install
 
-test:
-  stage: tests
-  cache:
-    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
-    paths:
-      - node_modules/
-      - .npm/
-    policy: pull
-  script:
-    - npm test
-  dependencies:
-    - install
-    - build
+#test:
+#  stage: tests
+#  cache:
+#    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+#    paths:
+#      - node_modules/
+#      - .npm/
+#    policy: pull
+#  script:
+#    - npm test
+#  dependencies:
+#    - install
+#    - build

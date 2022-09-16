@@ -13,8 +13,7 @@
 
 
 async function getRoom(id) {
-  const room = await strapi.query('message-rooms').findOne({ id });
-  return room;
+  return await strapi.query('message-rooms').findOne({ id });
 }
 
 function userIsInRoom(userId, room) {
@@ -37,9 +36,9 @@ module.exports = () => {
   });
 
   io.on('connection', function(socket) {
-    console.log('a user connected');
+    strapi.log.warn('[Socket] a user connected');
     socket.on('disconnect', function() {
-      console.log('user disconnected');
+      strapi.log.warn('[Socket] user disconnected');
     });
 
     socket.on('join', async function(data) {
@@ -72,7 +71,7 @@ module.exports = () => {
         }
         callback();
       } catch (err) {
-        console.log(err);
+        strapi.log.error(err);
       }
     });
   });

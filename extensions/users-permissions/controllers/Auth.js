@@ -14,6 +14,7 @@ const _ = require('lodash');
 const grant = require('grant-koa');
 const { sanitizeEntity } = require('strapi-utils');
 
+// eslint-disable-next-line max-len
 const emailRegExp = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 const formatError = error => [
   { messages: [{ id: error.id, message: error.message, field: error.field }] },
@@ -76,8 +77,8 @@ module.exports = {
       }
 
       if (
-        _.get(await store.get({ key: 'advanced' }), 'email_confirmation') &&
-        user.confirmed !== true
+        _.get(await store.get({ key: 'advanced' }), 'email_confirmation')
+        && user.confirmed !== true
       ) {
         return ctx.badRequest(
           null,
@@ -112,7 +113,7 @@ module.exports = {
 
       const validPassword = await strapi.plugins[
         'users-permissions'
-        ].services.user.validatePassword(params.password, user.password);
+      ].services.user.validatePassword(params.password, user.password);
 
       if (!validPassword) {
         return ctx.badRequest(
@@ -174,10 +175,10 @@ module.exports = {
     const params = _.assign({}, ctx.request.body, ctx.params);
 
     if (
-      params.password &&
-      params.passwordConfirmation &&
-      params.password === params.passwordConfirmation &&
-      params.code
+      params.password
+      && params.passwordConfirmation
+      && params.password === params.passwordConfirmation
+      && params.code
     ) {
       const user = await strapi
         .query('user', 'users-permissions')
@@ -211,9 +212,9 @@ module.exports = {
         }),
       });
     } else if (
-      params.password &&
-      params.passwordConfirmation &&
-      params.password !== params.passwordConfirmation
+      params.password
+      && params.passwordConfirmation
+      && params.password !== params.passwordConfirmation
     ) {
       return ctx.badRequest(
         null,
@@ -252,7 +253,9 @@ module.exports = {
 
     if (!strapi.config.server.url.startsWith('http')) {
       strapi.log.warn(
-        'You are using a third party provider for login. Make sure to set an absolute url in config/server.js. More info here: https://strapi.io/documentation/developer-docs/latest/development/plugins/users-permissions.html#setting-up-the-server-url'
+        'You are using a third party provider for login. Make sure to set an absolute url in config/server.js. '
+        + 'More info here: https://strapi.io/documentation/developer-docs/latest/development/plugins/'
+        + 'users-permissions.html#setting-up-the-server-url'
       );
     }
 
@@ -260,7 +263,7 @@ module.exports = {
     grantConfig[provider].callback = _.get(ctx, 'query.callback') || grantConfig[provider].callback;
     grantConfig[provider].redirect_uri = strapi.plugins[
       'users-permissions'
-      ].services.providers.buildRedirectUri(provider);
+    ].services.providers.buildRedirectUri(provider);
 
     return grant(grantConfig)(ctx, next);
   },

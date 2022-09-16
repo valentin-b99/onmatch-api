@@ -1,7 +1,8 @@
 'use strict';
 
 /**
- * Read the documentation (https://strapi.io/documentation/developer-docs/latest/development/backend-customization.html#core-controllers)
+ * Read the documentation
+ * (https://strapi.io/documentation/developer-docs/latest/development/backend-customization.html#core-controllers)
  * to customize this controller
  */
 
@@ -23,8 +24,6 @@ module.exports = {
   recruiterFind: async ctx => {
     const { id } = ctx.params;
     const jobAnswers = await strapi.query('job-offer-answers').find({ job_offer_question: id });
-
-    console.log(jobAnswers)
 
     const result = [];
     for (const jobAnswer of jobAnswers) {

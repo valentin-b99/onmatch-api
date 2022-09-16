@@ -1,7 +1,8 @@
 'use strict';
 
 /**
- * Read the documentation (https://strapi.io/documentation/developer-docs/latest/development/backend-customization.html#core-controllers)
+ * Read the documentation
+ * (https://strapi.io/documentation/developer-docs/latest/development/backend-customization.html#core-controllers)
  * to customize this controller
  */
 
@@ -15,7 +16,6 @@ module.exports = {
   addUserInfo: async ctx => {
     const user_id = ctx.state.user.id;
     const data = ctx.request.body;
-    console.log(data)
 
     const userInfo = await strapi.query('user-informations').find({ user: user_id });
 
@@ -46,12 +46,11 @@ module.exports = {
   },
   confirmUser: async ctx => {
     const user_id = ctx.state.user.id;
-    const body = ctx.request.body;
+    const body = ctx.request.body.data;
 
-    console.log(body);
     const userInfo = await strapi.query('user', 'users-permissions').update(
       { id: user_id },
-      { confirmed: body.confirmed },
+      { confirmed: body.confirmed }
     );
     ctx.send(userInfo);
   },

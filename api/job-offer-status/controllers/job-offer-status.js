@@ -1,7 +1,8 @@
 'use strict';
 
 /**
- * Read the documentation (https://strapi.io/documentation/developer-docs/latest/development/backend-customization.html#core-controllers)
+ * Read the documentation
+ * (https://strapi.io/documentation/developer-docs/latest/development/backend-customization.html#core-controllers)
  * to customize this controller
  */
 
@@ -17,6 +18,15 @@ module.exports = {
     });
 
     await strapi.query('job-seeker-applications').create({ user: user, job_offer: job_offer });
+
+    ctx.send('Success');
+  },
+
+  recruiterPatchStatus: async ctx => {
+    const { id } = ctx.params;
+    const { status } = ctx.request.body;
+
+    await strapi.query('job-seeker-applications').update({ id: id }, { status: status });
 
     ctx.send('Success');
   },

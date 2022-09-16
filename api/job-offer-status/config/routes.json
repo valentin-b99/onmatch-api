@@ -47,6 +47,14 @@
       "config": {
         "policies": []
       }
+    },
+    {
+      "method": "PATCH",
+      "path": "/recruiter/job-seekers/application/:id",
+      "handler": "job-offer-status.recruiterPatchStatus",
+      "config": {
+        "policies": []
+      }
     }
   ]
 }
