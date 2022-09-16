@@ -1,5 +1,6 @@
 'use strict';
 
+const { getBodyParams } = require('../../../helper');
 /**
  * experience controller
  */
@@ -17,25 +18,30 @@ module.exports = createCoreController('api::experience.experience', ({ strapi })
         },
       });
   },
-  jobSeekerUpdate: async ctx => {
+  jobSeekerCreate: async ctx => {
     const { user } = ctx.state;
-    const { title, description, company, city, country, isCurrent, fromDate, toDate } = ctx.request.body;
-
-    await strapi.query('api::experience.experience').delete({ user: user.id });
 
     ctx.body = await strapi.query('api::experience.experience')
       .create({
         data: {
+          ...getBodyParams(ctx.request.body, [
+            'title',
+            'description',
+            'company',
+            'city',
+            'country',
+            'isCurrent',
+            'fromDate',
+            'toDate',
+          ]),
           user: user.id,
-          title,
-          description,
-          company,
-          city,
-          country,
-          isCurrent,
-          fromDate,
-          toDate,
         },
       });
+  },
+  jobSeekerDelete: async ctx => {
+    const { user } = ctx.state;
+    const { id } = ctx.params;
+
+    ctx.body = await strapi.query('api::experience.experience').delete({ id, user: user.id });
   },
 }));

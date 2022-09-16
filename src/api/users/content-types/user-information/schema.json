@@ -4,7 +4,8 @@
   "info": {
     "singularName": "user-information",
     "pluralName": "user-informations",
-    "displayName": "User Information"
+    "displayName": "User Information",
+    "description": ""
   },
   "options": {
     "draftAndPublish": false
@@ -42,12 +43,12 @@
       "required": true
     },
     "avatar": {
-      "allowedTypes": [
-        "images"
-      ],
       "type": "media",
       "multiple": false,
-      "required": false
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
     },
     "title": {
       "type": "string",
@@ -56,6 +57,14 @@
     "description": {
       "type": "text",
       "required": false
+    },
+    "createCvEducationCompleted": {
+      "type": "boolean",
+      "default": false
+    },
+    "createCvExperienceCompleted": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

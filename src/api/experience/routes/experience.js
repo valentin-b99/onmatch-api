@@ -12,9 +12,14 @@ module.exports = {
       handler: 'experience.jobSeekerFind',
     },
     {
-      method: 'PATCH',
+      method: 'POST',
       path: '/job-seekers/experiences',
-      handler: 'experience.jobSeekerUpdate',
+      handler: 'experience.jobSeekerCreate',
+    },
+    {
+      method: 'DELETE',
+      path: '/job-seekers/experiences',
+      handler: 'experience.jobSeekerDelete',
     },
   ],
 };

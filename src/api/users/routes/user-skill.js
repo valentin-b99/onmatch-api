@@ -5,5 +5,16 @@
  */
 
 module.exports = {
-  routes: [],
+  routes: [
+    {
+      method: 'GET',
+      path: '/job-seekers/skills',
+      handler: 'user-skill.jobSeekerFindSkills',
+    },
+    {
+      method: 'PATCH',
+      path: '/job-seekers/skills',
+      handler: 'user-skill.jobSeekerUpdateSkills',
+    },
+  ],
 };

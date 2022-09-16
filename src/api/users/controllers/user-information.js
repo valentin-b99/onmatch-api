@@ -29,6 +29,8 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
       'title',
       'description',
       'avatar',
+      'createCvEducationCompleted',
+      'createCvExperienceCompleted',
     ]);
 
     if (userInformation) {
@@ -84,9 +86,6 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
           id: user.id,
         },
         data: getBodyParams(ctx.request.body, [
-          'userSkills',
-          'educations',
-          'experiences',
           'jobSeekerApplications',
           'jobContracts',
           'jobWorkHours',
