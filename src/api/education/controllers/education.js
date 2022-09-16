@@ -1,6 +1,6 @@
 'use strict';
 
-const {getBodyParams} = require("../../../helper");
+const { getBodyParams } = require('../../../helper');
 /**
  * education controller
  */

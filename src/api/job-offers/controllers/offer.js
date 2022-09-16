@@ -103,7 +103,7 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
       });
   },
   recruiterDelete: async ctx => {
-    const { id } = ctx.params
+    const { id } = ctx.params;
 
     await strapi.query('api::job-offers.question')
       .delete({
