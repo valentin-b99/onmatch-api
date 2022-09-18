@@ -15,20 +15,15 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
         where: {
           users: user.id,
         },
-      });
-  },
-  findOne: async ctx => {
-    const { user } = ctx.state;
-    const { id } = ctx.params;
-
-    ctx.body = await strapi.query('api::messages.room')
-      .findMany({
-        where: {
-          id,
-          users: user.id,
-        },
         populate: {
-          message: true,
+          messages: {
+            orderBy: {
+              createdAt: 'ASC',
+            },
+          },
+        },
+        orderBy: {
+          updatedAt: 'DESC',
         },
       });
   },

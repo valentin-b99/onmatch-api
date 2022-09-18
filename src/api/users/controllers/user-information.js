@@ -40,6 +40,11 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
             user: user.id,
           },
           data: bodyParams,
+          populate: {
+            avatar: {
+              select: ['id', 'url'],
+            },
+          },
         });
     } else {
       ctx.created(await strapi.query('api::users.user-information')
@@ -47,6 +52,11 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
           data: {
             user: user.id,
             ...bodyParams,
+          },
+          populate: {
+            avatar: {
+              select: ['id', 'url'],
+            },
           },
         }));
     }

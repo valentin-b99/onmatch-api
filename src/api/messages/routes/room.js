@@ -12,11 +12,6 @@ module.exports = {
       handler: 'room.find',
     },
     {
-      method: 'GET',
-      path: '/messages/rooms/:id',
-      handler: 'room.findOne',
-    },
-    {
       method: 'POST',
       path: '/messages/rooms',
       handler: 'room.create',

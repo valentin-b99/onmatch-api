@@ -58,6 +58,18 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
         where: {
           user: user.id,
         },
+        populate: {
+          jobOffer: {
+            company: {
+              logo: {
+                select: ['id', 'url'],
+              },
+            },
+          },
+        },
+        orderBy: {
+          updatedAt: 'DESC',
+        },
       });
   },
   jobSeekerDelete: async ctx => {

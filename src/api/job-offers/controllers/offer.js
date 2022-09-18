@@ -16,9 +16,6 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
         select: ['id'],
         where: {
           user: user.id,
-          title: {
-            $containsi: search,
-          },
         },
       });
 
@@ -26,6 +23,9 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
       .findMany({
         where: {
           company: company.id,
+          title: {
+            $containsi: search,
+          },
         },
         populate: {
           jobOfferQuestions: true,
