@@ -18,7 +18,7 @@ module.exports = {
     },
     {
       method: 'DELETE',
-      path: '/job-seekers/experiences',
+      path: '/job-seekers/experiences/:id',
       handler: 'experience.jobSeekerDelete',
     },
   ],
