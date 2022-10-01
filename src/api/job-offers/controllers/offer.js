@@ -41,6 +41,8 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
     const { user } = ctx.state;
     const { jobOffer, jobSalary, jobOfferQuestions, jobContracts, jobPositionTakings, skills } = ctx.request.body;
 
+    console.log({ jobOffer });
+
     const company = await strapi.query('api::company.company')
       .findOne({
         select: ['id'],
@@ -49,10 +51,16 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
         },
       });
 
+    console.log("JE SUIS LA 111111");
+
     const jobSalaryCreated = await strapi.query('api::jobs.salary')
       .create({
-        data: jobSalary,
+        data: {
+          jobSalary,
+        },
       });
+
+    console.log("JE SUIS LA 222222");
 
     const jobOfferCreated = await strapi.query('api::job-offers.offer')
       .create({
@@ -65,6 +73,8 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           skills,
         },
       });
+
+    console.log("JE SUIS LA 33333");
 
     await Promise.all(jobOfferQuestions.map(async jobOfferQuestion => {
       await strapi.query('api::job-offers.question')
