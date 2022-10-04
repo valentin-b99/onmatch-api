@@ -23,9 +23,6 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
       .findMany({
         where: {
           company: company.id,
-          title: {
-            $containsi: search,
-          },
         },
         populate: {
           jobOfferQuestions: true,
@@ -51,7 +48,6 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
         },
       });
 
-    console.log("JE SUIS LA 111111");
 
     const jobSalaryCreated = await strapi.query('api::jobs.salary')
       .create({
@@ -60,7 +56,6 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
         },
       });
 
-    console.log("JE SUIS LA 222222");
 
     const jobOfferCreated = await strapi.query('api::job-offers.offer')
       .create({
@@ -74,7 +69,6 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
         },
       });
 
-    console.log("JE SUIS LA 33333");
 
     await Promise.all(jobOfferQuestions.map(async jobOfferQuestion => {
       await strapi.query('api::job-offers.question')
@@ -156,9 +150,6 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
 
     ctx.body = await strapi.query('api::job-offers.offer')
       .findMany({
-        where: {
-          id: jobOfferIds,
-        },
         populate: {
           jobOfferQuestions: true,
           jobContracts: true,
