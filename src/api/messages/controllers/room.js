@@ -28,13 +28,12 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
       });
   },
   create: async ctx => {
-    const { user } = ctx.state;
-    const { uuid } = ctx.request.body;
+    const { uuid, users } = ctx.request.body;
 
     ctx.created(await strapi.query('api::messages.room')
       .create({
         data: {
-          user: user.id,
+          users,
           uuid,
         },
       }));
