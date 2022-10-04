@@ -212,4 +212,53 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
         limit: limit ?? 50,
       });
   },
+  recruiterCvTheque: async ctx => {
+    ctx.body = await strapi.query('plugin::users-permissions.user')
+      .findMany({
+        select: ['id', 'email'],
+        where: {
+          type: 'job_seeker',
+        },
+        populate: {
+          userInformation: true,
+          userSkills: {
+            populate: {
+              skill: true,
+            },
+          },
+          educations: true,
+          experiences: true,
+          jobSeekerApplications: true,
+          jobContracts: true,
+          jobWorkHours: true,
+          jobSeekerSalary: true,
+        },
+      });
+  },
+  recruiterFindCv: async ctx => {
+    const { id } = ctx.params;
+
+    ctx.body = await strapi.query('plugin::users-permissions.user')
+      .findOne({
+        select: ['id', 'email'],
+        where: {
+          id: id,
+          type: 'job_seeker',
+        },
+        populate: {
+          userInformation: true,
+          userSkills: {
+            populate: {
+              skill: true,
+            },
+          },
+          educations: true,
+          experiences: true,
+          jobSeekerApplications: true,
+          jobContracts: true,
+          jobWorkHours: true,
+          jobSeekerSalary: true,
+        },
+      });
+  },
 }));
