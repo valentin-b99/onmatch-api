@@ -171,6 +171,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
   recruiterFind: async ctx => {
     const { user } = ctx.state;
     const { limit } = ctx.query;
+    const knex = strapi.db.connection;
 
     const company = await strapi.query('api::company.company')
       .findOne({
@@ -187,14 +188,37 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
         },
       });
 
-    ctx.body = await strapi.query('api::job-seeker-application.job-seeker-application')
+    const jobOfferIds = await knex('job_offers')
+      .whereNull('job_seeker_applications.id')
+      .where('user_offer_statuses.status', '=', 'like')
+      .leftJoin('job_seeker_applications_job_offer_links',
+        'job_offers.id',
+        'job_seeker_applications_job_offer_links.offer_id'
+      )
+      .leftJoin(
+        'job_seeker_applications',
+        'job_seeker_applications_job_offer_links.job_seeker_application_id',
+        'job_seeker_applications.id'
+      )
+      .leftJoin('user_offer_statuses_job_offer_links', 'job_offers.id', 'user_offer_statuses_job_offer_links.offer_id')
+      .leftJoin(
+        'user_offer_statuses',
+        'user_offer_statuses_job_offer_links.user_offer_status_id',
+        'user_offer_statuses.id'
+      )
+      .select('job_offers.id')
+      .limit(limit ?? 50)
+      .then(res => res.map(jo => jo.id));
+
+    ctx.body = await strapi.query('api::user-offer-status.user-offer-status')
       .findMany({
         where: {
-          jobOffer: jobOffers.map(jo => jo.id),
-          status: 'waiting',
+          jobOffer: jobOfferIds,
         },
         populate: {
+          jobOffer: true,
           user: {
+            select: ['id'],
             populate: {
               userInformation: {
                 populate: {
@@ -203,13 +227,22 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
                   },
                 },
               },
-              userSkills: true,
+              userSkills: {
+                populate: {
+                  skill: {
+                    populate: {
+                      icon: {
+                        select: ['id', 'url'],
+                      },
+                    },
+                  },
+                },
+              },
               educations: true,
               experiences: true,
             },
           },
         },
-        limit: limit ?? 50,
       });
   },
   recruiterCvTheque: async ctx => {
