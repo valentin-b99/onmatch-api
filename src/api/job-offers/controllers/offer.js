@@ -158,7 +158,8 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
         'user_offer_statuses.id'
       )
       .select('job_offers.id')
-      .limit(limit ?? 50);
+      .limit(limit ?? 50)
+      .then(res => res.map(jo => jo.id));
 
     ctx.body = await strapi.query('api::job-offers.offer')
       .findMany({
