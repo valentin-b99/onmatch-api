@@ -189,17 +189,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
       });
 
     const jobOfferIds = await knex('job_offers')
-      .whereNull('job_seeker_applications.id')
       .where('user_offer_statuses.status', '=', 'like')
-      .leftJoin('job_seeker_applications_job_offer_links',
-        'job_offers.id',
-        'job_seeker_applications_job_offer_links.offer_id'
-      )
-      .leftJoin(
-        'job_seeker_applications',
-        'job_seeker_applications_job_offer_links.job_seeker_application_id',
-        'job_seeker_applications.id'
-      )
       .leftJoin('user_offer_statuses_job_offer_links', 'job_offers.id', 'user_offer_statuses_job_offer_links.offer_id')
       .leftJoin(
         'user_offer_statuses',
@@ -210,7 +200,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
       .limit(limit ?? 50)
       .then(res => res.map(jo => jo.id));
 
-    ctx.body = await strapi.query('api::user-offer-status.user-offer-status')
+    ctx.body = await strapi.query('api::job-seeker-application.job-seeker-application')
       .findMany({
         where: {
           jobOffer: jobOfferIds,
