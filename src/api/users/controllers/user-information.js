@@ -180,16 +180,13 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
         },
       });
 
-    const jobOffers = await strapi.query('api::job-offers.offer')
-      .findMany({
-        select: ['id'],
-        where: {
-          company: company.id,
-        },
-      });
-
     const jobOfferIds = await knex('job_offers')
+      .where('job_offers_company_links.company_id', '=', company.id)
       .where('user_offer_statuses.status', '=', 'like')
+      .leftJoin('job_offers_company_links',
+        'job_offers.id',
+        'job_offers_company_links.offer_id'
+      )
       .leftJoin('user_offer_statuses_job_offer_links', 'job_offers.id', 'user_offer_statuses_job_offer_links.offer_id')
       .leftJoin(
         'user_offer_statuses',
