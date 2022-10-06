@@ -9,7 +9,7 @@ const { createCoreController } = require('@strapi/strapi').factories;
 module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => ({
   recruiterFind: async ctx => {
     const { user } = ctx.state;
-    const { search } = ctx.query;
+    //const { search } = ctx.query;
 
     const company = await strapi.query('api::company.company')
       .findOne({
@@ -37,8 +37,6 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
   recruiterCreate: async ctx => {
     const { user } = ctx.state;
     const { jobOffer, jobSalary, jobOfferQuestions, jobContracts, jobPositionTakings, skills } = ctx.request.body;
-
-    console.log({ jobOffer });
 
     const company = await strapi.query('api::company.company')
       .findOne({

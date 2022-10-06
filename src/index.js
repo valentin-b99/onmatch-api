@@ -22,7 +22,7 @@ module.exports = {
    */
   bootstrap({ strapi }) {
     //strapi.server.httpServer is the new update for Strapi V4
-    let io = require("socket.io")(strapi.server.httpServer, {
+    let io = require('socket.io')(strapi.server.httpServer, {
       cors: { // cors setup
         origin: 'http://localhost:3000', // TODO env var
         methods: ['GET', 'POST'],
@@ -38,14 +38,13 @@ module.exports = {
         populate: {
           users: {
             populate: {
-              userInformation: true
-            }
+              userInformation: true,
+            },
           },
-        }
+        },
       });
 
     const userIsInRoom = (userId, room) => {
-      console.log(userId, room)
       for (const user of room.users) {
         if (user.id === userId) {
           return true;
@@ -67,7 +66,7 @@ module.exports = {
 
             if (room) {
               if (userIsInRoom(data.userId, room)) {
-                console.error(data)
+                console.error(data);
                 const newMessage = await strapi.query('api::message.message')
                   .create({
                     data: {

@@ -40,6 +40,6 @@ module.exports = {
       method: 'GET',
       path: '/recruiters/cvs/:id',
       handler: 'user-information.recruiterFindCv',
-    }
+    },
   ],
 };
