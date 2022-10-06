@@ -1,9 +1,9 @@
 'use strict';
 
 /**
- * messages.message service
+ * message service
  */
 
 const { createCoreService } = require('@strapi/strapi').factories;
 
-module.exports = createCoreService('api::messages.message');
+module.exports = createCoreService('api::message.message');

@@ -18,7 +18,7 @@ module.exports = {
     },
     {
       method: 'GET',
-      path: '/job-seekers/job-offers/applications',
+      path: '/job-seeker/job-offers/applications',
       handler: 'job-seeker-application.jobSeekerFind',
     },
     {

@@ -16,7 +16,15 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
           users: user.id,
         },
         populate: {
+          users: {
+            populate: {
+              userInformation: true
+            }
+          },
           messages: {
+            populate: {
+              user: true,
+            },
             orderBy: {
               createdAt: 'ASC',
             },

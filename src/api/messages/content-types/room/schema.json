@@ -24,7 +24,7 @@
     "messages": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::messages.message",
+      "target": "api::message.message",
       "mappedBy": "messageRoom"
     }
   }
