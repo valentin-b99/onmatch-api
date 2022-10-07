@@ -17,6 +17,9 @@ module.exports = createCoreController('api::job-offers.answer', ({ strapi }) => 
         },
         populate: {
           jobOfferQuestion: true,
+          video: {
+            select: ['id', 'url']
+          }
         },
       });
   },

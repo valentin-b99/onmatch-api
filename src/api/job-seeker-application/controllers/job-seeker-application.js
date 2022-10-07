@@ -67,6 +67,33 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
         },
       });
   },
+  jobSeekerFindOne: async ctx => {
+    const { id } = ctx.params;
+    const { user } = ctx.state;
+
+    ctx.body = await strapi.query('api::job-seeker-application.job-seeker-application')
+      .findOne({
+        where: {
+          user: user.id,
+          id
+        },
+        populate: {
+          jobOffer: {
+            populate: {
+              jobOfferQuestions: true,
+              jobContracts: true,
+              jobPositionTakings: true,
+              jobSalary: true,
+              skills: true,
+              company: true,
+            },
+          },
+        },
+        orderBy: {
+          updatedAt: 'DESC',
+        },
+      });
+  },
   jobSeekerDelete: async ctx => {
     const { user } = ctx.state;
     const { id } = ctx.params;

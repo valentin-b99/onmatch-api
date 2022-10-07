@@ -22,6 +22,11 @@ module.exports = {
       handler: 'job-seeker-application.jobSeekerFind',
     },
     {
+      method: 'GET',
+      path: '/job-seeker/job-offers/:id/applications',
+      handler: 'job-seeker-application.jobSeekerFindOne',
+    },
+    {
       method: 'DELETE',
       path: '/job-seekers/job-offers/applications/:id',
       handler: 'job-seeker-application.jobSeekerDelete',
