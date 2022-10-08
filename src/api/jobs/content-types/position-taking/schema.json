@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_position_takings",
+  "info": {
+    "singularName": "position-taking",
+    "pluralName": "position-takings",
+    "displayName": "Job Position Taking"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "minLength": 2,
+      "unique": true
+    },
+    "jobOffers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::job-offers.offer",
+      "mappedBy": "jobPositionTakings"
+    }
+  }
+}

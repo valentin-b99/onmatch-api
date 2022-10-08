@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "companies",
+  "info": {
+    "singularName": "company",
+    "pluralName": "companies",
+    "displayName": "Company"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "logo": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    },
+    "user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "recruiterCompany"
+    },
+    "city": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "country": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "jobOffers": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::job-offers.offer",
+      "mappedBy": "company"
+    }
+  }
+}

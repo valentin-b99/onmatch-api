@@ -1,5 +1,5 @@
 {
-  "name": "app",
+  "name": "api",
   "private": true,
   "version": "0.1.0",
   "description": "OnMatch API",
@@ -9,59 +9,31 @@
     "build": "strapi build",
     "strapi": "strapi",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "test": "jest --runInBand --coverage=true"
-  },
-  "devDependencies": {
-    "eslint": "^8.8.0",
-    "eslint-plugin-jest": "^26.1.0",
-    "jest": "^27.5.1",
-    "nodemailer-mock": "^1.5.11",
-    "sqlite3": "^5.0.5",
-    "supertest": "^6.2.2"
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
-    "knex": "^0.95.11",
-    "mysql": "^2.18.1",
-    "socket.io": "^4.4.1",
-    "strapi": "3.6.1",
-    "strapi-admin": "^3.6.8",
-    "strapi-connector-bookshelf": "^3.6.8",
-    "strapi-connector-mongoose": "3.6.1",
-    "strapi-plugin-content-manager": "^3.6.8",
-    "strapi-plugin-content-type-builder": "^3.6.8",
-    "strapi-plugin-documentation": "3.6.1",
-    "strapi-plugin-email": "3.6.1",
-    "strapi-plugin-i18n": "^3.6.8",
-    "strapi-plugin-sentry": "^3.6.8",
-    "strapi-plugin-upload": "^3.6.8",
-    "strapi-plugin-users-permissions": "^3.6.8",
-    "strapi-provider-email-mocknodemailer": "file:providers/strapi-provider-email-mocknodemailer",
-    "strapi-utils": "3.6.1"
+    "@strapi/plugin-i18n": "4.3.6",
+    "@strapi/plugin-sentry": "^4.3.6",
+    "@strapi/plugin-users-permissions": "4.3.6",
+    "@strapi/provider-email-sendgrid": "^4.3.6",
+    "@strapi/provider-upload-aws-s3": "^4.3.6",
+    "@strapi/strapi": "4.3.6",
+    "mysql": "2.18.1",
+    "socket.io": "^4.5.1",
+    "strapi-plugin-entity-relationship-chart": "^4.1.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.23.0"
   },
   "author": {
     "name": "OnMatch Team"
   },
   "strapi": {
-    "uuid": "fd7a2edf-071c-460c-b49c-afe7a6b06b7a"
+    "uuid": "d4786bc4-ee7a-48f4-af45-d6994dc7f4d7"
   },
   "engines": {
-    "node": ">=10.16.0 <=14.x.x",
-    "npm": "^6.0.0"
+    "node": ">=14.19.1 <=16.x.x",
+    "npm": ">=6.0.0"
   },
-  "license": "MIT",
-  "jest": {
-    "testPathIgnorePatterns": [
-      "/node_modules/",
-      ".tmp",
-      ".cache"
-    ],
-    "testEnvironment": "node",
-    "testMatch": [
-      "**/__tests__/**/*.test.js"
-    ],
-    "collectCoverageFrom": [
-      "api/**/*.js"
-    ]
-  }
+  "license": "MIT"
 }

@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "educations",
+  "info": {
+    "singularName": "education",
+    "pluralName": "educations",
+    "displayName": "Education"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "educations"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "minLength": 3
+    },
+    "domain": {
+      "type": "string",
+      "required": true,
+      "minLength": 3
+    },
+    "school": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "isCurrent": {
+      "type": "boolean",
+      "default": false
+    },
+    "city": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "country": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true
+    },
+    "toDate": {
+      "type": "date",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "skills",
+  "info": {
+    "singularName": "skill",
+    "pluralName": "skills",
+    "displayName": "Skill"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "minLength": 2,
+      "unique": true
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "userSkills": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::users.user-skill",
+      "mappedBy": "skill"
+    },
+    "jobOffers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::job-offers.offer",
+      "inversedBy": "skills"
+    }
+  }
+}

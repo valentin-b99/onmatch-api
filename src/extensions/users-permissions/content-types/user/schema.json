@@ -1,0 +1,141 @@
+{
+  "kind": "collectionType",
+  "collectionName": "up_users",
+  "info": {
+    "name": "user",
+    "description": "",
+    "singularName": "user",
+    "pluralName": "users",
+    "displayName": "User"
+  },
+  "options": {
+    "draftAndPublish": false,
+    "timestamps": true
+  },
+  "attributes": {
+    "email": {
+      "type": "email",
+      "minLength": 6,
+      "unique": true,
+      "configurable": false,
+      "required": true
+    },
+    "provider": {
+      "type": "string",
+      "configurable": false
+    },
+    "password": {
+      "type": "password",
+      "minLength": 6,
+      "configurable": false,
+      "private": true
+    },
+    "resetPasswordToken": {
+      "type": "string",
+      "configurable": false,
+      "private": true
+    },
+    "confirmationToken": {
+      "type": "string",
+      "configurable": false,
+      "private": true
+    },
+    "confirmed": {
+      "type": "boolean",
+      "default": false,
+      "configurable": false
+    },
+    "blocked": {
+      "type": "boolean",
+      "default": false,
+      "configurable": false
+    },
+    "role": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.role",
+      "inversedBy": "users",
+      "configurable": false
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "recruiter",
+        "job_seeker"
+      ],
+      "required": true
+    },
+    "userInformation": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::users.user-information",
+      "inversedBy": "user"
+    },
+    "educations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::education.education",
+      "mappedBy": "user"
+    },
+    "experiences": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::experience.experience",
+      "mappedBy": "user"
+    },
+    "jobWorkHours": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::jobs.work-hour",
+      "inversedBy": "users"
+    },
+    "jobSeekerSalary": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::jobs.salary",
+      "inversedBy": "user"
+    },
+    "userSkills": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::users.user-skill",
+      "mappedBy": "user"
+    },
+    "jobContracts": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::jobs.contract",
+      "inversedBy": "users"
+    },
+    "recruiterCompany": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::company.company",
+      "inversedBy": "user"
+    },
+    "jobSeekerApplications": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::job-seeker-application.job-seeker-application",
+      "mappedBy": "user"
+    },
+    "jobSeekerOfferStatuses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::user-offer-status.user-offer-status",
+      "mappedBy": "user"
+    },
+    "messageRooms": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::messages.room",
+      "inversedBy": "users"
+    },
+    "messages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::messages.message",
+      "mappedBy": "user"
+    }
+  }
+}

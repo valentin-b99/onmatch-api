@@ -4,7 +4,7 @@ stages:
   - install
   - build
   - lints
-#  - tests
+#  - tests TODO
 
 variables:
   npm_config_cache: "$CI_PROJECT_DIR/.npm"

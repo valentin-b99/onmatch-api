@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_offer_statuses",
+  "info": {
+    "singularName": "user-offer-status",
+    "pluralName": "user-offer-statuses",
+    "displayName": "User Offer Status"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "jobOffer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::job-offers.offer",
+      "inversedBy": "jobSeekerOfferStatuses"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "jobSeekerOfferStatuses"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "like",
+        "unlike",
+        "super_like"
+      ],
+      "required": true
+    }
+  }
+}
