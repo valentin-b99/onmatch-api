@@ -24,7 +24,7 @@ module.exports = {
     //strapi.server.httpServer is the new update for Strapi V4
     let io = require('socket.io')(strapi.server.httpServer, {
       cors: { // cors setup
-        origin: 'http://localhost:3000', // TODO env var
+        origin: process.env.MESSAGE_SOCKET_CORS_ORIGIN_ACCEPTED,
         methods: ['GET', 'POST'],
         allowedHeaders: ['Content-Type', 'Authorization'],
         credentials: true,
@@ -67,7 +67,7 @@ module.exports = {
                   message: data.message,
                   user: data.userId,
                   id: newMessage.id,
-                  updated_at: newMessage.updated_at,
+                  updatedAt: newMessage.updatedAt,
                 });
               } else {
                 callback('User not in room');
