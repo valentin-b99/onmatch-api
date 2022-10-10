@@ -16,5 +16,10 @@ module.exports = {
       path: '/messages/rooms',
       handler: 'room.create',
     },
+    {
+      method: 'GET',
+      path: '/messages/rooms/:id',
+      handler: 'room.findOne',
+    },
   ],
 };

@@ -9,7 +9,6 @@ const { createCoreController } = require('@strapi/strapi').factories;
 module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => ({
   recruiterFind: async ctx => {
     const { user } = ctx.state;
-    //const { search } = ctx.query;
 
     const company = await strapi.query('api::company.company')
       .findOne({

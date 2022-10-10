@@ -67,7 +67,7 @@ module.exports = {
             if (room) {
               if (userIsInRoom(data.userId, room)) {
                 console.error(data);
-                const newMessage = await strapi.query('api::message.message')
+                const newMessage = await strapi.query('api::messages.message')
                   .create({
                     data: {
                       content: data.message,
