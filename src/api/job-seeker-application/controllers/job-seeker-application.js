@@ -75,7 +75,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
       .findOne({
         where: {
           user: user.id,
-          id
+          id,
         },
         populate: {
           jobOffer: {
