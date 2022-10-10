@@ -36,22 +36,9 @@ module.exports = {
           id,
         },
         populate: {
-          users: {
-            populate: {
-              userInformation: true,
-            },
-          },
+          users: true,
         },
       });
-
-    const userIsInRoom = (userId, room) => {
-      for (const user of room.users) {
-        if (user.id === userId) {
-          return true;
-        }
-      }
-      return false;
-    };
 
     if (io) {
       io.on('connection', socket => {
@@ -65,7 +52,7 @@ module.exports = {
             const room = await getRoom(data.roomId);
 
             if (room) {
-              if (userIsInRoom(data.userId, room)) {
+              if (room.users.some(user => user.id ===data.userId)) {
                 console.error(data);
                 const newMessage = await strapi.query('api::messages.message')
                   .create({

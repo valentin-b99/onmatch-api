@@ -19,13 +19,51 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
         populate: {
           user: {
             populate: {
-              userInformation: true,
+              userInformation: {
+                populate: {
+                  avatar: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
               educations: true,
               experiences: true,
-              userSkills: true,
+              userSkills: {
+                populate: {
+                  skills: {
+                    populate: {
+                      icon: {
+                        select: ['id', 'url'],
+                      },
+                    },
+                  },
+                },
+              },
             },
           },
-          jobOffer: true,
+          jobOffer: {
+            populate: {
+              company: {
+                populate: {
+                  logo: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
+              jobPositionTakings: true,
+              jobSalary: true,
+              jobOfferQuestions: true,
+              skills: {
+                populate: {
+                  icon: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
+              jobContracts: true,
+              jobSeekerOfferStatuses: true,
+            },
+          },
         },
       });
 
