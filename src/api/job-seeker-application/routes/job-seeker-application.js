@@ -18,12 +18,12 @@ module.exports = {
     },
     {
       method: 'GET',
-      path: '/job-seeker/job-offers/applications',
+      path: '/job-seekers/job-offers/applications',
       handler: 'job-seeker-application.jobSeekerFind',
     },
     {
       method: 'GET',
-      path: '/job-seeker/job-offers/:id/applications',
+      path: '/job-seekers/job-offers/:id/applications',
       handler: 'job-seeker-application.jobSeekerFindOne',
     },
     {

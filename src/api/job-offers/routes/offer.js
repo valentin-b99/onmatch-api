@@ -38,7 +38,7 @@ module.exports = {
     },
     {
       method: 'GET',
-      path: '/job-seekers/job-offers/:id',
+      path: '/job-seekers/job-offers/:id(\\d+)',
       handler: 'offer.findOne',
     },
   ],
