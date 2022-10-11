@@ -30,7 +30,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
               experiences: true,
               userSkills: {
                 populate: {
-                  skills: {
+                  skill: {
                     populate: {
                       icon: {
                         select: ['id', 'url'],
