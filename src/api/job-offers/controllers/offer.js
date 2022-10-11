@@ -201,6 +201,7 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
 
   findOne: async ctx => {
     const { id } = ctx.params;
+    const { user } = ctx.state;
 
     ctx.body = await strapi.query('api::job-offers.offer')
       .findOne({
@@ -224,6 +225,11 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
               logo: {
                 select: ['id', 'url'],
               },
+            },
+          },
+          jobSeekerApplications: {
+            where: {
+              user: user.id,
             },
           },
         },
