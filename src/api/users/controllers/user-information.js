@@ -241,6 +241,9 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
         select: ['id', 'email'],
         where: {
           type: 'job_seeker',
+          userInformation: {
+            $not: null,
+          },
         },
         populate: {
           userInformation: true,

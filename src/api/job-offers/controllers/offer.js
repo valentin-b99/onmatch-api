@@ -28,8 +28,20 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobContracts: true,
           jobPositionTakings: true,
           jobSalary: true,
-          skills: true,
-          company: true,
+          skills: {
+            populate: {
+              icon: {
+                select: ['id', 'url'],
+              },
+            },
+          },
+          company: {
+            populate: {
+              logo: {
+                select: ['id', 'url'],
+              },
+            },
+          },
         },
       });
   },
