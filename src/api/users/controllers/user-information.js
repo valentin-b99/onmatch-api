@@ -274,7 +274,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
       .findOne({
         select: ['id', 'email'],
         where: {
-          id: id,
+          id,
           type: 'job_seeker',
         },
         populate: {
@@ -298,7 +298,32 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
           },
           educations: true,
           experiences: true,
-          jobSeekerApplications: true,
+          jobSeekerApplications: {
+            populate: {
+              jobOffer: {
+                populate: {
+                  jobOfferQuestions: true,
+                  jobContracts: true,
+                  jobPositionTakings: true,
+                  jobSalary: true,
+                  skills: {
+                    populate: {
+                      icon: {
+                        select: ['id', 'url'],
+                      },
+                    },
+                  },
+                  company: {
+                    populate: {
+                      logo: {
+                        select: ['id', 'url'],
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
           jobContracts: true,
           jobWorkHours: true,
           jobSeekerSalary: true,
