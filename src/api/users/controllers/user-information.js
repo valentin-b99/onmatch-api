@@ -73,10 +73,22 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
           type: 'job_seeker',
         },
         populate: {
-          userInformation: true,
+          userInformation: {
+            populate: {
+              avatar: {
+                select: ['id', 'url'],
+              },
+            },
+          },
           userSkills: {
             populate: {
-              skill: true,
+              skill: {
+                populate: {
+                  icon: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
             },
           },
           educations: true,
