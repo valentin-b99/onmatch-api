@@ -31,5 +31,15 @@ module.exports = {
       path: '/recruiters/job-seekers',
       handler: 'user-information.recruiterFind',
     },
+    {
+      method: 'GET',
+      path: '/recruiters/cvs',
+      handler: 'user-information.recruiterCvTheque',
+    },
+    {
+      method: 'GET',
+      path: '/recruiters/cvs/:id',
+      handler: 'user-information.recruiterFindCv',
+    },
   ],
 };

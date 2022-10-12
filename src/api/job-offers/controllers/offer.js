@@ -9,7 +9,6 @@ const { createCoreController } = require('@strapi/strapi').factories;
 module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => ({
   recruiterFind: async ctx => {
     const { user } = ctx.state;
-    const { search } = ctx.query;
 
     const company = await strapi.query('api::company.company')
       .findOne({
@@ -23,17 +22,26 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
       .findMany({
         where: {
           company: company.id,
-          title: {
-            $containsi: search,
-          },
         },
         populate: {
           jobOfferQuestions: true,
           jobContracts: true,
           jobPositionTakings: true,
           jobSalary: true,
-          skills: true,
-          company: true,
+          skills: {
+            populate: {
+              icon: {
+                select: ['id', 'url'],
+              },
+            },
+          },
+          company: {
+            populate: {
+              logo: {
+                select: ['id', 'url'],
+              },
+            },
+          },
         },
       });
   },
@@ -49,10 +57,14 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
         },
       });
 
+
     const jobSalaryCreated = await strapi.query('api::jobs.salary')
       .create({
-        data: jobSalary,
+        data: {
+          jobSalary,
+        },
       });
+
 
     const jobOfferCreated = await strapi.query('api::job-offers.offer')
       .create({
@@ -65,6 +77,7 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           skills,
         },
       });
+
 
     await Promise.all(jobOfferQuestions.map(async jobOfferQuestion => {
       await strapi.query('api::job-offers.question')
@@ -86,8 +99,20 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobContracts: true,
           jobPositionTakings: true,
           jobSalary: true,
-          skills: true,
-          company: true,
+          skills: {
+            populate: {
+              icon: {
+                select: ['id', 'url'],
+              },
+            },
+          },
+          company: {
+            populate: {
+              logo: {
+                select: ['id', 'url'],
+              },
+            },
+          },
         },
       });
   },
@@ -142,26 +167,41 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
         'user_offer_statuses.id'
       )
       .select('job_offers.id')
-      .limit(limit ?? 50);
+      .limit(limit ?? 50)
+      .then(res => res.map(jo => jo.id));
 
     ctx.body = await strapi.query('api::job-offers.offer')
       .findMany({
         where: {
           id: jobOfferIds,
+          isActive: true,
         },
         populate: {
           jobOfferQuestions: true,
           jobContracts: true,
           jobPositionTakings: true,
           jobSalary: true,
-          skills: true,
-          company: true,
+          skills: {
+            populate: {
+              icon: {
+                select: ['id', 'url'],
+              },
+            },
+          },
+          company: {
+            populate: {
+              logo: {
+                select: ['id', 'url'],
+              },
+            },
+          },
         },
       });
   },
 
   findOne: async ctx => {
     const { id } = ctx.params;
+    const { user } = ctx.state;
 
     ctx.body = await strapi.query('api::job-offers.offer')
       .findOne({
@@ -173,8 +213,25 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobContracts: true,
           jobPositionTakings: true,
           jobSalary: true,
-          skills: true,
-          company: true,
+          skills: {
+            populate: {
+              icon: {
+                select: ['id', 'url'],
+              },
+            },
+          },
+          company: {
+            populate: {
+              logo: {
+                select: ['id', 'url'],
+              },
+            },
+          },
+          jobSeekerApplications: {
+            where: {
+              user: user.id,
+            },
+          },
         },
       });
   },

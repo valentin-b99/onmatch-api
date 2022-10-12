@@ -42,6 +42,12 @@ module.exports = createCoreController('api::experience.experience', ({ strapi })
     const { user } = ctx.state;
     const { id } = ctx.params;
 
-    ctx.body = await strapi.query('api::experience.experience').delete({ id, user: user.id });
+    ctx.body = await strapi.query('api::experience.experience')
+      .delete({
+        where: {
+          id: id,
+          user: user.id,
+        },
+      });
   },
 }));

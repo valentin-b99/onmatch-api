@@ -19,10 +19,49 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
         populate: {
           user: {
             populate: {
-              userInformation: true,
+              userInformation: {
+                populate: {
+                  avatar: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
               educations: true,
               experiences: true,
-              userSkills: true,
+              userSkills: {
+                populate: {
+                  skill: {
+                    populate: {
+                      icon: {
+                        select: ['id', 'url'],
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          jobOffer: {
+            populate: {
+              company: {
+                populate: {
+                  logo: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
+              jobPositionTakings: true,
+              jobSalary: true,
+              jobOfferQuestions: true,
+              skills: {
+                populate: {
+                  icon: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
+              jobContracts: true,
+              jobSeekerOfferStatuses: true,
             },
           },
         },
@@ -60,10 +99,41 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
         },
         populate: {
           jobOffer: {
-            company: {
-              logo: {
-                select: ['id', 'url'],
+            populate: {
+              company: {
+                populate: {
+                  logo: {
+                    select: ['id', 'url'],
+                  },
+                },
               },
+            },
+          },
+        },
+        orderBy: {
+          updatedAt: 'DESC',
+        },
+      });
+  },
+  jobSeekerFindOne: async ctx => {
+    const { id } = ctx.params;
+    const { user } = ctx.state;
+
+    ctx.body = await strapi.query('api::job-seeker-application.job-seeker-application')
+      .findOne({
+        where: {
+          user: user.id,
+          id,
+        },
+        populate: {
+          jobOffer: {
+            populate: {
+              jobOfferQuestions: true,
+              jobContracts: true,
+              jobPositionTakings: true,
+              jobSalary: true,
+              skills: true,
+              company: true,
             },
           },
         },

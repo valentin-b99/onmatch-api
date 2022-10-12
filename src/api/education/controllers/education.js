@@ -42,6 +42,12 @@ module.exports = createCoreController('api::education.education', ({ strapi }) =
     const { user } = ctx.state;
     const { id } = ctx.params;
 
-    ctx.body = await strapi.query('api::education.education').delete({ id, user: user.id });
+    ctx.body = await strapi.query('api::education.education')
+      .delete({
+        where: {
+          id: id,
+          user: user.id,
+        },
+      });
   },
 }));

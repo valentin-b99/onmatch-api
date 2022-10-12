@@ -73,9 +73,22 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
           type: 'job_seeker',
         },
         populate: {
+          userInformation: {
+            populate: {
+              avatar: {
+                select: ['id', 'url'],
+              },
+            },
+          },
           userSkills: {
             populate: {
-              skill: true,
+              skill: {
+                populate: {
+                  icon: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
             },
           },
           educations: true,
@@ -170,6 +183,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
   recruiterFind: async ctx => {
     const { user } = ctx.state;
     const { limit } = ctx.query;
+    const knex = strapi.db.connection;
 
     const company = await strapi.query('api::company.company')
       .findOne({
@@ -178,22 +192,35 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
         },
       });
 
-    const jobOffers = await strapi.query('api::job-offers.offer')
-      .findMany({
-        select: ['id'],
-        where: {
-          company: company.id,
-        },
-      });
+    const jobOfferIds = await knex('job_offers')
+      .where('job_offers_company_links.company_id', '=', company.id)
+      .where('job_seeker_applications.status', '=', 'waiting')
+      .leftJoin('job_offers_company_links',
+        'job_offers.id',
+        'job_offers_company_links.offer_id'
+      )
+      .leftJoin('job_seeker_applications_job_offer_links',
+        'job_offers.id',
+        'job_seeker_applications_job_offer_links.offer_id'
+      )
+      .leftJoin(
+        'job_seeker_applications',
+        'job_seeker_applications_job_offer_links.job_seeker_application_id',
+        'job_seeker_applications.id'
+      )
+      .select('job_offers.id')
+      .limit(limit ?? 50)
+      .then(res => res.map(jo => jo.id));
 
     ctx.body = await strapi.query('api::job-seeker-application.job-seeker-application')
       .findMany({
         where: {
-          jobOffer: jobOffers.map(jo => jo.id),
-          status: 'waiting',
+          jobOffer: jobOfferIds,
         },
         populate: {
+          jobOffer: true,
           user: {
+            select: ['id'],
             populate: {
               userInformation: {
                 populate: {
@@ -202,13 +229,123 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
                   },
                 },
               },
-              userSkills: true,
+              userSkills: {
+                populate: {
+                  skill: {
+                    populate: {
+                      icon: {
+                        select: ['id', 'url'],
+                      },
+                    },
+                  },
+                },
+              },
               educations: true,
               experiences: true,
             },
           },
         },
-        limit: limit ?? 50,
+      });
+  },
+  recruiterCvTheque: async ctx => {
+    ctx.body = await strapi.query('plugin::users-permissions.user')
+      .findMany({
+        select: ['id', 'email'],
+        where: {
+          type: 'job_seeker',
+          userInformation: {
+            $not: null,
+          },
+        },
+        populate: {
+          userInformation: {
+            populate: {
+              avatar: {
+                select: ['id', 'url'],
+              },
+            },
+          },
+          userSkills: {
+            populate: {
+              skill: {
+                populate: {
+                  icon: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
+            },
+          },
+          educations: true,
+          experiences: true,
+          jobSeekerApplications: true,
+          jobContracts: true,
+          jobWorkHours: true,
+          jobSeekerSalary: true,
+        },
+      });
+  },
+  recruiterFindCv: async ctx => {
+    const { id } = ctx.params;
+
+    ctx.body = await strapi.query('plugin::users-permissions.user')
+      .findOne({
+        select: ['id', 'email'],
+        where: {
+          id,
+          type: 'job_seeker',
+        },
+        populate: {
+          userInformation: {
+            populate: {
+              avatar: {
+                select: ['id', 'url'],
+              },
+            },
+          },
+          userSkills: {
+            populate: {
+              skill: {
+                populate: {
+                  icon: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
+            },
+          },
+          educations: true,
+          experiences: true,
+          jobSeekerApplications: {
+            populate: {
+              jobOffer: {
+                populate: {
+                  jobOfferQuestions: true,
+                  jobContracts: true,
+                  jobPositionTakings: true,
+                  jobSalary: true,
+                  skills: {
+                    populate: {
+                      icon: {
+                        select: ['id', 'url'],
+                      },
+                    },
+                  },
+                  company: {
+                    populate: {
+                      logo: {
+                        select: ['id', 'url'],
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          jobContracts: true,
+          jobWorkHours: true,
+          jobSeekerSalary: true,
+        },
       });
   },
 }));

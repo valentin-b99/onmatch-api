@@ -1,6 +1,5 @@
 'use strict';
 
-const SocketIo = require('socket.io');
 
 module.exports = {
   /**
@@ -9,7 +8,7 @@ module.exports = {
    *
    * This gives you an opportunity to extend code.
    */
-  register(/*{ strapi }*/) {},
+  register(/*{ strapi }*/) { },
 
   /**
    * An asynchronous bootstrap function that runs before
@@ -22,30 +21,24 @@ module.exports = {
    * https://docs.strapi.io/developer-docs/latest/setup-deployment-guides/configurations/optional/functions.html
    */
   bootstrap({ strapi }) {
-    const getRoom = async id => await strapi.query('message-rooms').findOne({ id });
-
-    const userIsInRoom = (userId, room) => {
-      for (const user of room.users) {
-        if (user.id === userId) {
-          return true;
-        }
-      }
-      return false;
-    };
-
-    let io;
-    try {
-      io = SocketIo(strapi.server, {
-        cors: {
-          origin: 'http://localhost:3000', // TODO env var
-          methods: ['GET', 'POST'],
-          allowedHeaders: ['Content-Type', 'Authorization'],
-          credentials: true,
+    //strapi.server.httpServer is the new update for Strapi V4
+    let io = require('socket.io')(strapi.server.httpServer, {
+      cors: { // cors setup
+        origin: process.env.MESSAGE_SOCKET_CORS_ORIGIN_ACCEPTED,
+        methods: ['GET', 'POST'],
+        allowedHeaders: ['Content-Type', 'Authorization'],
+        credentials: true,
+      },
+    });
+    const getRoom = async id => await strapi.query('api::messages.room')
+      .findOne({
+        where: {
+          id,
+        },
+        populate: {
+          users: true,
         },
       });
-    } catch (e) {
-      strapi.log.error('Strapi server cannot establish socket server...\nError:', e);
-    }
 
     if (io) {
       io.on('connection', socket => {
@@ -59,8 +52,9 @@ module.exports = {
             const room = await getRoom(data.roomId);
 
             if (room) {
-              if (userIsInRoom(data.userId, room)) {
-                const newMessage = await strapi.query('messages')
+              if (room.users.some(user => user.id ===data.userId)) {
+                console.error(data);
+                const newMessage = await strapi.query('api::messages.message')
                   .create({
                     data: {
                       content: data.message,
@@ -73,7 +67,7 @@ module.exports = {
                   message: data.message,
                   user: data.userId,
                   id: newMessage.id,
-                  updated_at: newMessage.updated_at,
+                  updatedAt: newMessage.updatedAt,
                 });
               } else {
                 callback('User not in room');
