@@ -9,8 +9,9 @@ const { createCoreController } = require('@strapi/strapi').factories;
 module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
   find: async ctx => {
     const { user } = ctx.state;
+    const { search } = ctx.query;
 
-    ctx.body = await strapi.query('api::messages.room')
+    let rooms = await strapi.query('api::messages.room')
       .findMany({
         where: {
           users: user.id,
@@ -50,6 +51,20 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
           updatedAt: 'DESC',
         },
       });
+
+    if (search) {
+      rooms = rooms.filter(room =>
+        room.users.some(user =>
+          `${user.userInformation.firstName} ${user.userInformation.lastName}`.toLowerCase()
+            .includes(search.toLowerCase())
+          || user.userInformation.title.toLowerCase().includes(search.toLowerCase())
+          || user.userInformation.city.toLowerCase().includes(search.toLowerCase())
+          || user.userInformation.country.toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    }
+
+    ctx.body = rooms;
   },
   create: async ctx => {
     const { uuid, users } = ctx.request.body;

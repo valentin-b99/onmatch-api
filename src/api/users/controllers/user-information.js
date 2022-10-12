@@ -248,7 +248,9 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
       });
   },
   recruiterCvTheque: async ctx => {
-    ctx.body = await strapi.query('plugin::users-permissions.user')
+    const { search } = ctx.query;
+
+    let cvs = await strapi.query('plugin::users-permissions.user')
       .findMany({
         select: ['id', 'email'],
         where: {
@@ -284,6 +286,18 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
           jobSeekerSalary: true,
         },
       });
+
+    if (search) {
+      cvs = cvs.filter(user =>
+        `${user.userInformation.firstName} ${user.userInformation.lastName}`.toLowerCase()
+          .includes(search.toLowerCase())
+        || user.userInformation.title.toLowerCase().includes(search.toLowerCase())
+        || user.userInformation.city.toLowerCase().includes(search.toLowerCase())
+        || user.userInformation.country.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+
+    ctx.body = cvs;
   },
   recruiterFindCv: async ctx => {
     const { id } = ctx.params;
