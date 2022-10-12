@@ -91,8 +91,9 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
 
   jobSeekerFind: async ctx => {
     const { user } = ctx.state;
+    const { search } = ctx.query;
 
-    ctx.body = await strapi.query('api::job-seeker-application.job-seeker-application')
+    let applications = await strapi.query('api::job-seeker-application.job-seeker-application')
       .findMany({
         where: {
           user: user.id,
@@ -114,6 +115,16 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
           updatedAt: 'DESC',
         },
       });
+
+    if (search) {
+      applications = applications.filter(application =>
+        application.jobOffer.title.toLowerCase().includes(search.toLowerCase())
+        || application.jobOffer.description.toLowerCase().includes(search.toLowerCase())
+        || application.jobOffer.company.name.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+
+    ctx.body = applications;
   },
   jobSeekerFindOne: async ctx => {
     const { id } = ctx.params;

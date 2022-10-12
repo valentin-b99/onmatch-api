@@ -9,6 +9,7 @@ const { createCoreController } = require('@strapi/strapi').factories;
 module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => ({
   recruiterFind: async ctx => {
     const { user } = ctx.state;
+    const { search } = ctx.query;
 
     const company = await strapi.query('api::company.company')
       .findOne({
@@ -21,7 +22,25 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
     ctx.body = await strapi.query('api::job-offers.offer')
       .findMany({
         where: {
-          company: company.id,
+          $and: [
+            {
+              company: company.id,
+            },
+            (search ? {
+              $or: [
+                {
+                  title: {
+                    $containsi: search,
+                  },
+                },
+                {
+                  description: {
+                    $containsi: search,
+                  },
+                },
+              ],
+            } : {}),
+          ],
         },
         populate: {
           jobOfferQuestions: true,
