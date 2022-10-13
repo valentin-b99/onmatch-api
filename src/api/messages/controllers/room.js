@@ -15,6 +15,9 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
       .findMany({
         where: {
           users: user.id,
+          messages: {
+            $not: null,
+          },
         },
         populate: {
           users: {
@@ -69,15 +72,27 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
     ctx.body = rooms;
   },
   create: async ctx => {
+    const { user } = ctx.state;
     const { uuid, users } = ctx.request.body;
 
-    ctx.created(await strapi.query('api::messages.room')
-      .create({
-        data: {
-          users,
-          uuid,
+    const roomExists = await strapi.query('api::messages.room')
+      .findOne({
+        where: {
+          users: [user.id, ...users],
         },
-      }));
+      });
+
+    if (roomExists) {
+      ctx.body = roomExists;
+    } else {
+      ctx.created(await strapi.query('api::messages.room')
+        .create({
+          data: {
+            users: [user.id, ...users],
+            uuid,
+          },
+        }));
+    }
   },
   findOne: async ctx => {
     const { user } = ctx.state;
