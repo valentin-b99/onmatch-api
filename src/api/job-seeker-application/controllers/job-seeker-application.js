@@ -18,6 +18,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
         },
         populate: {
           user: {
+            select: ['id', 'email'],
             populate: {
               userInformation: {
                 populate: {
