@@ -18,6 +18,7 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
         },
         populate: {
           users: {
+            select: ['id', 'email'],
             populate: {
               userInformation: {
                 populate: {
@@ -31,6 +32,7 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
           messages: {
             populate: {
               user: {
+                select: ['id', 'email'],
                 populate: {
                   userInformation: {
                     populate: {
@@ -89,6 +91,7 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
         },
         populate: {
           users: {
+            select: ['id', 'email'],
             populate: {
               userInformation: {
                 populate: {
@@ -102,6 +105,7 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
           messages: {
             populate: {
               user: {
+                select: ['id', 'email'],
                 populate: {
                   userInformation: {
                     populate: {

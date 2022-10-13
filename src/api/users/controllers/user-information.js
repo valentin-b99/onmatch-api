@@ -220,7 +220,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
         populate: {
           jobOffer: true,
           user: {
-            select: ['id'],
+            select: ['id', 'email'],
             populate: {
               userInformation: {
                 populate: {
