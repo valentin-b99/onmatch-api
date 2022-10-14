@@ -19,7 +19,7 @@
       "type": "relation",
       "relation": "manyToMany",
       "target": "plugin::users-permissions.user",
-      "inversedBy": "messageRooms"
+      "mappedBy": "messageRooms"
     },
     "messages": {
       "type": "relation",

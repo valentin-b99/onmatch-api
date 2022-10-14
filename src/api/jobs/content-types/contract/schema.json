@@ -21,7 +21,7 @@
       "type": "relation",
       "relation": "manyToMany",
       "target": "plugin::users-permissions.user",
-      "inversedBy": "jobContracts"
+      "mappedBy": "jobContracts"
     },
     "jobOffers": {
       "type": "relation",
