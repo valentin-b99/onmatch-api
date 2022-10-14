@@ -178,12 +178,14 @@ module.exports = {
             },
           },
         },
+        userNotificationTokens: true,
       },
     });
 
     ctx.body = {
       ...await sanitizeOutput(user, ctx),
       userInformation: user.userInformation,
+      userNotificationTokens: user.userNotificationTokens,
     };
   },
 };

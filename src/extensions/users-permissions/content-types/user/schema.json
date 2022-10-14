@@ -136,6 +136,12 @@
       "relation": "oneToMany",
       "target": "api::messages.message",
       "mappedBy": "user"
+    },
+    "userNotificationTokens": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::users.user-notification-token",
+      "mappedBy": "user"
     }
   }
 }

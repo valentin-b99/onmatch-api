@@ -115,6 +115,7 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
                   },
                 },
               },
+              userNotificationTokens: true,
             },
           },
           messages: {
