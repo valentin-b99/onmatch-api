@@ -193,8 +193,6 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
       });
 
     const jobOfferIds = await knex('job_offers')
-      .where('job_offers_company_links.company_id', '=', company.id)
-      .where('job_seeker_applications.status', '=', 'waiting')
       .leftJoin('job_offers_company_links',
         'job_offers.id',
         'job_offers_company_links.offer_id'
@@ -209,6 +207,9 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
         'job_seeker_applications.id'
       )
       .select('job_offers.id')
+      .where('job_offers_company_links.company_id', '=', company.id)
+      .where('job_seeker_applications.status', '=', 'waiting')
+      .where('job_offers.is_active', '=', 1)
       .limit(limit ?? 50)
       .then(res => res.map(jo => jo.id));
 
