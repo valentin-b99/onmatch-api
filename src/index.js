@@ -57,7 +57,7 @@ module.exports = {
           },
           data: {
             status,
-            ...(status !== 'connected' && currentUserStatus.status === 'connected'
+            ...(status !== 'connected' && currentUserStatus?.status === 'connected'
               ? { lastConnectedAt: new Date() }
               : {}
             ),
@@ -105,7 +105,7 @@ module.exports = {
 
         socket.on('messages:join', async data => socket.join(data.roomId));
 
-        socket.on('messages:send', async (data, callback) => {
+        socket.on('messages:send', async data => {
           try {
             const room = await getRoom(data.roomId);
 
@@ -127,12 +127,11 @@ module.exports = {
                   updatedAt: newMessage.updatedAt,
                 });
               } else {
-                callback('User not in room');
+                strapi.log.error('User not in room');
               }
             } else {
-              callback('Room not found');
+              strapi.log.error('Room not found');
             }
-            callback();
           } catch (err) {
             strapi.log.error(err);
           }
