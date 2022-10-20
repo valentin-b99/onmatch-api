@@ -47,6 +47,14 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
           },
         });
     } else {
+      await strapi.query('api::users.user-connection-status')
+        .create({
+          data: {
+            user: user.id,
+            status: 'connected',
+            lastConnectedAt: null,
+          },
+        });
       ctx.created(await strapi.query('api::users.user-information')
         .create({
           data: {
@@ -80,6 +88,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
               },
             },
           },
+          userConnectionStatus: true,
           userSkills: {
             populate: {
               skill: {
@@ -230,6 +239,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
                   },
                 },
               },
+              userConnectionStatus: true,
               userSkills: {
                 populate: {
                   skill: {
@@ -268,6 +278,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
               },
             },
           },
+          userConnectionStatus: true,
           userSkills: {
             populate: {
               skill: {
@@ -318,6 +329,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
               },
             },
           },
+          userConnectionStatus: true,
           userSkills: {
             populate: {
               skill: {

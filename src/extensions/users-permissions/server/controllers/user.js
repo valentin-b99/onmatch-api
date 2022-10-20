@@ -178,6 +178,7 @@ module.exports = {
             },
           },
         },
+        userConnectionStatus: true,
         userNotificationTokens: true,
       },
     });

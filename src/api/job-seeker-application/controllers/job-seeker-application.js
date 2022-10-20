@@ -27,6 +27,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
                   },
                 },
               },
+              userConnectionStatus: true,
               educations: true,
               experiences: true,
               userSkills: {

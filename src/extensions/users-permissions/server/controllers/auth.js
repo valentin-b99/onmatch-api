@@ -64,6 +64,7 @@ module.exports = {
               },
             },
           },
+          userConnectionStatus: true,
         },
       });
 

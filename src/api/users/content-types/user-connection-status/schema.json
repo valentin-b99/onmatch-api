@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_connection_statuses",
+  "info": {
+    "singularName": "user-connection-status",
+    "pluralName": "user-connection-statuses",
+    "displayName": "User Connection Status"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "userConnectionStatus"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "connected",
+        "idle",
+        "disconnected"
+      ],
+      "default": "disconnected",
+      "required": true
+    },
+    "lastConnectedAt": {
+      "type": "datetime",
+      "required": false
+    }
+  }
+}
