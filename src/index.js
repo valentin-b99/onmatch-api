@@ -40,14 +40,72 @@ module.exports = {
         },
       });
 
+    const updateUserConnectionStatus = async (userId, status) => {
+      if (!userId) return null;
+
+      const currentUserStatus = await strapi.query('api::users.user-connection-status')
+        .findOne({
+          where: {
+            user: userId,
+          },
+        });
+
+      return strapi.query('api::users.user-connection-status')
+        .update({
+          where: {
+            user: userId,
+          },
+          data: {
+            status,
+            ...(status !== 'connected' && currentUserStatus.status === 'connected'
+              ? { lastConnectedAt: new Date() }
+              : {}
+            ),
+          },
+        });
+    };
+
     if (io) {
       io.on('connection', socket => {
         strapi.log.warn('[Socket] a user connected');
-        socket.on('disconnect', () => strapi.log.warn('[Socket] user disconnected'));
 
-        socket.on('join', async data => socket.join(data.roomId));
+        let userId = null;
 
-        socket.on('sendMessage', async (data, callback) => {
+        socket.on('set:user:id', async id => {
+          userId = id;
+          const userConnectionStatus = await updateUserConnectionStatus(userId, 'connected');
+          if (userConnectionStatus) {
+            socket.broadcast.emit('user:status:updated', { userId, userConnectionStatus });
+          }
+          strapi.log.warn(`[Socket] user id set to ${id} for socket ${socket.id}`);
+        });
+
+        socket.on('set:user:status:connected', async () => {
+          const userConnectionStatus = await updateUserConnectionStatus(userId, 'connected');
+          if (userConnectionStatus) {
+            socket.broadcast.emit('user:status:updated', { userId, userConnectionStatus });
+          }
+        });
+
+        socket.on('set:user:status:idle', async () => {
+          const userConnectionStatus = await updateUserConnectionStatus(userId, 'idle');
+          if (userConnectionStatus) {
+            socket.broadcast.emit('user:status:updated', { userId, userConnectionStatus });
+          }
+        });
+
+        socket.on('disconnect', async () => {
+          const userConnectionStatus = await updateUserConnectionStatus(userId, 'disconnected');
+          if (userConnectionStatus) {
+            socket.broadcast.emit('user:status:updated', { userId, userConnectionStatus });
+          }
+
+          strapi.log.warn(`[Socket] user ${userId} disconnected`);
+        });
+
+        socket.on('messages:join', async data => socket.join(data.roomId));
+
+        socket.on('messages:send', async (data, callback) => {
           try {
             const room = await getRoom(data.roomId);
 
@@ -62,7 +120,7 @@ module.exports = {
                     },
                   });
 
-                io.to(data.roomId).emit('newMessage', {
+                io.to(data.roomId).emit('messages:new', {
                   message: data.message,
                   user: data.userId,
                   id: newMessage.id,
