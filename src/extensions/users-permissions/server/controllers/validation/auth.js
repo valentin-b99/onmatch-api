@@ -17,7 +17,8 @@ const sendEmailConfirmationSchema = yup.object({
 });
 
 const validateEmailConfirmationSchema = yup.object({
-  confirmation: yup.string().required(),
+  email: yup.string().email().required(),
+  confirmationToken: yup.string().required(),
 });
 
 const forgotPasswordSchema = yup

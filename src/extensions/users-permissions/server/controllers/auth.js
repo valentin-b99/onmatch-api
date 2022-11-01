@@ -364,13 +364,30 @@ module.exports = {
     });
   },
 
-  async emailConfirmation(ctx, next, returnUser) {
-    const { confirmation: confirmationToken } = await validateEmailConfirmationBody(ctx.query);
+  // Edited by OnMatch Team
+  async emailConfirmation(ctx) {
+    const { email, confirmationToken } = await validateEmailConfirmationBody(ctx.request.body);
 
     const userService = getService('user');
     const jwtService = getService('jwt');
 
-    const [user] = await userService.fetchAll({ filters: { confirmationToken } });
+    const user = await strapi.query('plugin::users-permissions.user').findOne({
+      where: {
+        email: email.toLowerCase(),
+        confirmationToken,
+      },
+      populate: {
+        userInformation: {
+          populate: {
+            avatar: {
+              select: ['id', 'url'],
+            },
+          },
+        },
+        userConnectionStatus: true,
+        userNotificationTokens: true,
+      },
+    });
 
     if (!user) {
       throw new ValidationError('Invalid token');
@@ -378,18 +395,14 @@ module.exports = {
 
     await userService.edit(user.id, { confirmed: true, confirmationToken: null });
 
-    if (returnUser) {
-      ctx.send({
-        jwt: jwtService.issue({ id: user.id }),
-        user: await sanitizeUser(user, ctx),
-      });
-    } else {
-      const settings = await strapi
-        .store({ type: 'plugin', name: 'users-permissions', key: 'advanced' })
-        .get();
-
-      ctx.redirect(settings.email_confirmation_redirection || '/');
-    }
+    ctx.send({
+      jwt: jwtService.issue({ id: user.id }),
+      user: {
+        ...await sanitizeUser(user, ctx),
+        userInformation: user.userInformation,
+        userNotificationTokens: user.userNotificationTokens,
+      },
+    });
   },
 
   async sendEmailConfirmation(ctx) {
@@ -400,7 +413,7 @@ module.exports = {
     });
 
     if (!user) {
-      return ctx.send({ email, sent: true });
+      return ctx.send({ email, sent: false });
     }
 
     if (user.confirmed) {
