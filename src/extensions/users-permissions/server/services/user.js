@@ -110,6 +110,9 @@ module.exports = ({ strapi }) => ({
     await this.edit(user.id, { confirmationToken });
 
     const apiPrefix = strapi.config.get('api.rest.prefix');
+    settings.object = await userPermissionService.template(settings.object, {
+      CODE: confirmationToken,
+    });
     settings.message = await userPermissionService.template(settings.message, {
       URL: urlJoin(getAbsoluteServerUrl(strapi.config), apiPrefix, '/auth/email-confirmation'),
       SERVER_URL: getAbsoluteServerUrl(strapi.config),
