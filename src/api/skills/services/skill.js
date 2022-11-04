@@ -1,9 +1,9 @@
 'use strict';
 
 /**
- * skill service
+ * skills.skill service
  */
 
 const { createCoreService } = require('@strapi/strapi').factories;
 
-module.exports = createCoreService('api::skill.skill');
+module.exports = createCoreService('api::skills.skill');

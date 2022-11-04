@@ -21,6 +21,7 @@ module.exports = createCoreController('api::users.user-skill', ({ strapi }) => (
               icon: true,
             },
           },
+          skillLevel: true,
         },
       });
   },
@@ -41,6 +42,7 @@ module.exports = createCoreController('api::users.user-skill', ({ strapi }) => (
           data: {
             user: user.id,
             skill: skill.id,
+            skillLevel: skill.skillLevel,
           },
         });
     }
@@ -56,6 +58,7 @@ module.exports = createCoreController('api::users.user-skill', ({ strapi }) => (
               icon: true,
             },
           },
+          skillLevel: true,
         },
       });
   },

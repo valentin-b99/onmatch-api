@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "skill_levels",
+  "info": {
+    "singularName": "skill-level",
+    "pluralName": "skill-levels",
+    "displayName": "Skill Level"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "skills": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::skills.skill",
+      "inversedBy": "skillLevels"
+    },
+    "userSkills": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::users.user-skill",
+      "mappedBy": "skillLevel"
+    }
+  }
+}

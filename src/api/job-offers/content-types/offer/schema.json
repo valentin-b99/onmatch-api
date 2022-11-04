@@ -69,7 +69,7 @@
     "skills": {
       "type": "relation",
       "relation": "manyToMany",
-      "target": "api::skill.skill",
+      "target": "api::skills.skill",
       "mappedBy": "jobOffers"
     },
     "jobContracts": {
