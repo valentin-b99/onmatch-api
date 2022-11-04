@@ -21,12 +21,14 @@
     "skill": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::skill.skill",
+      "target": "api::skills.skill",
       "inversedBy": "userSkills"
     },
-    "isCommon": {
-      "type": "boolean",
-      "default": false
+    "skillLevel": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::skills.skill-level",
+      "inversedBy": "userSkills"
     }
   }
 }

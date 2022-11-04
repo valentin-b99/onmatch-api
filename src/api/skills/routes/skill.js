@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * skill router
+ * skills.skill router
  */
 
 module.exports = {

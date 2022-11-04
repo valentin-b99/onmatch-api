@@ -39,6 +39,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
                       },
                     },
                   },
+                  skillLevel: true,
                 },
               },
             },
