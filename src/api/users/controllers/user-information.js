@@ -100,6 +100,9 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
               },
               skillLevel: true,
             },
+            orderBy: {
+              sort: 'asc',
+            },
           },
           educations: true,
           experiences: true,
@@ -252,6 +255,9 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
                   },
                   skillLevel: true,
                 },
+                orderBy: {
+                  sort: 'asc',
+                },
               },
               educations: true,
               experiences: true,
@@ -291,6 +297,9 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
                 },
               },
               skillLevel: true,
+            },
+            orderBy: {
+              sort: 'asc',
             },
           },
           educations: true,
@@ -344,6 +353,9 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
               },
               skillLevel: true,
             },
+            orderBy: {
+              sort: 'asc',
+            },
           },
           educations: true,
           experiences: true,
@@ -355,11 +367,16 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
                   jobContracts: true,
                   jobPositionTakings: true,
                   jobSalary: true,
-                  skills: {
+                  jobOfferSkills: {
                     populate: {
-                      icon: {
-                        select: ['id', 'url'],
+                      skills: {
+                        populate: {
+                          icon: {
+                            select: ['id', 'url'],
+                          },
+                        },
                       },
+                      skillLevel: true,
                     },
                   },
                   company: {

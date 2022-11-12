@@ -27,6 +27,12 @@
       "relation": "oneToMany",
       "target": "api::users.user-skill",
       "mappedBy": "skillLevel"
+    },
+    "jobOfferSkills": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::job-offers.job-offer-skill",
+      "mappedBy": "skillLevel"
     }
   }
 }
