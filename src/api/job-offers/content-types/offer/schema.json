@@ -66,12 +66,6 @@
       "target": "api::job-seeker-application.job-seeker-application",
       "mappedBy": "jobOffer"
     },
-    "skills": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::skills.skill",
-      "mappedBy": "jobOffers"
-    },
     "jobContracts": {
       "type": "relation",
       "relation": "manyToMany",
@@ -82,6 +76,12 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::user-offer-status.user-offer-status",
+      "mappedBy": "jobOffer"
+    },
+    "jobOfferSkills": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::job-offers.job-offer-skill",
       "mappedBy": "jobOffer"
     }
   }

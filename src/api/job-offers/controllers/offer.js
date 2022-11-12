@@ -47,11 +47,19 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobContracts: true,
           jobPositionTakings: true,
           jobSalary: true,
-          skills: {
+          jobOfferSkills: {
             populate: {
-              icon: {
-                select: ['id', 'url'],
+              skills: {
+                populate: {
+                  icon: {
+                    select: ['id', 'url'],
+                  },
+                },
               },
+              skillLevel: true,
+            },
+            orderBy: {
+              sort: 'asc',
             },
           },
           company: {
@@ -93,12 +101,22 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobSalary: jobSalaryCreated.id,
           jobContracts,
           jobPositionTakings,
-          skills,
         },
       });
 
+    for (const skill of skills) {
+      await strapi.query('api::job-offers.job-offer-skill')
+        .create({
+          data: {
+            jobOffer: jobOfferCreated.id,
+            skill: skill.id,
+            skillLevel: skill.skillLevel,
+            sort: skill.sort,
+          },
+        });
+    }
 
-    await Promise.all(jobOfferQuestions.map(async jobOfferQuestion => {
+    for (const jobOfferQuestion of jobOfferQuestions) {
       await strapi.query('api::job-offers.question')
         .create({
           data: {
@@ -106,7 +124,7 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
             jobOffer: jobOfferCreated.id,
           },
         });
-    }));
+    }
 
     ctx.body = await strapi.query('api::job-offers.offer')
       .findOne({
@@ -118,11 +136,19 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobContracts: true,
           jobPositionTakings: true,
           jobSalary: true,
-          skills: {
+          jobOfferSkills: {
             populate: {
-              icon: {
-                select: ['id', 'url'],
+              skills: {
+                populate: {
+                  icon: {
+                    select: ['id', 'url'],
+                  },
+                },
               },
+              skillLevel: true,
+            },
+            orderBy: {
+              sort: 'asc',
             },
           },
           company: {
@@ -202,11 +228,19 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobContracts: true,
           jobPositionTakings: true,
           jobSalary: true,
-          skills: {
+          jobOfferSkills: {
             populate: {
-              icon: {
-                select: ['id', 'url'],
+              skills: {
+                populate: {
+                  icon: {
+                    select: ['id', 'url'],
+                  },
+                },
               },
+              skillLevel: true,
+            },
+            orderBy: {
+              sort: 'asc',
             },
           },
           company: {
@@ -234,11 +268,19 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobContracts: true,
           jobPositionTakings: true,
           jobSalary: true,
-          skills: {
+          jobOfferSkills: {
             populate: {
-              icon: {
-                select: ['id', 'url'],
+              skills: {
+                populate: {
+                  icon: {
+                    select: ['id', 'url'],
+                  },
+                },
               },
+              skillLevel: true,
+            },
+            orderBy: {
+              sort: 'asc',
             },
           },
           company: {

@@ -32,17 +32,17 @@
       "target": "api::users.user-skill",
       "mappedBy": "skill"
     },
-    "jobOffers": {
-      "type": "relation",
-      "relation": "manyToMany",
-      "target": "api::job-offers.offer",
-      "inversedBy": "skills"
-    },
     "skillLevels": {
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::skills.skill-level",
       "inversedBy": "skills"
+    },
+    "jobOfferSkills": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::job-offers.job-offer-skill",
+      "mappedBy": "skill"
     }
   }
 }

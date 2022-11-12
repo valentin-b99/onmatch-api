@@ -41,6 +41,9 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
                   },
                   skillLevel: true,
                 },
+                orderBy: {
+                  sort: 'asc',
+                },
               },
             },
           },
@@ -56,11 +59,19 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
               jobPositionTakings: true,
               jobSalary: true,
               jobOfferQuestions: true,
-              skills: {
+              jobOfferSkills: {
                 populate: {
-                  icon: {
-                    select: ['id', 'url'],
+                  skills: {
+                    populate: {
+                      icon: {
+                        select: ['id', 'url'],
+                      },
+                    },
                   },
+                  skillLevel: true,
+                },
+                orderBy: {
+                  sort: 'asc',
                 },
               },
               jobContracts: true,
@@ -146,8 +157,28 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
               jobContracts: true,
               jobPositionTakings: true,
               jobSalary: true,
-              skills: true,
-              company: true,
+              jobOfferSkills: {
+                populate: {
+                  skills: {
+                    populate: {
+                      icon: {
+                        select: ['id', 'url'],
+                      },
+                    },
+                  },
+                  skillLevel: true,
+                },
+                orderBy: {
+                  sort: 'asc',
+                },
+              },
+              company: {
+                populate: {
+                  logo: {
+                    select: ['id', 'url'],
+                  },
+                },
+              },
             },
           },
         },

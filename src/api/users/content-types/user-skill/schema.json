@@ -29,6 +29,12 @@
       "relation": "manyToOne",
       "target": "api::skills.skill-level",
       "inversedBy": "userSkills"
+    },
+    "sort": {
+      "type": "integer",
+      "default": 0,
+      "required": true,
+      "min": 0
     }
   }
 }

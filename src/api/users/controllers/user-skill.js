@@ -23,16 +23,27 @@ module.exports = createCoreController('api::users.user-skill', ({ strapi }) => (
           },
           skillLevel: true,
         },
+        orderBy: {
+          sort: 'asc',
+        },
       });
   },
   jobSeekerUpdateSkills: async ctx => {
     const { user } = ctx.state;
     const { skills } = ctx.request.body;
 
-    await strapi.query('api::users.user-skill')
-      .delete({
+    const userSkillsToDelete = await strapi.query('api::users.user-skill')
+      .findMany({
+        select: ['id'],
         where: {
           user: user.id,
+        },
+      });
+
+    await strapi.query('api::users.user-skill')
+      .deleteMany({
+        where: {
+          id: userSkillsToDelete.map(ustd => ustd.id),
         },
       });
 
@@ -43,6 +54,7 @@ module.exports = createCoreController('api::users.user-skill', ({ strapi }) => (
             user: user.id,
             skill: skill.id,
             skillLevel: skill.skillLevel,
+            sort: skill.sort,
           },
         });
     }
@@ -59,6 +71,9 @@ module.exports = createCoreController('api::users.user-skill', ({ strapi }) => (
             },
           },
           skillLevel: true,
+        },
+        orderBy: {
+          sort: 'asc',
         },
       });
   },

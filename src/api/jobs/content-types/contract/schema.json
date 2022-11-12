@@ -27,7 +27,7 @@
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::job-offers.offer",
-      "inversedBy": "jobContracts"
+      "mappedBy": "jobContracts"
     }
   }
 }

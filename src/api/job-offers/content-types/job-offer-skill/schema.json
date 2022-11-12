@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_offer_skills",
+  "info": {
+    "singularName": "job-offer-skill",
+    "pluralName": "job-offer-skills",
+    "displayName": "Job Offer Skill"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "jobOffer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::job-offers.offer",
+      "inversedBy": "jobOfferSkills"
+    },
+    "skill": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::skills.skill",
+      "inversedBy": "jobOfferSkills"
+    },
+    "skillLevel": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::skills.skill-level",
+      "inversedBy": "jobOfferSkills"
+    },
+    "sort": {
+      "type": "integer",
+      "default": 0,
+      "required": true,
+      "min": 0
+    }
+  }
+}
