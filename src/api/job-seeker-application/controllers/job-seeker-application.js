@@ -70,6 +70,9 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
                   },
                   skillLevel: true,
                 },
+                orderBy: {
+                  sort: 'asc',
+                },
               },
               jobContracts: true,
               jobSeekerOfferStatuses: true,
@@ -164,6 +167,9 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
                     },
                   },
                   skillLevel: true,
+                },
+                orderBy: {
+                  sort: 'asc',
                 },
               },
               company: {

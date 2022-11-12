@@ -58,6 +58,9 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
               },
               skillLevel: true,
             },
+            orderBy: {
+              sort: 'asc',
+            },
           },
           company: {
             populate: {
@@ -143,6 +146,9 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
                 },
               },
               skillLevel: true,
+            },
+            orderBy: {
+              sort: 'asc',
             },
           },
           company: {
@@ -233,6 +239,9 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
               },
               skillLevel: true,
             },
+            orderBy: {
+              sort: 'asc',
+            },
           },
           company: {
             populate: {
@@ -269,6 +278,9 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
                 },
               },
               skillLevel: true,
+            },
+            orderBy: {
+              sort: 'asc',
             },
           },
           company: {

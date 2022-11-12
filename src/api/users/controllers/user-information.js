@@ -378,6 +378,9 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
                       },
                       skillLevel: true,
                     },
+                    orderBy: {
+                      sort: 'asc',
+                    },
                   },
                   company: {
                     populate: {
