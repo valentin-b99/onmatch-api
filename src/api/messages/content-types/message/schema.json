@@ -27,6 +27,12 @@
       "relation": "manyToOne",
       "target": "plugin::users-permissions.user",
       "inversedBy": "messages"
+    },
+    "messageReads": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::messages.message-read",
+      "mappedBy": "message"
     }
   }
 }
