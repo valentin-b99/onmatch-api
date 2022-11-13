@@ -132,6 +132,11 @@ module.exports = {
                           userConnectionStatus: true,
                         },
                       },
+                      messageReads: {
+                        where: {
+                          user: data.userId,
+                        },
+                      },
                     },
                   });
 
