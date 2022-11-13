@@ -12,7 +12,7 @@ module.exports = createCoreController('api::user-offer-status.user-offer-status'
     const { id } = ctx.params;
     const { status } = ctx.request.body;
 
-    if (!['like', 'unlike', 'superlike'].includes(status)) {
+    if (!['like', 'unlike', 'super_like'].includes(status)) {
       return ctx.unauthorize('unknown status given');
     }
 
