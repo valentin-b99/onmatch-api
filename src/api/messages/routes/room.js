@@ -21,5 +21,10 @@ module.exports = {
       path: '/messages/rooms/:id',
       handler: 'room.findOne',
     },
+    {
+      method: 'DELETE',
+      path: '/messages/rooms/:id',
+      handler: 'room.delete',
+    },
   ],
 };

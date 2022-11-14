@@ -180,4 +180,14 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
 
     ctx.body = room;
   },
+  delete: async ctx => {
+    const { id } = ctx.params;
+
+    ctx.body = await strapi.query('api::messages.room')
+      .delete({
+        where: {
+          id: id,
+        },
+      });
+  },
 }));
