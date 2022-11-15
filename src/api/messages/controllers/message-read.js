@@ -12,6 +12,7 @@ module.exports = createCoreController('api::messages.message-read', ({ strapi })
     const knex = strapi.db.connection;
 
     const count = await knex('messages')
+      .leftJoin('messages_user_links', 'messages.id', 'messages_user_links.message_id')
       .leftJoin('messages_message_room_links', 'messages.id', 'messages_message_room_links.message_id')
       .leftJoin(
         'up_users_message_rooms_links',
@@ -20,6 +21,7 @@ module.exports = createCoreController('api::messages.message-read', ({ strapi })
       )
       .leftJoin('message_reads_message_links', 'messages.id', 'message_reads_message_links.message_id')
       .where('up_users_message_rooms_links.user_id', user.id)
+      .andWhereNot('messages_user_links.user_id', user.id)
       .andWhere(function() {
         this.whereNotIn('message_reads_message_links.message_read_id',
           knex('message_reads')
