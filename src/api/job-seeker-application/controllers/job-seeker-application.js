@@ -61,7 +61,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
               jobOfferQuestions: true,
               jobOfferSkills: {
                 populate: {
-                  skills: {
+                  skill: {
                     populate: {
                       icon: {
                         select: ['id', 'url'],
@@ -159,7 +159,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
               jobSalary: true,
               jobOfferSkills: {
                 populate: {
-                  skills: {
+                  skill: {
                     populate: {
                       icon: {
                         select: ['id', 'url'],

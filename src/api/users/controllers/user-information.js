@@ -367,7 +367,7 @@ module.exports = createCoreController('api::users.user-information', ({ strapi }
                   jobContracts: true,
                   jobPositionTakings: true,
                   jobSalary: true,
-                  jobOfferSkills: {
+                  jobOfferSkill: {
                     populate: {
                       skills: {
                         populate: {
