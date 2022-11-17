@@ -49,7 +49,7 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobSalary: true,
           jobOfferSkills: {
             populate: {
-              skills: {
+              skill: {
                 populate: {
                   icon: {
                     select: ['id', 'url'],
@@ -138,7 +138,7 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobSalary: true,
           jobOfferSkills: {
             populate: {
-              skills: {
+              skill: {
                 populate: {
                   icon: {
                     select: ['id', 'url'],
@@ -230,7 +230,7 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobSalary: true,
           jobOfferSkills: {
             populate: {
-              skills: {
+              skill: {
                 populate: {
                   icon: {
                     select: ['id', 'url'],
@@ -270,7 +270,7 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
           jobSalary: true,
           jobOfferSkills: {
             populate: {
-              skills: {
+              skill: {
                 populate: {
                   icon: {
                     select: ['id', 'url'],
