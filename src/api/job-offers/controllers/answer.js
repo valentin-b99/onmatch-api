@@ -7,13 +7,14 @@
 const { createCoreController } = require('@strapi/strapi').factories;
 
 module.exports = createCoreController('api::job-offers.answer', ({ strapi }) => ({
-  recruiterFind: async ctx => {
-    const { id } = ctx.params;
+  answerFind: async ctx => {
+    const { applicationId, questionId } = ctx.params;
 
     ctx.body = await strapi.query('api::job-offers.answer')
       .findMany({
         where: {
-          jobOfferQuestion: id,
+          jobSeekerApplication: applicationId,
+          jobOfferQuestion: questionId,
         },
         populate: {
           jobOfferQuestion: true,
