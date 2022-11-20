@@ -136,8 +136,48 @@ module.exports = {
             strapi.log.error(err);
           }
         });
+
+        socket.on('offer', async data =>  {
+          try {
+            strapi.log.info('data.receiverId', data.receiver);
+            io.to(data.receiver).emit('offerCall', {
+              data: data,
+            });
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
+    
+        socket.on('sendIceCandiate', async data => {
+          try {
+            strapi.log.info('data.receiverIdssss', data.receiver);
+            strapi.log.info('data', data);
+            io.to(data.receiver).emit('answerIceCandiate', {
+              data: data,
+            });
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
+    
+        socket.on('sendLocalDescription', async data => {
+          try {
+            io.to(data.receiver).emit('answerLocalDescription', {
+              data: data,
+            });
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
+    
+        socket.on('sendEndCall', async data => {
+          try {
+            io.to(data.receiver).emit('endCall');
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
       });
     }
   },
-
 };
