@@ -88,7 +88,8 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
     const jobSalaryCreated = await strapi.query('api::jobs.salary')
       .create({
         data: {
-          jobSalary,
+          min: jobSalary[0],
+          max: jobSalary[1],
         },
       });
 
