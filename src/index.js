@@ -150,7 +150,6 @@ module.exports = {
     
         socket.on('answer', async data =>  {
           try {
-            // wait 0.5 second to send answer
             strapi.log.warn('answer', data);
             io.to(data.messageRoomId).emit('answerCall', {
               data: data,
