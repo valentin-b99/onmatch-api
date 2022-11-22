@@ -139,8 +139,8 @@ module.exports = {
 
         socket.on('offer', async data =>  {
           try {
-            strapi.log.info('data.receiverId', data.receiver);
-            io.to(data.receiver).emit('offerCall', {
+            strapi.log.warn('offer', data);
+            io.to(data.messageRoomId).emit('offerCall', {
               data: data,
             });
           } catch (err) {
@@ -148,31 +148,53 @@ module.exports = {
           }
         });
     
-        socket.on('sendIceCandiate', async data => {
+        socket.on('answer', async data =>  {
           try {
-            strapi.log.info('data.receiverIdssss', data.receiver);
-            strapi.log.info('data', data);
-            io.to(data.receiver).emit('answerIceCandiate', {
+            // wait 0.5 second to send answer
+            strapi.log.warn('answer', data);
+            io.to(data.messageRoomId).emit('answerCall', {
               data: data,
             });
           } catch (err) {
             strapi.log.error(err);
           }
         });
-    
-        socket.on('sendLocalDescription', async data => {
+
+        socket.on('sendOfferIceCandidate', async data => {
           try {
-            io.to(data.receiver).emit('answerLocalDescription', {
+            strapi.log.warn('sendOfferIceCandidate', data);
+            io.to(data.messageRoomId).emit('answerIceCandidate', {
               data: data,
             });
           } catch (err) {
             strapi.log.error(err);
           }
         });
-    
-        socket.on('sendEndCall', async data => {
+
+        socket.on('sendAnswerIceCandidate', async data => {
           try {
-            io.to(data.receiver).emit('endCall');
+            strapi.log.warn('sendAnswerIceCandidate', data);
+            io.to(data.messageRoomId).emit('answerIceCandidateInitCall', {
+              data: data,
+            });
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
+
+        socket.on('sendEndCallHost', async data => {
+          try {
+            strapi.log.warn('sendEndCallHost', data);
+            io.to(data.messageRoomId).emit('endCallHost');
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
+
+        socket.on('sendEndCallReceiver', async data => {
+          try {
+            strapi.log.warn('sendEndCallReceiver', data);
+            io.to(data.messageRoomId).emit('endCallReceiver');
           } catch (err) {
             strapi.log.error(err);
           }
