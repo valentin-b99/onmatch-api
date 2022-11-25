@@ -9,7 +9,7 @@ module.exports = {
     {
       method: 'GET',
       path: '/job-seekers/applications/:applicationId/questions/:questionId/answers',
-      handler: 'answer.answerFind',
+      handler: 'answer.find',
     },
     {
       method: 'POST',
