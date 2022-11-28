@@ -189,9 +189,20 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
         where: {
           messageRoom: id,
         },
+        populate: {
+          messageReads: true,
+        },
       });
 
     for (const message of roomMessages) {
+      for (const messageRead of message.messageReads) {
+        await strapi.query('api::messages.messageRead')
+          .delete({
+            where: {
+              id: messageRead.id,
+            },
+          });
+      }
       await strapi.query('api::messages.message')
         .delete({
           where: {
