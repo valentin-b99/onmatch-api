@@ -218,31 +218,4 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
         },
       });
   },
-  delete: async ctx => {
-    const { id } = ctx.params;
-
-    const roomMessages = await strapi.query('api::messages.message')
-      .findMany({
-        select: ['id'],
-        where: {
-          messageRoom: id,
-        },
-      });
-
-    for (const message of roomMessages) {
-      await strapi.query('api::messages.message')
-        .delete({
-          where: {
-            id: message.id,
-          },
-        });
-    }
-
-    ctx.body = await strapi.query('api::messages.room')
-      .delete({
-        where: {
-          id,
-        },
-      });
-  },
 }));
