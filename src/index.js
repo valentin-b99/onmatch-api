@@ -136,8 +136,69 @@ module.exports = {
             strapi.log.error(err);
           }
         });
+
+        socket.on('offer', async data =>  {
+          try {
+            strapi.log.warn('offer', data);
+            io.to(data.messageRoomId).emit('offerCall', {
+              data: data,
+            });
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
+    
+        socket.on('answer', async data =>  {
+          try {
+            strapi.log.warn('answer', data);
+            io.to(data.messageRoomId).emit('answerCall', {
+              data: data,
+            });
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
+
+        socket.on('sendOfferIceCandidate', async data => {
+          try {
+            strapi.log.warn('sendOfferIceCandidate', data);
+            io.to(data.messageRoomId).emit('answerIceCandidate', {
+              data: data,
+            });
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
+
+        socket.on('sendAnswerIceCandidate', async data => {
+          try {
+            strapi.log.warn('sendAnswerIceCandidate', data);
+            io.to(data.messageRoomId).emit('answerIceCandidateInitCall', {
+              data: data,
+            });
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
+
+        socket.on('sendEndCallHost', async data => {
+          try {
+            strapi.log.warn('sendEndCallHost', data);
+            io.to(data.messageRoomId).emit('endCallHost');
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
+
+        socket.on('sendEndCallReceiver', async data => {
+          try {
+            strapi.log.warn('sendEndCallReceiver', data);
+            io.to(data.messageRoomId).emit('endCallReceiver');
+          } catch (err) {
+            strapi.log.error(err);
+          }
+        });
       });
     }
   },
-
 };
