@@ -148,6 +148,12 @@
       "relation": "oneToOne",
       "target": "api::users.user-connection-status",
       "inversedBy": "user"
+    },
+    "messageReads": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::messages.message-read",
+      "mappedBy": "user"
     }
   }
 }

@@ -48,6 +48,11 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
                   userConnectionStatus: true,
                 },
               },
+              messageReads: {
+                where: {
+                  user: user.id,
+                },
+              },
             },
             orderBy: {
               createdAt: 'ASC',
@@ -100,7 +105,7 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
     const { user } = ctx.state;
     const { id } = ctx.params;
 
-    ctx.body = await strapi.query('api::messages.room')
+    const room = await strapi.query('api::messages.room')
       .findOne({
         where: {
           id,
@@ -136,6 +141,11 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
                   userConnectionStatus: true,
                 },
               },
+              messageReads: {
+                where: {
+                  user: user.id,
+                },
+              },
             },
             orderBy: {
               createdAt: 'ASC',
@@ -146,6 +156,29 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
           updatedAt: 'DESC',
         },
       });
+
+    const messagesUnRead = await strapi.query('api::messages.message')
+      .findMany({
+        where: {
+          messageRoom: id,
+          user: {
+            $not: user.id,
+          },
+          messageReads: null,
+        },
+      });
+
+    for (const message of messagesUnRead) {
+      await strapi.query('api::messages.message-read')
+        .create({
+          data: {
+            message: message.id,
+            user: user.id,
+          },
+        });
+    }
+
+    ctx.body = room;
   },
   delete: async ctx => {
     const { id } = ctx.params;
@@ -156,9 +189,20 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
         where: {
           messageRoom: id,
         },
+        populate: {
+          messageReads: true,
+        },
       });
 
     for (const message of roomMessages) {
+      for (const messageRead of message.messageReads) {
+        await strapi.query('api::messages.messageRead')
+          .delete({
+            where: {
+              id: messageRead.id,
+            },
+          });
+      }
       await strapi.query('api::messages.message')
         .delete({
           where: {

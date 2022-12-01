@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "message_reads",
+  "info": {
+    "singularName": "message-read",
+    "pluralName": "message-reads",
+    "displayName": "Message Read"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "message": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::messages.message",
+      "inversedBy": "messageReads"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "messageReads"
+    }
+  }
+}

@@ -118,14 +118,29 @@ module.exports = {
                       user: data.userId,
                       messageRoom: data.roomId,
                     },
+                    populate: {
+                      user: {
+                        select: ['id', 'email'],
+                        populate: {
+                          userInformation: {
+                            populate: {
+                              avatar: {
+                                select: ['id', 'url'],
+                              },
+                            },
+                          },
+                          userConnectionStatus: true,
+                        },
+                      },
+                      messageReads: {
+                        where: {
+                          user: data.userId,
+                        },
+                      },
+                    },
                   });
 
-                io.to(data.roomId).emit('messages:new', {
-                  message: data.message,
-                  user: data.userId,
-                  id: newMessage.id,
-                  updatedAt: newMessage.updatedAt,
-                });
+                io.to(data.roomId).emit('messages:new', newMessage);
               } else {
                 strapi.log.error('User not in room');
               }
@@ -135,6 +150,16 @@ module.exports = {
           } catch (err) {
             strapi.log.error(err);
           }
+        });
+
+        socket.on('messages:new:read', async ({ messageId, userId }) => {
+          await strapi.query('api::messages.message-read')
+            .create({
+              data: {
+                message: messageId,
+                user: userId,
+              },
+            });
         });
 
         socket.on('offer', async data =>  {
@@ -147,7 +172,7 @@ module.exports = {
             strapi.log.error(err);
           }
         });
-    
+
         socket.on('answer', async data =>  {
           try {
             strapi.log.warn('answer', data);
@@ -201,4 +226,5 @@ module.exports = {
       });
     }
   },
+
 };
