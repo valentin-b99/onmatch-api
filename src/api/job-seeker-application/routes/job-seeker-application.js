@@ -8,7 +8,7 @@ module.exports = {
   routes: [
     {
       method: 'GET',
-      path: '/recruiters/job-offers/:id/applications',
+      path: '/recruiters/job-offers/:id(\\d|all)/applications',
       handler: 'job-seeker-application.recruiterFind',
     },
     {

@@ -11,10 +11,31 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
     const { id } = ctx.params;
     const { search } = ctx.query;
 
+    let jobOfferIds = id;
+    if (id === 'all') {
+      const { user } = ctx.state;
+
+      const company = await strapi.query('api::company.company')
+        .findOne({
+          select: ['id'],
+          where: {
+            user: user.id,
+          },
+        });
+      const jobOffers = await strapi.query('api::job-offers.offer')
+        .findMany({
+          select: ['id'],
+          where: {
+            company: company.id,
+          },
+        });
+      jobOfferIds = jobOffers.map(jo => jo.id);
+    }
+
     const jobSeekerApplications = await strapi.query('api::job-seeker-application.job-seeker-application')
       .findMany({
         where: {
-          jobOffer: id,
+          jobOffer: jobOfferIds,
         },
         populate: {
           user: {
@@ -79,6 +100,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
             },
           },
         },
+        orderBy: 'updatedAt',
       });
 
     ctx.body = search
