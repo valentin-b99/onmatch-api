@@ -11,7 +11,7 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
     const { id } = ctx.params;
     const { search } = ctx.query;
 
-    let jobOfferIds = id;
+    let where = { jobOffer: id };
     if (id === 'all') {
       const { user } = ctx.state;
 
@@ -29,14 +29,15 @@ module.exports = createCoreController('api::job-seeker-application.job-seeker-ap
             company: company.id,
           },
         });
-      jobOfferIds = jobOffers.map(jo => jo.id);
+      where = {
+        jobOffer: jobOffers.map(jo => jo.id),
+        status: ['waiting', 'pre_interview_viewed'],
+      };
     }
 
     const jobSeekerApplications = await strapi.query('api::job-seeker-application.job-seeker-application')
       .findMany({
-        where: {
-          jobOffer: jobOfferIds,
-        },
+        where,
         populate: {
           user: {
             select: ['id', 'email'],
