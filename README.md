@@ -115,3 +115,6 @@ Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/
 ---
 
 <sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+
+# Folders schema
+https://docs.strapi.io/developer-docs/latest/setup-deployment-guides/file-structure.html
