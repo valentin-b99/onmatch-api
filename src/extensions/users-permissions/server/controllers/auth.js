@@ -7,6 +7,7 @@
  */
 
 /* eslint-disable no-useless-escape */
+const emailTemplate = require('~/emailTemplates/userInformationUpdate');
 const crypto = require('crypto');
 const _ = require('lodash');
 const utils = require('@strapi/utils');
@@ -407,8 +408,6 @@ module.exports = {
 
   // Created by OnMatch Team
   async emailUserInformation(ctx) {
-    const emailTemplate = require('~/emailTemplates/userInformationUpdate');
-
     const { email } = await validateEmailConfirmationBody(ctx.request.body);
 
     const userService = getService('user');
