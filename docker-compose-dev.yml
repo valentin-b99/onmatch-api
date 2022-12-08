@@ -2,7 +2,13 @@ version: '3.3'
 
 services:
   api.dev.onmatch.fr:
-    image: strapi/strapi
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+      args:
+        - NODE_ENV=${NODE_ENV}
+        - PORT=${PORT}
+    image: api.dev.onmatch.fr
     container_name: api.dev.onmatch.fr
     env_file: .env
     networks:
@@ -19,9 +25,16 @@ services:
       - "traefik.http.services.api-dev.loadbalancer.server.port=80"
     volumes:
       - ./:/srv/app
+      - /srv/app/node_modules
+      - /srv/app/.cache
+      - /srv/app/build
+      - onmatch-strapi-uploads:/srv/app/public/uploads
 
 networks:
   traefik:
     external: true
   mariadb:
     external: true
+
+volumes:
+  onmatch-strapi-uploads:

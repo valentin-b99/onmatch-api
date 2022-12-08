@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "messages",
+  "info": {
+    "singularName": "message",
+    "pluralName": "messages",
+    "displayName": "Message",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "content": {
+      "type": "text",
+      "required": true
+    },
+    "messageRoom": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::messages.room",
+      "inversedBy": "messages"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "messages"
+    },
+    "messageReads": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::messages.message-read",
+      "mappedBy": "message"
+    }
+  }
+}

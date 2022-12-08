@@ -1,10 +1,64 @@
-stages:
-  - test
+image: node:14.16.1-alpine
 
-test:
-  image: node:14.16.1-alpine
-  stage: test
-  before_script:
-    - npm install
+stages:
+  - install
+  - build
+  - lints
+#  - tests TODO
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+
+install:
+  stage: install
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
   script:
-    - npm test
+    - npm install
+  only:
+    changes:
+      - package.json
+
+build:
+  stage: build
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+    policy: pull
+  script:
+    - npm run build
+  dependencies:
+    - install
+
+lint:code:
+  stage: lints
+  cache:
+    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+    paths:
+      - node_modules/
+      - .npm/
+    policy: pull
+  script:
+    - npm install
+    - npm run lint
+  dependencies:
+    - install
+
+#test:
+#  stage: tests
+#  cache:
+#    key: $CI_COMMIT_REF_SLUG-$CI_PROJECT_DIR
+#    paths:
+#      - node_modules/
+#      - .npm/
+#    policy: pull
+#  script:
+#    - npm test
+#  dependencies:
+#    - install
+#    - build

@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_contracts",
+  "info": {
+    "singularName": "contract",
+    "pluralName": "contracts",
+    "displayName": "Job Contract"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "minLength": 2,
+      "unique": true
+    },
+    "users": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "jobContracts"
+    },
+    "jobOffers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::job-offers.offer",
+      "mappedBy": "jobContracts"
+    }
+  }
+}

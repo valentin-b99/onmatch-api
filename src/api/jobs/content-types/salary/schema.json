@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_salaries",
+  "info": {
+    "singularName": "salary",
+    "pluralName": "salaries",
+    "displayName": "Job Salary"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "min": {
+      "type": "biginteger",
+      "required": true,
+      "min": "0"
+    },
+    "max": {
+      "type": "biginteger",
+      "min": "0",
+      "required": true
+    },
+    "user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "jobSeekerSalary"
+    },
+    "jobOffer": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::job-offers.offer",
+      "mappedBy": "jobSalary"
+    }
+  }
+}

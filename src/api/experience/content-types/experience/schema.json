@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "experiences",
+  "info": {
+    "singularName": "experience",
+    "pluralName": "experiences",
+    "displayName": "Experience",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "experiences"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "description": {
+      "type": "text",
+      "required": true,
+      "minLength": 20
+    },
+    "company": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "isCurrent": {
+      "type": "boolean",
+      "default": false
+    },
+    "city": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "country": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true
+    },
+    "toDate": {
+      "type": "date",
+      "required": true
+    }
+  }
+}

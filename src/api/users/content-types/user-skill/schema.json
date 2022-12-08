@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_skills",
+  "info": {
+    "singularName": "user-skill",
+    "pluralName": "user-skills",
+    "displayName": "User Skill",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "userSkills"
+    },
+    "skill": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::skills.skill",
+      "inversedBy": "userSkills"
+    },
+    "skillLevel": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::skills.skill-level",
+      "inversedBy": "userSkills"
+    },
+    "sort": {
+      "type": "integer",
+      "default": 0,
+      "required": true,
+      "min": 0
+    }
+  }
+}

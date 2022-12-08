@@ -1,0 +1,88 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_offers",
+  "info": {
+    "singularName": "offer",
+    "pluralName": "offers",
+    "displayName": "Job Offer",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "company": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::company.company",
+      "inversedBy": "jobOffers"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "description": {
+      "type": "text",
+      "required": true,
+      "minLength": 20
+    },
+    "educationsRequired": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "experiencesRequired": {
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "jobPositionTakings": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::jobs.position-taking",
+      "inversedBy": "jobOffers"
+    },
+    "jobSalary": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::jobs.salary",
+      "inversedBy": "jobOffer"
+    },
+    "jobOfferQuestions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::job-offers.question",
+      "mappedBy": "jobOffer"
+    },
+    "jobSeekerApplications": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::job-seeker-application.job-seeker-application",
+      "mappedBy": "jobOffer"
+    },
+    "jobContracts": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::jobs.contract",
+      "inversedBy": "jobOffers"
+    },
+    "jobSeekerOfferStatuses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::user-offer-status.user-offer-status",
+      "mappedBy": "jobOffer"
+    },
+    "jobOfferSkills": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::job-offers.job-offer-skill",
+      "mappedBy": "jobOffer"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "job_work_hours",
+  "info": {
+    "singularName": "work-hour",
+    "pluralName": "work-hours",
+    "displayName": "Job Work Hour",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "minLength": 2,
+      "unique": true
+    },
+    "users": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "jobWorkHours"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "period",
+        "other",
+        "rolling"
+      ],
+      "required": true
+    }
+  }
+}
