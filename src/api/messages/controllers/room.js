@@ -79,17 +79,18 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
     ctx.body = rooms;
   },
   create: async ctx => {
-    const { user } = ctx.state;
-    const { uuid, users } = ctx.request.body;
+    const { user: userAuthor } = ctx.state;
+    const { uuid, user: userMember } = ctx.request.body;
     const knex = strapi.db.connection;
 
     const roomExists = await knex('message_rooms')
-      .leftJoin('up_users_message_rooms_links','up_users_message_rooms_links.room_id', 'message_rooms.id')
+      .leftJoin('up_users_message_rooms_links', 'up_users_message_rooms_links.room_id', 'message_rooms.id')
       .select('message_rooms.id')
       .count('message_rooms.id as cnt')
-      .where('up_users_message_rooms_links.user_id', '=', user.id)
-      .orWhere('up_users_message_rooms_links.user_id', '=', ...users)
-      .groupBy('id').having('cnt', '>', 1);
+      .where('up_users_message_rooms_links.user_id', '=', userAuthor.id)
+      .orWhere('up_users_message_rooms_links.user_id', '=', userMember.id)
+      .groupBy('id')
+      .having('cnt', '>', 1);
 
     if (roomExists.length) {
       ctx.body = await strapi.query('api::messages.room').findOne({
@@ -101,7 +102,7 @@ module.exports = createCoreController('api::messages.room', ({ strapi }) => ({
       ctx.created(await strapi.query('api::messages.room')
         .create({
           data: {
-            users: [user.id, ...users],
+            users: [userAuthor.id, userMember.id],
             uuid,
           },
         }));
