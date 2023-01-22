@@ -217,6 +217,7 @@ module.exports = {
     return grant(grantConfig)(ctx, next);
   },
 
+  // Edited by OnMatch Team
   async forgotPassword(ctx) {
     const { email } = await validateForgotPasswordBody(ctx.request.body);
 
@@ -255,6 +256,7 @@ module.exports = {
       resetPasswordSettings.object,
       {
         USER: userInfo,
+        TOKEN: resetPasswordToken,
       }
     );
 
