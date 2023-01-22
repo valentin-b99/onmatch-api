@@ -237,7 +237,7 @@ module.exports = {
     // Generate random token.
     const userInfo = await sanitizeUser(user, ctx);
 
-    const resetPasswordToken = crypto.randomBytes(64).toString('hex');
+    const resetPasswordToken = crypto.randomInt(0, 999999).toString().padStart(6, '0');
 
     const resetPasswordSettings = _.get(emailSettings, 'reset_password.options', {});
     const emailBody = await getService('users-permissions').template(

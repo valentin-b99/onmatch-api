@@ -213,15 +213,16 @@ module.exports = createCoreController('api::job-offers.offer', ({ strapi }) => (
         'user_offer_statuses_job_offer_links.user_offer_status_id'
       )
       .select('job_offers.id')
-      .whereNull('user_offer_statuses_job_offer_links.offer_id')
-      .orWhere('user_offer_statuses_user_links.user_id', '!=', user.id)
+      .where('user_offer_statuses_user_links.user_id', '=', user.id)
       .limit(limit ?? 50)
       .then(res => res.map(jo => jo.id));
 
     ctx.body = await strapi.query('api::job-offers.offer')
       .findMany({
         where: {
-          id: jobOfferIds,
+          id: {
+            $notIn: jobOfferIds,
+          },
           isActive: true,
         },
         populate: {
