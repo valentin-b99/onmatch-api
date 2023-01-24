@@ -7,6 +7,7 @@
  */
 
 /* eslint-disable no-useless-escape */
+const emailTemplate = require('~/emailTemplates/userInformationUpdate');
 const crypto = require('crypto');
 const _ = require('lodash');
 const utils = require('@strapi/utils');
@@ -405,6 +406,46 @@ module.exports = {
         userNotificationTokens: user.userNotificationTokens,
       },
     });
+  },
+
+  // Created by OnMatch Team
+  async emailUserInformation(ctx) {
+    const { email } = await validateEmailConfirmationBody(ctx.request.body);
+
+    const userService = getService('user');
+
+    const user = await strapi.query('plugin::users-permissions.user').findOne({
+      where: {
+        email: email.toLowerCase(),
+      },
+      populate: {
+        userInformation: {
+          populate: {
+            avatar: {
+              select: ['id', 'url'],
+            },
+          },
+        },
+        userConnectionStatus: true,
+        userNotificationTokens: true,
+      },
+    });
+
+    if (!user) {
+      throw new ValidationError('Invalid token');
+    }
+
+    await userService.edit(user.id, { confirmed: true, confirmationToken: null });
+
+    await strapi
+      .plugin('email')
+      .service('email')
+      .send({
+        to: email.email,
+        from: email.from,
+        subject: email.subject,
+        html: emailTemplate,
+      });
   },
 
   async sendEmailConfirmation(ctx) {

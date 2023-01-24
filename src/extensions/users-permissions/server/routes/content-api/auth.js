@@ -63,6 +63,14 @@ module.exports = [
     },
   },
   {
+    method: 'POST', // Created by OnMatch Team
+    path: '/auth/email-userInformation',
+    handler: 'auth.emailUserInformation',
+    config: {
+      prefix: '',
+    },
+  },
+  {
     method: 'POST',
     path: '/auth/send-email-confirmation',
     handler: 'auth.sendEmailConfirmation',
